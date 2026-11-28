@@ -1683,13 +1683,15 @@ const everyProject: Project[] = [
         media: [
           {
             ratio: "16 / 9",
+            // Round 10 (Noah, Nov 28: "in this animation, lets remove the lens altogether really quick, and ship is fixed.
+            // Change nothing esle"): the same film with no lens and none of its extra time; 14.5 s.
             // Round 9 (Noah, Oct 28: "not loving the lens' movement… Just on one example, instead of visiting two… a
             // little more eased in and eased out"): the lens traces one stretch of the L's curve, its centre on the
             // outline, easing in and out, and goes quicker; 15.2 s. Source: case-studies/boomloom-workshop/source/3-marks.
-            video: `${BOOMLOOM}/video/3-marks-r9.mp4`,
-            webm: `${BOOMLOOM}/video/3-marks-r9.webm`,
-            poster: `${BOOMLOOM}/video/3-marks-r9-poster.jpg`,
-            alt: "A round glass lens traces the curve of the bL brandmark's L, its pixels stepped along the edge; then the mark is redrawn as clean geometry on its construction rings, and four BoomLoom Display letters grow from its pieces",
+            video: `${BOOMLOOM}/video/3-marks-r10.mp4`,
+            webm: `${BOOMLOOM}/video/3-marks-r10.webm`,
+            poster: `${BOOMLOOM}/video/3-marks-r10-poster.jpg`,
+            alt: "The bL brandmark as its PNG, its pixels stepped along the edges; then the mark is redrawn as clean geometry on its construction rings, and four BoomLoom Display letters grow from its pieces",
           },
         ],
         body: "The wordmark and the “bL” brandmark only existed as raster images. I explored a dozen versions; the founder chose the direction, and I refined it into the final suite, every curve and counter on the same geometry.",
