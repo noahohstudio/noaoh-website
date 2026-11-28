@@ -78,7 +78,7 @@ export const rows: Row[] = [
   {
     id: "palit",
     title: project("palette")?.title ?? "Palit",
-    role: "Founder",
+    role: "Founder and product designer", // as everywhere else (Labels, Nov 25)
     context: "SVSD 2026 finalist",
     year: "2026",
     href: live("palette"),
@@ -87,7 +87,7 @@ export const rows: Row[] = [
   {
     id: "kino",
     title: project("kino")?.title ?? "Kino",
-    role: "Designer and front-end developer",
+    role: "Product designer and front-end developer", // as everywhere else (Labels, Nov 25)
     context: "Social film app",
     year: project("kino")?.year ?? "2026",
     href: live("kino"),

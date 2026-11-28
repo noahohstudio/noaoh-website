@@ -86,6 +86,9 @@ export type Section = {
     body?: string;
     media: Media;
   }[]; // small tiles, side by side
+  // Or, for a flow that should read large (Noah, Nov 28: "more coherent and less tiny"): two to a row ("grid"), or one
+  // picture at a time with every step beside it ("stage", StepStage.tsx)
+  stepsAs?: "grid" | "stage";
   // Tiles that take turns in one shared loop: each one's turn, [start, end] in seconds, and the dot that slides under the
   // one playing (TurnDot.tsx)
   turns?: { color: string; times: [number, number][] };
@@ -102,7 +105,7 @@ export type Project = {
   title: string;
   summary: string; // one line on what it is
   shape: Shape;
-  discipline: string;
+  discipline: string; // the card's line: the role, as the slate's Role row words it (Labels rules, Nov 25: one role per case study, worded the same on its card, its Role row, About and Previously)
   year: string;
   card: string; // card shape on the home page; cards span the lander's width, heights vary a little around 16:9
   soon?: true; // not ready yet: its card says "Coming soon" and leads nowhere, and it has no page
@@ -355,7 +358,7 @@ const everyProject: Project[] = [
     // made in case-studies/palette-workshop (each picked in Review, Nov 15 and 16).
     summary: "A Mac color picker that keeps where colors came from.",
     shape: "designathon",
-    discipline: "Product design, designathon",
+    discipline: "Founder and product designer",
     year: "2026",
     card: "15 / 8",
     cover: {
@@ -379,7 +382,8 @@ const everyProject: Project[] = [
       // we name other people … maybe marketing and branding could be Daeun's, but again, this is kind of all my zone in my
       // territory. Lets test it". Of three versions, Noah picked the third the same day ("Me, with Daeun"), after BoomLoom's
       // "Me and the founder". "Chung" is from Palit's own docs and the deck's Who we are.
-      { label: "Team", value: "Me, with Daeun Chung on marketing and branding" },
+      // Nov 25, on the Labels page: "Me, with Daeun Chung on marketing" (Noah's edit; "and branding" dropped)
+      { label: "Team", value: "Me, with Daeun Chung on marketing" },
       { label: "Timeline", value: "Q4 2026" },
       { label: "Result", value: "SVSD 2026 finalist" },
     ],
@@ -422,26 +426,28 @@ const everyProject: Project[] = [
             alt: "Sip and ColorSlurp side by side, noted as keeping only the color and an automatic name, with no record of where it came from; they slide away and Palit's Days comes in, noted as keeping the app and the page, when you found it, and your name for it first",
           },
         ],
-        body: "Visual designers pull color from photos, pages and references all day, and a hex code keeps none of that. Of 17 creatives we surveyed, 11 couldn't easily say where their last color came from, and only 1 kept colors and references in one place.",
+        // Noah, Nov 25, on the Copy page, word for word. The record: 17 surveyed, 11 couldn't easily say where their last color
+        // came from, 1 kept colors and references in one place
+        body: "Designers pull colors from a variety of inspiration: photos, websites, references, yet a hex code alone contains none of the origin. We surveyed around 20 creatives, and more than half couldn't identify where their last color came from, and only a single one kept colors and references in one place.",
         more: [
           {
             label: "Who it's for",
-            text: "Visual designers in the ideation phase, with an emphasis on people who work mostly on the desktop: broad enough to cover product, design systems and brand, niche enough to mean something.",
+            text: "Visual designers who are in exploration, with an emphasis on those who work mostly on the desktop: broad enough to cover product, systems, and brand design, yet specific enough to fully cater towards a niche.", // Noah, Nov 25, word for word
           },
           {
             label: "The survey",
-            text: "17 creatives, Nov 1 and 2, nine questions about the field that never name Palit. 82% say color is important to their process; 76% find color in their own photos; 71% say documenting every color with where they found it would be productive. [? the final count, if the survey ran on]",
+            text: "Nov 1st and 2nd, we presented a nine-question survey about color exploration to a group of NYC creatives, never naming Palit. 82% say color is important to their process; 76% find color in their own photos; 71% say documenting every color with where they found it would be productive.", // Noah, Nov 25, word for word
           },
           {
             label: "The field",
-            text: "Of the 11 color pickers among the 23 tools we reviewed, one keeps any trace of where a color came from. Sip, the closest to Palit, keeps the color and an automatic name.",
+            text: "Of the 11 color pickers among the 23 tools we reviewed, only one kept any trace of where a color came from, in the form of a screenshot. Sip, the tool we identified closest to Palit, kept just the color, and an automatic name.", // Noah, Nov 25, word for word
           },
         ],
       },
       {
         id: "found",
         label: "Found, never made",
-        headline: "Palit has no generator: every color in it is one you found.",
+        headline: "Palit is non-generative. You find every color.", // Noah, Nov 25, on the Copy page, word for word
         // Round 2 (Nov 15): Palit's empty first open on Kino's M5 MacBook Pro 14 (Good Mockups' template), over a Mac
         // desktop. [? the wallpaper is Apple's iMac Silver]
         media: [
@@ -681,7 +687,7 @@ const everyProject: Project[] = [
     title: "Kino",
     summary: "A design language and system for a social film app.",
     shape: "product",
-    discipline: "Product designer, front-end dev", // the card's line, Noah's words (Oct 29)
+    discipline: "Product designer and front-end developer", // was "Product designer, front-end dev" (Noah, Oct 29) until the Labels rules (Nov 25)
     year: "2026",
     card: "5 / 3",
     cover: {
@@ -699,8 +705,8 @@ const everyProject: Project[] = [
       alt: "Kino's splash gathers its dots into the wordmark; Home in four versions on iPhones, from a colorless sketch to the final; then the line Vertical Network for Film Lovers",
     },
     slate: [
-      { label: "Role", value: "Designer and frontend developer: language and system" },
-      { label: "Team", value: "Founder, iOS developer and designer (me)" }, // roles, not names (Noah, Oct 28)
+      { label: "Role", value: "Product designer and front-end developer" }, // was "Designer and frontend developer: language and system"
+      { label: "Team", value: "Me, with the founder and an iOS developer" }, // roles, not names (Noah, Oct 28), as "Me, with [who]" (Labels, Nov 25)
       { label: "Timeline", value: "Q4 2026" },
       { label: "Platforms", value: "iOS and the web, from one system" },
     ],
@@ -1177,7 +1183,7 @@ const everyProject: Project[] = [
           title: "Gouache",
           summary: "A rail that paints AI agents' work onto your page.",
           shape: "designathon",
-          discipline: "Product designer, designathon",
+          discipline: "Product designer",
           year: "2026",
           card: "16 / 9",
           cover: {
@@ -1199,7 +1205,7 @@ const everyProject: Project[] = [
           },
           slate: [
             { label: "Role", value: "Product designer" }, // Noah, Nov 16
-            { label: "Team", value: "Two product designers (Kaya Sasaki and me)" }, // Noah, Nov 16: Kaya as co-designer of the concept
+            { label: "Team", value: "Me, with Kaya Sasaki on the concept and framing" }, // Noah, Nov 16: Kaya as co-designer of the concept; as "Me, with [who] on [what]" (Labels, Nov 25)
             { label: "Timeline", value: "Q4 2026" },
             { label: "Context", value: "Fig Make-a-thon, Track 1" },
           ],
@@ -1555,7 +1561,7 @@ const everyProject: Project[] = [
     title: "BoomLoom",
     summary: "Analog product design for a small art-tool company.",
     shape: "product",
-    discipline: "Packaging + visual designer, product strategy", // the card's line, Noah's words (Oct 29)
+    discipline: "Visual and packaging designer", // was "Packaging + visual designer, product strategy" (Noah, Oct 29) until the Labels rules (Nov 25)
     year: "2026",
     card: "12 / 7",
     cover: {
@@ -1569,7 +1575,7 @@ const everyProject: Project[] = [
     },
     slate: [
       { label: "Role", value: "Visual and packaging designer" },
-      { label: "Team", value: "Me and the founder" },
+      { label: "Team", value: "Me, with the founder" }, // was "Me and the founder" (Labels, Nov 25)
       { label: "Timeline", value: "Q2 – Q4 2026" },
       { label: "Shipped", value: "Logo suite, typeface, guidelines, packaging, product inserts, instruction manual, zine" },
     ],
@@ -1767,6 +1773,9 @@ const everyProject: Project[] = [
         // verb and line under it.
         label: "User journey",
         headline: "I mapped the unboxing as a flow, and gave every step one job.",
+        // One stage, a large picture at a time with every step beside it (Noah, Nov 28: "the user journey too - we need to
+        // make it more coherent and less tiny"; of A, one stage, and B, two to a row: "A, one stage")
+        stepsAs: "stage",
         steps: [
           {
             title: "Read",

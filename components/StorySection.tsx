@@ -10,6 +10,7 @@ import { DeckStage } from "./palette/DeckStage";
 import { SpecimenCards } from "./palette/SpecimenCards";
 import { TurnDot } from "./TurnDot";
 import { RowControls } from "./RowControls";
+import { StepStage } from "./StepStage";
 import styles from "./CaseStudy.module.css";
 
 // A caption's role ("Before:", "After:") is set in black, the rest in gray.
@@ -112,16 +113,18 @@ export function StorySection({ section }: { section: Section }) {
         </div>
       )}
 
-      {steps.length > 0 && (
+      {steps.length > 0 && section.stepsAs === "stage" && <StepStage steps={steps} />}
+
+      {steps.length > 0 && section.stepsAs !== "stage" && (
         <ol
-          className={styles.steps}
+          className={section.stepsAs === "grid" ? `${styles.steps} ${styles.stepsGrid}` : styles.steps}
           data-portrait={ratio(steps[0].media) < 1 || undefined}
           style={{ "--count": steps.length, "--tall": 1 / ratio(steps[0].media) } as CSSProperties}
         >
           {steps.map((step) => (
             <li key={step.title}>
               <figure className={styles.figure}>
-                <Media media={step.media} sizes={`${Math.ceil(100 / steps.length)}vw`} controls={!together} />
+                <Media media={step.media} sizes={section.stepsAs === "grid" ? "50vw" : `${Math.ceil(100 / steps.length)}vw`} controls={!together} />
                 <figcaption>
                   <span className={styles.role}>{step.title}</span>
                   {step.body && <span className={styles.verdict}>{step.body}</span>}

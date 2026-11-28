@@ -45,5 +45,31 @@ export function deskTree(): Branch[] {
         ...projects.filter((p) => !p.impact.headline.startsWith("[")).map((p) => ({ id: p.slug, title: p.title })),
       ],
     },
+    {
+      id: "labels",
+      title: "Labels",
+      href: "/desk/labels",
+      sections: [
+        { id: "rules", title: "The rules" },
+        { id: "roles", title: "Roles" },
+        { id: "team", title: "Team" },
+        { id: "previously", title: "Previously" },
+        { id: "about", title: "About's index" },
+        { id: "lab", title: "Lab" },
+        { id: "kept", title: "Kept as they are" },
+      ],
+    },
+    {
+      id: "core",
+      title: "Core",
+      href: "/desk/core",
+      sections: [
+        { id: "pattern", title: "The pattern" },
+        ...["palette", "kino", "gouache", "boomloom"].flatMap((slug) => {
+          const p = projects.find((x) => x.slug === slug);
+          return p ? [{ id: p.slug, title: p.title }] : [];
+        }),
+      ],
+    },
   ];
 }

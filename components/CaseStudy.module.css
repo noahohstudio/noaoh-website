@@ -145,7 +145,7 @@
   grid-column: column;
 }
 
-.story > * > :is(.chapter, .grid, .options, .steps, .interactive, .beside) {
+.story > * > :is(.chapter, .grid, .options, .steps, .interactive, .beside, .stepStage) {
   grid-column: full;
 }
 
@@ -585,4 +585,101 @@
 
 .nextLabel {
   color: var(--muted);
+}
+
+/* A flow in two ways other than the row of small tiles, for BoomLoom's user journey (Noah, Nov 28: "we need to make it
+   more coherent and less tiny"), chosen per section with `stepsAs` */
+
+/* Grid: two to a row, each twice the row's size; an odd one out at the end keeps the same size, centered under the
+   others, so every step reads at one size */
+.stepsGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-7) var(--space-5);
+}
+
+.stepsGrid > li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc((100% - var(--space-5)) / 2);
+}
+
+/* Stage: one picture at a time, large, with every step beside it (StepStage.tsx) */
+.stepStage {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.stagePicture {
+  display: grid;
+}
+
+/* The pictures sit on one another; only the one showing is seen, and they fade into each other */
+.stageSlide {
+  grid-area: 1 / 1;
+  opacity: 0;
+}
+
+.stageSlide[data-on] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stageSlide {
+    transition: opacity var(--dur-mid) linear;
+  }
+}
+
+.stageList {
+  display: grid;
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.stageList button {
+  display: grid;
+  gap: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color var(--dur-fast) linear;
+}
+
+.stageList button:hover,
+.stageList button[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.stageList button:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.stageName {
+  font-size: var(--size-body);
+  line-height: var(--leading-body);
+}
+
+.stageLine {
+  color: var(--muted);
+  font-size: var(--size-small);
+  line-height: 1.45;
+}
+
+@media (max-width: 719px) {
+  .stepStage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .stepsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
