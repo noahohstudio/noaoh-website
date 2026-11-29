@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { marked } from "@/components/marked";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -6,6 +7,7 @@ import { getProject, nextProject, projects, published } from "@/content/projects
 import { Nav } from "@/components/Nav";
 import { Media } from "@/components/Media";
 import { StorySection } from "@/components/StorySection";
+import { CategorySection } from "@/components/CategorySection";
 import { ReadMore } from "@/components/ReadMore";
 import { FlipText } from "@/components/Flip";
 import { Reveal } from "@/components/Reveal";
@@ -37,7 +39,8 @@ export default async function CaseStudy({ params }: Props) {
   const next = nextProject(slug);
   const index = [
     { id: "impact", title: "Impact" },
-    ...story.map((section) => ({ id: section.id, title: section.label })),
+    // Told in its core categories when it has them (Noah, Nov 28), so only those are listed
+    ...(project.categories ?? story.map((section) => ({ id: section.id, name: section.label }))).map((c) => ({ id: c.id, title: c.name })),
     { id: "looking-back", title: "What I learned" },
   ];
 
@@ -61,7 +64,7 @@ export default async function CaseStudy({ params }: Props) {
             {project.slate.map((item) => (
               <div key={item.label}>
                 <dt>{item.label}</dt>
-                <dd>{item.value}</dd>
+                <dd>{marked(item.value)}</dd>
               </div>
             ))}
           </dl>
@@ -75,15 +78,15 @@ export default async function CaseStudy({ params }: Props) {
                 Impact
               </p>
               <h2 className={styles.headline} data-text="title">
-                {impact.headline}
+                {marked(impact.headline)}
               </h2>
               <p className={styles.text} data-text="body">
-                {impact.context}
+                {marked(impact.context)}
               </p>
               {impact.proof.length > 0 && (
                 <ul className={styles.proof}>
                   {impact.proof.map((point, i) => (
-                    <li key={i}>{point}</li>
+                    <li key={i}>{marked(point)}</li>
                   ))}
                 </ul>
               )}
@@ -93,7 +96,7 @@ export default async function CaseStudy({ params }: Props) {
                     {impact.more.map((note) => (
                       <div key={note.label}>
                         <dt>{note.label}</dt>
-                        <dd>{note.text}</dd>
+                        <dd>{marked(note.text)}</dd>
                       </div>
                     ))}
                   </dl>
@@ -101,9 +104,9 @@ export default async function CaseStudy({ params }: Props) {
               )}
             </section>
 
-            {story.map((section) => (
-              <StorySection key={section.id} section={section} />
-            ))}
+            {project.categories
+              ? project.categories.map((category) => <CategorySection key={category.id} project={project} category={category} />)
+              : story.map((section) => <StorySection key={section.id} section={section} />)}
 
             {/* The close, in one panel (Noah, Oct 25): the lessons as short numbered rules, then what I
                 owned and contributed to, a line each. The reasoning and the brief-to-launch steps wait
@@ -116,7 +119,7 @@ export default async function CaseStudy({ params }: Props) {
                 {lessons.map((lesson, i) => (
                   <li key={lesson.rule}>
                     <span className={styles.count}>{i + 1}.</span>
-                    {lesson.rule}
+                    {marked(lesson.rule)}
                   </li>
                 ))}
               </ol>
@@ -124,12 +127,12 @@ export default async function CaseStudy({ params }: Props) {
                 <dl className={styles.roles}>
                   <div>
                     <dt>Owned</dt>
-                    <dd>{credits.owned.join(", ")}</dd>
+                    <dd>{marked(credits.owned.join(", "))}</dd>
                   </div>
                   {credits.contributed.length > 0 && (
                     <div>
                       <dt>Contributed</dt>
-                      <dd>{credits.contributed.join(", ")}</dd>
+                      <dd>{marked(credits.contributed.join(", "))}</dd>
                     </div>
                   )}
                 </dl>
@@ -139,7 +142,7 @@ export default async function CaseStudy({ params }: Props) {
                   {lessons.map((lesson, i) => (
                     <div key={lesson.rule}>
                       <dt>{i + 1}.</dt>
-                      <dd>{lesson.body}</dd>
+                      <dd>{marked(lesson.body)}</dd>
                     </div>
                   ))}
                 </dl>

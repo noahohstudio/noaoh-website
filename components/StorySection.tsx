@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { marked } from "./marked";
 import type { Section } from "@/content/projects";
 import { Media } from "./Media";
 import { ReadMore } from "./ReadMore";
@@ -39,18 +40,16 @@ const ratio = (media: { ratio?: string }) => {
   return w / h;
 };
 
-export function StorySection({ section }: { section: Section }) {
-  const { media = [], explorations = [], steps = [], interactive, beside, more } = section;
+// A piece's visuals alone: its interactive, its pictures, its tile with notes, its options, its flow. A section shows them
+// above its words; a category (CategorySection.tsx) shows each of its pieces' visuals in turn on one stage.
+export function SectionVisuals({ section }: { section: Section }) {
+  const { media = [], explorations = [], steps = [], interactive, beside } = section;
   // An odd number of pictures leads with a wide one, and any picture can ask for a whole row
   const wide = (i: number) => !section.row && (Boolean(media[i].wide) || (i === 0 && media.length % 2 === 1));
-  const visual = Boolean(interactive || media.length || beside || explorations.length || steps.length);
   // A row of loops that take turns plays as one, so it has one pause and replay for the row
   const together = Boolean(section.turns) && steps.every((step) => step.media.video || step.media.mov);
-
   return (
-    <section id={section.id} data-chapter={section.chapter ? "" : undefined}>
-      {section.chapter && <p className={styles.chapter} data-text="statement">{section.chapter}</p>}
-
+    <>
       {interactive && (
         <figure className={`${styles.figure} ${styles.interactive}`}>
           {interactive.kind === "zine" ? (
@@ -91,7 +90,7 @@ export function StorySection({ section }: { section: Section }) {
               {beside.notes.map((note) => (
                 <div key={note.label}>
                   <dt className={styles.role}>{note.label}</dt>
-                  <dd>{note.text}</dd>
+                  <dd>{marked(note.text)}</dd>
                 </div>
               ))}
             </dl>
@@ -137,18 +136,35 @@ export function StorySection({ section }: { section: Section }) {
         </ol>
       )}
 
+    </>
+  );
+}
+
+export const hasVisuals = (section: Section) =>
+  Boolean(section.interactive || section.media?.length || section.beside || section.explorations?.length || section.steps?.length);
+
+export function StorySection({ section }: { section: Section }) {
+  const { interactive, more } = section;
+  const visual = hasVisuals(section);
+
+  return (
+    <section id={section.id} data-chapter={section.chapter ? "" : undefined}>
+      {section.chapter && <p className={styles.chapter} data-text="statement">{marked(section.chapter)}</p>}
+
+      <SectionVisuals section={section} />
+
       <div className={styles.words} data-after={visual || undefined}>
         <p className={styles.label} data-text="small">{section.label}</p>
         {interactive ? (
           <div className={styles.headRow}>
-            <h2 className={styles.headline} data-text="title">{section.headline}</h2>
+            <h2 className={styles.headline} data-text="title">{marked(section.headline)}</h2>
             <InteractiveMark how={interactive.how} />
           </div>
         ) : (
-          <h2 className={styles.headline} data-text="title">{section.headline}</h2>
+          <h2 className={styles.headline} data-text="title">{marked(section.headline)}</h2>
         )}
 
-        {section.body && <p className={styles.text} data-text="body">{section.body}</p>}
+        {section.body && <p className={styles.text} data-text="body">{marked(section.body)}</p>}
 
         {more && more.length > 0 && (
           <ReadMore>
@@ -156,7 +172,7 @@ export function StorySection({ section }: { section: Section }) {
               {more.map((note) => (
                 <div key={note.label}>
                   <dt>{note.label}</dt>
-                  <dd>{note.text}</dd>
+                  <dd>{marked(note.text)}</dd>
                 </div>
               ))}
             </dl>

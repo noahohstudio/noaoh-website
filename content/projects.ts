@@ -72,6 +72,13 @@ export type Note = { label: string; text: string };
 // One beat of the story, after Rachel's and Roy's: the visual that shows it, then its headline and a short
 // paragraph that tells it (Rachel's way), with the specifics behind Read more (Roy's way). A change of topic opens
 // with a chapter header, written by Noah. A flow shows its steps as small tiles.
+// A core category: one of the few parts a case study is told in, holding several pieces (Noah, Nov 28: "my case studies
+// have so many points - lets aim to whittle them all down to the core, and just show multiple things within the core
+// categories"; of the Core page's proposal the same day: "section changes look good, i approve of all propositions").
+// The pieces are the story's sections, shown together on one stage you switch between by name (PieceStage.tsx); the
+// category keeps one headline and paragraph, the lead piece's, and the rest goes to Read more. The rail lists only these.
+export type Category = { id: string; name: string; lead: string; pieces: string[] };
+
 export type Section = {
   id: string;
   chapter?: string; // the header for a change of topic, in Noah's words, shown big above the section
@@ -117,6 +124,7 @@ export type Project = {
   slate: { label: string; value: string }[]; // Role, Team, Timeline, and one that fits
   impact: { headline: string; context: string; proof: string[]; more?: Note[] }; // `more`: what the hero can't say
   story: Section[];
+  categories?: Category[]; // the core categories it's told in, when it has them (CATEGORIES, below)
   lessons: { rule: string; body: string }[];
   credits?: {
     owned: string[];
@@ -459,19 +467,26 @@ const everyProject: Project[] = [
             alt: "A MacBook Pro with Palit open over most of the screen, empty, reading: Every color in Palit is one you found. Press option, shift, C, then click any color on your screen",
           },
         ],
-        body: "There's no hex field, no color wheel and no AI: a color you don't have yet, you go out and find. It's the brief's \"even if others might hate it\": Palit isn't for anyone who wants a palette handed to them.",
+        // Who it isn't for, why, and the trade-off, as the section's point (Noah, Nov 25, of "Who it isn't for": "This is important -
+        // explain why. This in itself could be a whole point during the actual summary of this section. Who it isn't for, why, and
+        // the tradeoffs"). Drafted from the record and the deck, Nov 28, for Noah to edit
+        body: "Palit isn't for anyone who wants a palette handed to them: there's no hex field, no color wheel and no AI. The trade-off is speed, since a color you don't have yet, you go out and find. In return, every color is one you found, and your palette stays your own taste, not an algorithm's.",
         more: [
           {
             label: "The opinion",
             text: "No palette generation and no AI assistance: you sift through your own collection for the colors you own and love, and if one doesn't exist yet, you go out of your way to find it.",
           },
-          { label: "Who it isn't for", text: "Palit isn't one click." },
-          { label: "Not generative", text: "Palit runs algorithms (Spectrum sorts by hue; Similar measures how close two colors are), but it never makes a color, a palette or a name." },
+          {
+            label: "Who it isn't for",
+            // Why, from the finals deck's research (slides 30 and 91), drafted Nov 28 for Noah to edit
+            text: "Anyone after a palette in one click: generators like Coolors and Khroma already do that. Palit holds back on purpose, because what people find themselves is more varied than what an algorithm picks (Anderson et al., 2020), and stories written with AI's ideas came out 10.7% more alike (Doshi & Hauser, 2024).",
+          },
+          { label: "Not generative", text: "Palit runs algorithms (Spectrum sorts by hue; Similar measures how close two colors are), but it never makes a color, a palette or a permanent name." }, // "permanent" (Noah, Nov 25: "permanent name*"): a card's temporary name, "Teal from Preview", is Palit's
         ],
       },
       {
         id: "pick",
-        chapter: "[Your header …]",
+        chapter: "Functions and features.", // Noah, Nov 25, on the Copy page, word for word
         label: "The pick",
         headline: "One keystroke takes a color from anything on screen, and keeps where it came from.",
         // Round 6 (Nov 18, Noah: "Can we have more dynamic camera movement, following whats in focus? With more of an ease
@@ -564,7 +579,7 @@ const everyProject: Project[] = [
       },
       {
         id: "versions",
-        chapter: "[Your header …]",
+        chapter: "The evolution.", // Noah, Nov 25, on the Copy page, word for word
         label: "Three versions in a day",
         headline: "In one day we rebuilt the archive three times, each time from a measurement.",
         // Round 6 (Nov 17, Noah on round 5: "This is terrible - can we find a smoother, more satisfying way to transform the
@@ -677,7 +692,7 @@ const everyProject: Project[] = [
     },
     // [? Daeun's credit line, in Noah's words]
     footnote: [
-      "Made with Daeun Chung (brand and visual imagery). The photos inside Palit's screens: crocoite by JJ Harrison (CC BY-SA 2.5), Harlem brownstones by Paul Lowry (CC BY 4.0), Jardin Majorelle by Viault (CC BY-SA 4.0), Grand Prismatic Spring by Jim Peaco, National Park Service (public domain), via Wikimedia Commons; Under the Wave off Kanagawa, The Met (public domain). Sip and ColorSlurp as shown on their own sites. Laptop mockup: Good Mockups. iPhone frames: Apple Design Resources.",
+      "Made with Daeun Chung (brand and marketing). The photos inside Palit's screens: crocoite by JJ Harrison (CC BY-SA 2.5), Harlem brownstones by Paul Lowry (CC BY 4.0), Jardin Majorelle by Viault (CC BY-SA 4.0), Grand Prismatic Spring by Jim Peaco, National Park Service (public domain), via Wikimedia Commons; Under the Wave off Kanagawa, The Met (public domain). Sip and ColorSlurp as shown on their own sites. Laptop mockup: Good Mockups. iPhone frames: Apple Design Resources.",
     ],
   },
   {
@@ -1332,13 +1347,20 @@ const everyProject: Project[] = [
               media: [
                 {
                   ratio: "16 / 9",
-                  video: "/work/gouache/video/v2-s4-dot.mp4",
-                  webm: "/work/gouache/video/v2-s4-dot.webm",
-                  poster: "/work/gouache/video/v2-s4-dot-poster.jpg",
-                  alt: "Each try's specimen alone on white, one at a time, named above it: blobs of light, a heat map, dots, pebbles in each state, ink on paper in each agent's color, and realistic watercolor in each state; then pastel and pencil, the one that moves, a soft droplet with a pencil ring drawing round it",
+                  // Ending on the pair, round 11 (Noah, Nov 18, of rendition B; Nov 28 on its round 1: "heatmaps should look like real
+                  // heatmaps", "use one of the different realistic watercolor looks when making the comparison to what we landed on",
+                  // "everything else looks great"; Nov 29 on round 2: "honestly we can lose dots for now"). The tries one at a time,
+                  // then realistic watercolor's Working · wet beside the soft droplet the product kept, an arrow between. Source:
+                  // case-studies/gouache-workshop/v2/stills/s4-pair.html. 23.7 s. Round 7's specimens reel (v2-s4-dot) is replaced
+                  video: "/work/gouache/video/v2-s4-tried-pair.mp4",
+                  webm: "/work/gouache/video/v2-s4-tried-pair.webm",
+                  poster: "/work/gouache/video/v2-s4-tried-pair-poster.jpg",
+                  alt: "Each try's specimen alone on white, one at a time, named above it: blobs of light, a heat map over a headline, pebbles in each state, ink on paper in each agent's color, and realistic watercolor in each state; then one realistic watercolor splotch moves to the left, a pencil arrow is drawn, and the soft pastel droplet the product kept comes in on the right inside its pencil ring, each named under it",
                 },
               ],
-              body: "Heat maps of who worked where came first, then dots, pebbles and ink on paper. The heat maps painted over the designer's own work, so the first rule became: nothing covers your page.",
+              // Why the final choice, pastel and graphite (Noah, Nov 28, on "ending on the pair": "In the copy, we also need to cover
+              // why we made our final choice being the pastel + graphite"), from the page's own reasons (The paint, Analog), drafted for Noah
+              body: "Heat maps of who worked where came first, then dots, pebbles and ink. The heat maps painted over the designer's work, so the first rule became: nothing covers your page. Realistic watercolor came last and read as blood, so we landed on pastel and graphite: soft enough to keep the eye on the work, and analog, like the rest of the brand.",
               more: [
                 {
                   label: "Rule one",
@@ -2000,8 +2022,36 @@ const everyProject: Project[] = [
   },
 ];
 
-// Every case study on the site, in order; the parked ones are kept above but left out
-export const projects = everyProject.filter((p) => !p.parked);
+// Each case study's core categories (Category, above), as the Core page proposed them and Noah approved (Nov 28)
+const CATEGORIES: Record<string, Category[]> = {
+  palette: [
+    { id: "problem", name: "Problem", lead: "idea", pieces: ["idea", "found"] },
+    { id: "product", name: "The product", lead: "pick", pieces: ["pick", "card", "dial", "table"] },
+    { id: "making", name: "The making", lead: "versions", pieces: ["versions", "deck", "horizon"] },
+  ],
+  kino: [
+    { id: "problem", name: "Problem", lead: "problem", pieces: ["overview", "problem"] },
+    { id: "language", name: "The language", lead: "language", pieces: ["language", "vote", "web", "flows"] },
+    { id: "shipping", name: "Shipping", lead: "real-app", pieces: ["process", "real-app"] },
+  ],
+  gouache: [
+    { id: "problem", name: "Problem", lead: "problem", pieces: ["problem", "ones-who-look", "gap"] },
+    { id: "paint", name: "The paint", lead: "representational", pieces: ["tried", "representational", "states", "colors"] },
+    { id: "product", name: "The product", lead: "product", pieces: ["first-takes", "dashboard", "product", "journey"] },
+  ],
+  boomloom: [
+    { id: "problem", name: "Problem", lead: "problem", pieces: ["problem"] },
+    { id: "system", name: "The system", lead: "guidelines", pieces: ["marks", "typeface", "guidelines"] },
+    { id: "pieces", name: "The pieces", lead: "unboxing", pieces: ["unboxing", "manual", "zine"] },
+  ],
+};
+
+// Every case study on the site, in order, with its categories; the parked ones are kept above but left out
+export const projects = everyProject.filter((p) => !p.parked).map((p) => (CATEGORIES[p.slug] ? { ...p, categories: CATEGORIES[p.slug] } : p));
+
+// A category's pieces, in its order, and its lead
+export const piecesOf = (p: Project, c: Category) => c.pieces.flatMap((id) => p.story.filter((s) => s.id === id));
+export const leadOf = (p: Project, c: Category) => p.story.find((s) => s.id === c.lead);
 
 // The case studies a visitor can open, in order: the ones coming soon have no page, and the locked ones none live
 export const published = projects.filter((p) => !p.soon && !p.locked);

@@ -145,7 +145,7 @@
   grid-column: column;
 }
 
-.story > * > :is(.chapter, .grid, .options, .steps, .interactive, .beside, .stepStage) {
+.story > * > :is(.chapter, .grid, .options, .steps, .interactive, .beside, .stepStage, .pieceStage) {
   grid-column: full;
 }
 
@@ -682,4 +682,62 @@
   .stepsGrid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* A core category's pieces on one stage (PieceStage.tsx, Noah, Nov 28): their names in a row of plain text, the one
+   showing in ink as the site's choices are; its visual at the stage's full width; its one line under it, as a caption */
+.pieceNames {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  padding-bottom: var(--space-4);
+}
+
+.pieceNames button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--size-body);
+  letter-spacing: inherit;
+  line-height: var(--leading-body);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color var(--dur-fast) linear;
+}
+
+.pieceNames button:hover,
+.pieceNames button[aria-selected="true"] {
+  color: var(--ink);
+}
+
+.pieceNames button:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* A piece's visuals, one under another when it has more than one kind */
+.pieceVisual {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .piecePanel {
+    animation: piece-in var(--dur-mid) linear;
+  }
+}
+
+@keyframes piece-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.pieceLine {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  color: var(--muted);
 }

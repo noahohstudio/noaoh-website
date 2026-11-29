@@ -22,7 +22,8 @@ export const railStudies: RailStudy[] = projects.map((p) => ({
     ? []
     : [
         { id: "impact", title: "Impact" },
-        ...p.story.map((section) => ({ id: section.id, title: section.label })),
+        // its core categories when it has them (Noah, Nov 28), else every section
+        ...(p.categories ?? p.story.map((section) => ({ id: section.id, name: section.label }))).map((c) => ({ id: c.id, title: c.name })),
         { id: "looking-back", title: "What I learned" },
       ],
 }));

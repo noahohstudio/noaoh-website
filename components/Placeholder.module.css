@@ -1,0 +1,93 @@
+/* A placeholder on the local server (Placeholder.tsx): the docs' pastel red behind it, and a small card of the nav's glass
+   to write its line in */
+.wrap {
+  position: relative;
+}
+
+.mark {
+  padding: 0 0.12em;
+  border-radius: 3px;
+  background: #f7d0d0;
+  color: inherit;
+  cursor: pointer;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.mark:hover,
+.mark:focus-visible {
+  background: #f2b9b9;
+  outline: none;
+}
+
+/* Written, waiting to go on the page: a lighter red */
+.mark[data-saved] {
+  background: #fbe4e4;
+}
+
+.pop {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 0;
+  z-index: 50;
+  display: grid;
+  gap: var(--space-2);
+  width: min(360px, 80vw);
+  padding: var(--space-3);
+  border: 1px solid var(--glass-edge);
+  border-radius: 14px;
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  font-size: var(--size-small);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-body);
+  line-height: 1.45;
+  text-align: left;
+  color: var(--ink);
+}
+
+.was {
+  color: var(--muted);
+}
+
+.pop textarea {
+  width: 100%;
+  padding: 0 0 var(--space-2);
+  border: 0;
+  border-bottom: var(--rule);
+  background: none;
+  font: inherit;
+  color: var(--ink);
+  resize: vertical;
+  outline: none;
+}
+
+.pop textarea:focus-visible {
+  border-bottom-color: var(--ink);
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+}
+
+.foot button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.foot .save {
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+}
+
+.foot button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
