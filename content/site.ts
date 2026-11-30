@@ -54,7 +54,7 @@ export const site = {
     currently: "Open for product design roles",
     // Nov 25, Noah's edit on the Labels page, word for word: the roles as everywhere else, with "@" and "+" kept in this
     // line's own form (it was "Founder @ Palit (SVSD 2026 Finalist), Designer + Front-end @ Kino, and more.", Oct 29)
-    previously: "Founder and product designer @ Palit (SVSD 2026 finalist), product designer + front-end developer @ Kino, and more.",
+    previously: "Founder + product designer @ Palit (SVSD 2026 finalist), product designer + front-end developer @ Kino, and more.",
   },
 
   // Experiments and side projects: creative, but not case studies. `note`
@@ -209,7 +209,7 @@ export const site = {
   ] as { caption: string; ratio: string; src?: string }[],
 
   experience: [
-    { years: "2026–now", org: "BoomLoom", role: "Visual & Packaging Designer" }, // not BoomLoom Looms (Noah, Nov 21)
+    { years: "2026–now", org: "BoomLoom", role: "Visual + packaging designer" }, // not BoomLoom Looms (Noah, Nov 21)
     { years: "[Year]", org: "[Company]", role: "[Role]" },
   ],
 

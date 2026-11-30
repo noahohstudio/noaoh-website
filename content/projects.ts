@@ -367,7 +367,7 @@ const everyProject: Project[] = [
     // made in case-studies/palette-workshop (each picked in Review, Nov 15 and 16).
     summary: "A Mac color picker that keeps where colors came from.",
     shape: "designathon",
-    discipline: "Founder and product designer",
+    discipline: "Founder + product designer", // "+" between two roles (Noah, Nov 30: "use mine with the +, and wherever applicable. I think its fun")
     year: "2026",
     card: "15 / 8",
     cover: {
@@ -386,7 +386,7 @@ const everyProject: Project[] = [
       // Noah, Nov 24: "Roles, I want to do founder and product designer, but I also want it to be concise and I want it to be
       // in the format of all my other roles on other case studies" (Gouache "Product designer", BoomLoom "Visual and
       // packaging designer")
-      { label: "Role", value: "Founder and product designer" },
+      { label: "Role", value: "Founder + product designer" },
       // Noah, Nov 24: "let's add Daeun to the team. It's just me and Daeun. Format it again like our other case studies and how
       // we name other people … maybe marketing and branding could be Daeun's, but again, this is kind of all my zone in my
       // territory. Lets test it". Of three versions, Noah picked the third the same day ("Me, with Daeun"), after BoomLoom's
@@ -703,7 +703,7 @@ const everyProject: Project[] = [
     title: "Kino",
     summary: "A design language and system for a social film app.",
     shape: "product",
-    discipline: "Product designer and front-end developer", // was "Product designer, front-end dev" (Noah, Oct 29) until the Labels rules (Nov 25)
+    discipline: "Product designer + front-end developer", // was "Product designer, front-end dev" (Noah, Oct 29), then "and" under the Labels rules (Nov 25); "+" since Noah, Nov 30: "use mine with the +, and wherever applicable. I think its fun"
     year: "2026",
     card: "5 / 3",
     cover: {
@@ -721,7 +721,7 @@ const everyProject: Project[] = [
       alt: "Kino's splash gathers its dots into the wordmark; Home in four versions on iPhones, from a colorless sketch to the final; then the line Vertical Network for Film Lovers",
     },
     slate: [
-      { label: "Role", value: "Product designer and front-end developer" }, // was "Designer and frontend developer: language and system"
+      { label: "Role", value: "Product designer + front-end developer" }, // was "Designer and frontend developer: language and system"
       { label: "Team", value: "Me, with the founder and an iOS developer" }, // roles, not names (Noah, Oct 28), as "Me, with [who]" (Labels, Nov 25)
       { label: "Timeline", value: "Q4 2026" },
       { label: "Platforms", value: "iOS and the web, from one system" },
@@ -1584,7 +1584,7 @@ const everyProject: Project[] = [
     title: "BoomLoom",
     summary: "Analog product design for a small art-tool company.",
     shape: "product",
-    discipline: "Visual and packaging designer", // was "Packaging + visual designer, product strategy" (Noah, Oct 29) until the Labels rules (Nov 25)
+    discipline: "Visual + packaging designer", // was "Packaging + visual designer, product strategy" (Noah, Oct 29), then "and" under the Labels rules (Nov 25); "+" since Noah, Nov 30
     year: "2026",
     card: "12 / 7",
     cover: {
@@ -1597,7 +1597,7 @@ const everyProject: Project[] = [
       alt: "The BoomLoom wordmark as a fine outline over the lines it was built on, then filled white on Signature Blue",
     },
     slate: [
-      { label: "Role", value: "Visual and packaging designer" },
+      { label: "Role", value: "Visual + packaging designer" },
       { label: "Team", value: "Me, with the founder" }, // was "Me and the founder" (Labels, Nov 25)
       { label: "Timeline", value: "Q2 – Q4 2026" },
       { label: "Shipped", value: "Logo suite, typeface, guidelines, packaging, product inserts, instruction manual, zine" },
