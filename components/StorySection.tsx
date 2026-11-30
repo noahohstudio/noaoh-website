@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { marked } from "./marked";
+import { editable } from "./editLine";
 import type { Section } from "@/content/projects";
 import { Media } from "./Media";
 import { ReadMore } from "./ReadMore";
@@ -90,7 +90,7 @@ export function SectionVisuals({ section }: { section: Section }) {
               {beside.notes.map((note) => (
                 <div key={note.label}>
                   <dt className={styles.role}>{note.label}</dt>
-                  <dd>{marked(note.text)}</dd>
+                  <dd>{editable(`${section.label} · Beside · ${note.label}`, note.text)}</dd>
                 </div>
               ))}
             </dl>
@@ -112,7 +112,7 @@ export function SectionVisuals({ section }: { section: Section }) {
         </div>
       )}
 
-      {steps.length > 0 && section.stepsAs === "stage" && <StepStage steps={steps} />}
+      {steps.length > 0 && section.stepsAs === "stage" && <StepStage steps={steps} dot={section.dot} />}
 
       {steps.length > 0 && section.stepsAs !== "stage" && (
         <ol
@@ -143,28 +143,38 @@ export function SectionVisuals({ section }: { section: Section }) {
 export const hasVisuals = (section: Section) =>
   Boolean(section.interactive || section.media?.length || section.beside || section.explorations?.length || section.steps?.length);
 
-export function StorySection({ section }: { section: Section }) {
+// Ways to block out a section's words, tried on the desk before any goes on the pages (Noah, Nov 29: "It resembles
+// rachel's format so closely, so much so that it doesn't feel completely mine. can we navigate this?"): A, split, the
+// headline left and the paragraph right, across the visual's width; B, margin, a numbered label hung in the margin level
+// with the headline; C, ruled, flush with the visual's left edge under a numbered rule. Without one, today's stack.
+export type Words = "a" | "b" | "c";
+
+export function StorySection({ section, words, n }: { section: Section; words?: Words; n?: number }) {
   const { interactive, more } = section;
   const visual = hasVisuals(section);
+  const number = words && words !== "a" && n !== undefined ? String(n) : null; // no leading zeros, as the rules have it (Noah, Oct 26)
 
   return (
-    <section id={section.id} data-chapter={section.chapter ? "" : undefined}>
-      {section.chapter && <p className={styles.chapter} data-text="statement">{marked(section.chapter)}</p>}
+    <section id={section.id} data-chapter={section.chapter ? "" : undefined} data-words={words}>
+      {section.chapter && <p className={styles.chapter} data-text="statement">{editable(`${section.label} · Chapter header`, section.chapter)}</p>}
 
       <SectionVisuals section={section} />
 
       <div className={styles.words} data-after={visual || undefined}>
-        <p className={styles.label} data-text="small">{section.label}</p>
+        <p className={styles.label} data-text="small">
+          {number && <span className={styles.labelNumber}>{number}</span>}
+          {section.label}
+        </p>
         {interactive ? (
           <div className={styles.headRow}>
-            <h2 className={styles.headline} data-text="title">{marked(section.headline)}</h2>
+            <h2 className={styles.headline} data-text="title">{editable(`${section.label} · Headline`, section.headline)}</h2>
             <InteractiveMark how={interactive.how} />
           </div>
         ) : (
-          <h2 className={styles.headline} data-text="title">{marked(section.headline)}</h2>
+          <h2 className={styles.headline} data-text="title">{editable(`${section.label} · Headline`, section.headline)}</h2>
         )}
 
-        {section.body && <p className={styles.text} data-text="body">{marked(section.body)}</p>}
+        {section.body && <p className={styles.text} data-text="body">{editable(`${section.label} · Paragraph`, section.body)}</p>}
 
         {more && more.length > 0 && (
           <ReadMore>
@@ -172,7 +182,7 @@ export function StorySection({ section }: { section: Section }) {
               {more.map((note) => (
                 <div key={note.label}>
                   <dt>{note.label}</dt>
-                  <dd>{marked(note.text)}</dd>
+                  <dd>{editable(`${section.label} · Read more · ${note.label}`, note.text)}</dd>
                 </div>
               ))}
             </dl>

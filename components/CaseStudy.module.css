@@ -145,7 +145,7 @@
   grid-column: column;
 }
 
-.story > * > :is(.chapter, .grid, .options, .steps, .interactive, .beside, .stepStage, .pieceStage) {
+.story > * > :is(.chapter, .grid, .options, .steps, .interactive, .beside, .pieceStage) {
   grid-column: full;
 }
 
@@ -198,6 +198,132 @@
   max-width: 62ch;
   padding-top: var(--space-3);
   color: var(--muted);
+}
+
+/* Ways to block out a section's words, tried on the desk before any goes on the pages (StorySection.tsx, Words; Noah,
+   Nov 29: "It resembles rachel's format so closely, so much so that it doesn't feel completely mine"). Today's is the
+   stack above: label, headline, paragraph and Read more in the column, one under another. Each falls back to it on
+   narrow screens. */
+.labelNumber {
+  margin-right: var(--space-3);
+  color: var(--muted);
+}
+
+/* A · Split: across the visual's width, the label and headline on the left, the paragraph and Read more on the right,
+   the paragraph's first line on the headline's */
+[data-words="a"] > .words {
+  grid-column: full;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: var(--space-7);
+  align-items: first baseline;
+}
+
+[data-words="a"] > .words > * {
+  grid-column: 2;
+}
+
+[data-words="a"] > .words > .label {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+[data-words="a"] > .words > :is(.headline, .headRow) {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+[data-words="a"] > .words > .text {
+  grid-row: 2;
+  padding-top: 0;
+}
+
+[data-words="a"] > .words > .more {
+  grid-row: 3;
+}
+
+/* B · Margin: the label, numbered, hangs in the margin at the visual's left edge, level with the headline; the
+   headline, paragraph and Read more keep the column */
+[data-words="b"] > .words {
+  grid-column: full;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: first baseline;
+}
+
+[data-words="b"] > .words > * {
+  grid-column: column;
+}
+
+[data-words="b"] > .words > .label {
+  grid-column: full-start / column-start;
+  grid-row: 1;
+  padding: 0 var(--space-5) 0 0;
+}
+
+[data-words="b"] > .words > :is(.headline, .headRow) {
+  grid-row: 1;
+}
+
+/* C · Ruled: flush with the visual's left edge, under a hairline that runs from the numbered label to the visual's
+   right edge, like a sheet's title block; the words keep the column's measure */
+[data-words="c"] > .words {
+  grid-column: full;
+}
+
+[data-words="c"] > .words > .label {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+}
+
+[data-words="c"] > .words > .label::after {
+  content: "";
+  flex: 1;
+  align-self: center;
+  height: 1px;
+  background: rgb(0 0 0 / 0.1); /* Read more's hairline */
+}
+
+[data-words="c"] .labelNumber {
+  margin-right: 0;
+}
+
+[data-words="c"] > .words > :is(.headline, .headRow, .more) {
+  max-width: var(--column);
+}
+
+/* B needs a margin wide enough for its label: the 680px column plus about 150px a side ("4  Who it isn't for" and its
+   gap), so below a 980px section it stacks as today */
+.story > [data-words="b"] {
+  container-type: inline-size;
+}
+
+@container (max-width: 979px) {
+  [data-words="b"] > .words {
+    grid-column: column;
+    display: block;
+  }
+
+  [data-words="b"] > .words > .label {
+    padding: 0 0 var(--space-2);
+  }
+}
+
+@media (max-width: 719px) {
+  [data-words="a"] > .words {
+    grid-column: column;
+    display: block;
+  }
+
+  [data-words="a"] > .words > .text {
+    padding-top: var(--space-3);
+  }
+
+  [data-words="c"] > .words {
+    grid-column: column;
+  }
 }
 
 
@@ -603,15 +729,15 @@
   width: calc((100% - var(--space-5)) / 2);
 }
 
-/* Stage: one picture at a time, large, with every step beside it (StepStage.tsx) */
+/* Stage: one picture at a time, looping, at the text column's width, the steps' names in a row under it and the
+   signature dot under the one showing (StepStage.tsx). The dot sits in the gap between the picture and the names, as
+   Kino's does between its tiles and their lines (.turnDot), and slides there without Kino's settle. */
 .stepStage {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: var(--space-6);
-  align-items: center;
 }
 
 .stagePicture {
+  position: relative;
   display: grid;
 }
 
@@ -631,54 +757,57 @@
   }
 }
 
-.stageList {
+.stageNames {
+  position: relative;
+  padding-top: 30px;
+}
+
+.stageNames ol {
   display: grid;
-  gap: var(--space-4);
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
   padding: 0;
   list-style: none;
 }
 
-.stageList button {
-  display: grid;
-  gap: var(--space-1);
+.stageNames button {
+  width: 100%;
   padding: 0;
   border: 0;
   background: none;
   font: inherit;
   letter-spacing: inherit;
-  text-align: left;
   color: var(--muted);
   cursor: pointer;
   transition: color var(--dur-fast) linear;
 }
 
-.stageList button:hover,
-.stageList button[aria-pressed="true"] {
+.stageNames button:hover,
+.stageNames button[aria-pressed="true"] {
   color: var(--ink);
 }
 
-.stageList button:focus-visible {
+.stageNames button:focus-visible {
   outline: 1px solid var(--ink);
   outline-offset: 4px;
 }
 
-.stageName {
-  font-size: var(--size-body);
-  line-height: var(--leading-body);
+.stageDot {
+  position: absolute;
+  top: 9px;
+  left: calc((var(--i) + 0.5) * 100% / var(--count) - 6px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--dot);
 }
 
-.stageLine {
-  color: var(--muted);
-  font-size: var(--size-small);
-  line-height: 1.45;
+@media (prefers-reduced-motion: no-preference) {
+  .stageDot {
+    transition: left var(--dur-flip) var(--ease-flip);
+  }
 }
 
 @media (max-width: 719px) {
-  .stepStage {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-5);
-  }
-
   .stepsGrid {
     grid-template-columns: minmax(0, 1fr);
   }

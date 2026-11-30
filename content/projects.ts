@@ -94,8 +94,9 @@ export type Section = {
     media: Media;
   }[]; // small tiles, side by side
   // Or, for a flow that should read large (Noah, Nov 28: "more coherent and less tiny"): two to a row ("grid"), or one
-  // picture at a time with every step beside it ("stage", StepStage.tsx)
+  // picture at a time, looping, with the steps' names in a row under it ("stage", StepStage.tsx)
   stepsAs?: "grid" | "stage";
+  dot?: string; // the case study's signature color, for the dot under the step showing on a stage
   // Tiles that take turns in one shared loop: each one's turn, [start, end] in seconds, and the dot that slides under the
   // one playing (TurnDot.tsx)
   turns?: { color: string; times: [number, number][] };
@@ -405,7 +406,7 @@ const everyProject: Project[] = [
       // "Screenless" with two words of context, since Palit also has its dashboard and the edge palette (Noah, Nov 24:
       // "screenless is the approach; its utility. But, we can add a word or two or three to give better context").
       context:
-        "Palit is screenless by design: lightweight software for visual designers. Taking the form of a Mac menu bar tool, a keystroke turns your cursor into a lens, and picks up a color from anywhere on the screen. Palit's dashboard keeps an archive of the colors you collect, with the context behind them, unfolding features that help you compare, identify, and storytell.",
+        "Palit is a screenless, light-weight software for visual designers. Taking the form of a Mac menu bar tool, a keystroke turns your cursor into a lens, and picks up a color from anywhere on the screen. Palit's dashboard keeps an archive of the colors you collect, with the context behind them, unfolding features that help you compare, identify, and storytell.",
       // Noah, Nov 24: the live demo at the finals moved here ("Maybe we move the presenting the live demo at the finals in the
       // Clay office in New York here, reword"): the crit, Nov 7, at Clay's office in New York, opened on Palit.app live. And
       // "keep the decision number logged, round to prettiest number": decisions.js holds 399 entries (Nov 24), so "Nearly
@@ -726,7 +727,7 @@ const everyProject: Project[] = [
       { label: "Platforms", value: "iOS and the web, from one system" },
     ],
     impact: {
-      headline: "Kino's live app runs on the design language, systems and interactions I built.",
+      headline: "Kino's live app runs on the design language, systems, and interactions I built.",
       context:
         "On Oct 5, 2026, I set aside Kino's initial design system and started over, atoms first, reflecting its core principles in the new one. I then built coded prototypes, rapidly iterating and engineering new features and interactions. The founder ported my final screens from my personal branch into the live app by Oct 12.",
       proof: [
@@ -761,7 +762,7 @@ const everyProject: Project[] = [
           },
           {
             label: "Where it sits",
-            text: "Closest relatives are Letterboxd and Goodreads, both individual and journal-centered. Kino is social and friendly, with just as much credibility and functionality in its critique features.",
+            text: "The closest relatives I identified were Letterboxd and Goodreads, both individual and journal-centered. Kino is social and friendly, with just as much credibility and functionality in its critique features.",
           },
           {
             label: "Who it's for",
@@ -792,7 +793,7 @@ const everyProject: Project[] = [
           },
         ],
         // My role was a header-only piece of its own right after this one; it folded in here (Noah, Oct 26)
-        body: "Without a visual language or system, the screens had no clear purpose or emotion; the app didn't feel like what Kino stood for. With each pass, I critiqued and workshopped the atoms to re-align them with Kino's principles.",
+        body: "Without a visual language nor system, the screens had no clear purpose or emotion; the app didn't feel like what Kino stood for. With each pass, I critiqued and workshopped the atoms to re-align them with Kino's principles.",
         more: [
           {
             label: "V0's issues",
@@ -1067,7 +1068,7 @@ const everyProject: Project[] = [
         id: "process",
         chapter: "The workflow.",
         label: "How we worked",
-        headline: "Prototypes were key: real code, branches and links.",
+        headline: "Prototypes were key. Real code, branches, and links.",
         media: [
           {
             ratio: "16 / 9",
@@ -1606,7 +1607,7 @@ const everyProject: Project[] = [
       context:
         "BoomLoom is an art-tool company whose prized product, The Boss, is a handheld patternmaking loom. I built the company's first design system, then used it to design the moment a customer opens the box: the systems, flows and components I'd bring to a digital product, built in paper.",
       proof: [
-        "28 pages of brand guidelines, shipped in two weeks",
+        "28 pages of brand guidelines, shipped in two weeks. All production since uses a consistent system.",
         "Since the system shipped: affiliated with educators, the Brooklyn Public Library and other institutions. Currently in contact with the MoMA Design Store.",
       ],
       // The Overview was a text piece of its own, right under this one; it folded in here (Noah, Oct 26: never two
@@ -1627,7 +1628,7 @@ const everyProject: Project[] = [
         id: "problem",
         chapter: "Before me, the brand was a .png", // the file's name, lowercase, its dot in front (Noah, Oct 28)
         label: "Problem",
-        headline: "When I joined, there was no system: every project was a guessing game.",
+        headline: "When I joined, there was no system. Every project was a guessing game.",
         // The before board (#2), the real files placed as in the workshop's prototype; its still is 2-before-board
         interactive: {
           kind: "board",
@@ -1707,7 +1708,7 @@ const everyProject: Project[] = [
         id: "marks",
         chapter: "A system, for paper.",
         label: "Marks",
-        headline: "I traced and vectorized the marks, and their shapes informed my next steps.",
+        headline: "I traced and vectorized the marks. The shapes informed my next steps.",
         media: [
           {
             ratio: "16 / 9",
@@ -1796,12 +1797,16 @@ const everyProject: Project[] = [
         label: "User journey",
         headline: "I mapped the unboxing as a flow, and gave every step one job.",
         // One stage, a large picture at a time with every step beside it (Noah, Nov 28: "the user journey too - we need to
-        // make it more coherent and less tiny"; of A, one stage, and B, two to a row: "A, one stage")
+        // make it more coherent and less tiny"; of A, one stage, and B, two to a row: "A, one stage"). Then a loop, the
+        // steps' names in a row under it and the signature dot under the one showing, as Kino's are, and each step's line
+        // moved into Read more, word for word (Noah, Nov 29: "i think this is a looping video of each visual, with the
+        // titles (read, unfold, etc) at the bottom, with a dot symbolizing which one is shown. Similar to what happens in
+        // kino. We can move/integrate the writing for each into the read more"). Signature Blue, #708DF4.
         stepsAs: "stage",
+        dot: "#708DF4",
         steps: [
           {
             title: "Read",
-            body: "A single label on a plain cardboard box: honest, affordable to print, in the brand's analog, hands-on voice.",
             media: still("box-label-1", [1600, 3200], {
               ratio: "4 / 3",
               alt: "A kraft mailer box with The Boss label, seen from three-quarters in hard sunlight",
@@ -1809,7 +1814,6 @@ const everyProject: Project[] = [
           },
           {
             title: "Unfold",
-            body: "The packaging paper takes the founder's “woven structure” request literally. Inspired by the woven pieces produced by The Boss.",
             media: still("5-unwrap", [1600, 3200], {
               ratio: "4 / 3",
               alt: "An open kraft mailer box seen from above, the loom wrapped inside in the blue BoomLoom packaging paper, one red row running across it",
@@ -1817,7 +1821,6 @@ const everyProject: Project[] = [
           },
           {
             title: "Discover",
-            body: "Insert cards: one template with variants, like a component with props.",
             media: still("10-discover", [1600, 2880], {
               ratio: "4 / 3",
               alt: "A hand holding the Pattern Picker insert card, with its QR code and link to the web tool, against a beige wall",
@@ -1825,7 +1828,6 @@ const everyProject: Project[] = [
           },
           {
             title: "Learn",
-            body: "The manual, rebuilt as a booklet in eight clear chapters.",
             media: still("9-learn", [1600, 2290], {
               ratio: "4 / 3",
               alt: "The manual lying open to its warping spread: “Warping your loom” and “The Pattern Bar,” with the founder's drawings",
@@ -1833,7 +1835,6 @@ const everyProject: Project[] = [
           },
           {
             title: "Weave",
-            body: "The paper system leads up to the product itself. The loom is the centerpiece.",
             media: still("6-meet-the-loom", [1600, 3200], {
               ratio: "4 / 3",
               alt: "The Boss lying across its open box, the wrapping paper curled up around it and drooping over the edges, the instruction manual and the Pattern Picker card on the table beside it",
@@ -1847,19 +1848,20 @@ const everyProject: Project[] = [
           { label: "Learnable in order", text: "Each piece prepares you for the next one, the loom being the last thing you access." },
           {
             label: "Read",
-            text: "The founder had researched what a retail label needs and made a prototype. I kept her content and gave it hierarchy: product name, a one-line promise, what's in the kit, a photo of the loom. It had to work within printer and budget limits, and travel internationally.",
+            text: "A single label on a plain cardboard box: honest, affordable to print, in the brand's analog, hands-on voice. The founder had researched what a retail label needs and made a prototype. I kept her content and gave it hierarchy: product name, a one-line promise, what's in the kit, a photo of the loom. It had to work within printer and budget limits, and travel internationally.",
           },
           {
             label: "Unfold",
-            text: "I set the wordmark in rows that shift like a twill, then ran color through it the way weft runs through warp: row by row, left to right and back again. I explored six colorways; the paper now wraps every loom.",
+            text: "The packaging paper takes the founder's “woven structure” request literally. Inspired by the woven pieces produced by The Boss. I set the wordmark in rows that shift like a twill, then ran color through it the way weft runs through warp: row by row, left to right and back again. I explored six colorways; the paper now wraps every loom.",
           },
           {
             label: "Discover",
-            text: "What's inside depends on what you ordered: extensions such as the older maple loom model, extra pattern bars and yarn kits. A card for the Pattern Picker web tool, along with how-to videos, is always included. A new feature only needs a new card, not a new design, and black and white keeps the print cost low and the system calm.",
+            text: "Insert cards: one template with variants, like a component with props. What's inside depends on what you ordered: extensions such as the older maple loom model, extra pattern bars and yarn kits. A card for the Pattern Picker web tool, along with how-to videos, is always included. A new feature only needs a new card, not a new design, and black and white keeps the print cost low and the system calm.",
           },
+          { label: "Learn", text: "The manual, rebuilt as a booklet in eight clear chapters." },
           {
             label: "Weave",
-            text: "After a sequence of paper, mostly black and white with color in the wrap, the loom's bright pattern bars are the payoff.",
+            text: "The paper system leads up to the product itself. The loom is the centerpiece. After a sequence of paper, mostly black and white with color in the wrap, the loom's bright pattern bars are the payoff.",
           },
         ],
       },
@@ -1899,7 +1901,7 @@ const everyProject: Project[] = [
         id: "zine",
         chapter: "Thinking outside the box.",
         label: "The zine",
-        headline: "The manual teaches you to walk; the zine teaches you to fly.",
+        headline: "The manual teaches you to walk. The zine teaches you to fly.",
         interactive: {
           kind: "zine",
           spreads: ["p01-02", "p03-04", "p05-06", "p07-08", "p09-10", "p11-12", "p13-14"].map(
@@ -2022,7 +2024,8 @@ const everyProject: Project[] = [
   },
 ];
 
-// Each case study's core categories (Category, above), as the Core page proposed them and Noah approved (Nov 28)
+// Each case study's core categories (Category, above), as the Core page proposed them and Noah approved (Nov 28). A
+// category's id is its anchor, on its first piece, so it never repeats a piece's own
 const CATEGORIES: Record<string, Category[]> = {
   palette: [
     { id: "problem", name: "Problem", lead: "idea", pieces: ["idea", "found"] },
@@ -2030,14 +2033,14 @@ const CATEGORIES: Record<string, Category[]> = {
     { id: "making", name: "The making", lead: "versions", pieces: ["versions", "deck", "horizon"] },
   ],
   kino: [
-    { id: "problem", name: "Problem", lead: "problem", pieces: ["overview", "problem"] },
+    { id: "the-problem", name: "Problem", lead: "problem", pieces: ["overview", "problem"] }, // (its own "problem" piece keeps that id)
     { id: "language", name: "The language", lead: "language", pieces: ["language", "vote", "web", "flows"] },
     { id: "shipping", name: "Shipping", lead: "real-app", pieces: ["process", "real-app"] },
   ],
   gouache: [
     { id: "problem", name: "Problem", lead: "problem", pieces: ["problem", "ones-who-look", "gap"] },
     { id: "paint", name: "The paint", lead: "representational", pieces: ["tried", "representational", "states", "colors"] },
-    { id: "product", name: "The product", lead: "product", pieces: ["first-takes", "dashboard", "product", "journey"] },
+    { id: "the-product", name: "The product", lead: "product", pieces: ["first-takes", "dashboard", "product", "journey"] }, // (its "product" piece keeps that id)
   ],
   boomloom: [
     { id: "problem", name: "Problem", lead: "problem", pieces: ["problem"] },

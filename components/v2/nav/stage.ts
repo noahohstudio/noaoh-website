@@ -13,7 +13,7 @@ import type { RailStudy } from "./RailShell";
 export const PAGES = ["home", "work", ...published.map((p) => p.slug), "lab", "about"];
 
 // Every case study under work, with its sections as its page draws them: Impact, the story's sections by their small
-// header, then What I learned (app/work/[slug]/page.tsx). The ones still to come have none.
+// header, then Lessons learned (app/work/[slug]/page.tsx). The ones still to come have none.
 export const railStudies: RailStudy[] = projects.map((p) => ({
   slug: p.slug,
   title: p.title,
@@ -24,7 +24,7 @@ export const railStudies: RailStudy[] = projects.map((p) => ({
         { id: "impact", title: "Impact" },
         // its core categories when it has them (Noah, Nov 28), else every section
         ...(p.categories ?? p.story.map((section) => ({ id: section.id, name: section.label }))).map((c) => ({ id: c.id, title: c.name })),
-        { id: "looking-back", title: "What I learned" },
+        { id: "looking-back", title: "Lessons learned" },
       ],
 }));
 

@@ -1,26 +1,30 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Section } from "@/content/projects";
 import { Media } from "./Media";
+import { LoopControls } from "./Loop";
 import styles from "./CaseStudy.module.css";
 
 type Step = NonNullable<Section["steps"]>[number];
 
-const TURN = 4000; // ms each step holds while the stage runs on its own
+const TURN = 4000; // ms each step holds while the loop plays
 
-// A flow as one stage instead of a row of small tiles (Noah, Nov 28, of BoomLoom's user journey: "we need to make it
-// more coherent and less tiny"): one picture at a time, large, with every step listed beside it, the one showing in ink.
-// It steps on by itself while it's on screen and the pointer isn't on it, until a step is chosen; with reduced motion it
-// waits for a choice. The pictures only fade into each other, never move or change.
-export function StepStage({ steps }: { steps: Step[] }) {
+// A flow as one loop (Noah, Nov 29, of BoomLoom's user journey: "a looping video of each visual, with the titles (read,
+// unfold, etc) at the bottom, with a dot symbolizing which one is shown. Similar to what happens in kino"): one picture
+// at a time, at the text column's width, the steps' names in a row under it and the case study's signature dot sliding
+// under the one showing, as Kino's dot does under its tiles. Each step's words live in Read more. It plays while it's on
+// screen; a name shows that step and the loop carries on from there; pause and replay sit at its top right, as every
+// loop's do. With reduced motion it rests until a name or play is chosen. The pictures only fade into each other, never
+// move or change. Before (Nov 28) it was one picture with every step and its line listed beside it.
+export function StepStage({ steps, dot }: { steps: Step[]; dot?: string }) {
   const [at, setAt] = useState(0);
-  const [held, setHeld] = useState(false); // a step was chosen: the stage stops stepping on its own
-  const [resting, setResting] = useState(false); // the pointer or focus is on it
+  const [playing, setPlaying] = useState(true);
   const [seen, setSeen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
     const el = root.current;
     if (!el) return;
     const io = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting), { threshold: 0.4 });
@@ -29,44 +33,40 @@ export function StepStage({ steps }: { steps: Step[] }) {
   }, []);
 
   useEffect(() => {
-    if (held || resting || !seen || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!playing || !seen) return;
     const id = window.setTimeout(() => setAt((i) => (i + 1) % steps.length), TURN);
     return () => window.clearTimeout(id);
-  }, [at, held, resting, seen, steps.length]);
+  }, [at, playing, seen, steps.length]);
 
   return (
-    <div
-      ref={root}
-      className={styles.stepStage}
-      onPointerEnter={() => setResting(true)}
-      onPointerLeave={() => setResting(false)}
-      onFocus={() => setResting(true)}
-      onBlur={() => setResting(false)}
-    >
+    <div ref={root} className={styles.stepStage} style={{ "--count": steps.length, "--i": at, "--dot": dot ?? "var(--ink)" } as CSSProperties}>
       <div className={styles.stagePicture}>
         {steps.map((step, i) => (
           <div key={step.title} className={styles.stageSlide} data-on={i === at || undefined} aria-hidden={i !== at}>
-            <Media media={step.media} sizes="(min-width: 1100px) 700px, 100vw" />
+            <Media media={step.media} sizes="(min-width: 1100px) 1000px, 100vw" />
           </div>
         ))}
+        <LoopControls
+          playing={playing}
+          onToggle={() => setPlaying((p) => !p)}
+          onReplay={() => {
+            setAt(0);
+            setPlaying(true);
+          }}
+        />
       </div>
-      <ol className={styles.stageList}>
-        {steps.map((step, i) => (
-          <li key={step.title}>
-            <button
-              type="button"
-              aria-pressed={i === at}
-              onClick={() => {
-                setAt(i);
-                setHeld(true);
-              }}
-            >
-              <span className={styles.stageName}>{step.title}</span>
-              {step.body && <span className={styles.stageLine}>{step.body}</span>}
-            </button>
-          </li>
-        ))}
-      </ol>
+      <div className={styles.stageNames}>
+        <ol data-text="small">
+          {steps.map((step, i) => (
+            <li key={step.title}>
+              <button type="button" aria-pressed={i === at} onClick={() => setAt(i)}>
+                {step.title}
+              </button>
+            </li>
+          ))}
+        </ol>
+        <span className={styles.stageDot} aria-hidden="true" />
+      </div>
     </div>
   );
 }

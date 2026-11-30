@@ -91,3 +91,47 @@
   color: var(--muted);
   cursor: default;
 }
+
+/* Any line, with Edit copy on (Editable.tsx, EditCopy.tsx): a faint outline under the pointer; an edit waiting to go on
+   the page keeps a light red tint */
+.editable {
+  position: relative;
+  border-radius: 3px;
+}
+
+:global(html[data-edit-copy]) .editable {
+  cursor: text;
+}
+
+:global(html[data-edit-copy]) .editable:hover {
+  outline: 1px dashed rgb(0 0 0 / 0.25);
+  outline-offset: 3px;
+}
+
+.editable[data-saved] {
+  background: #fbe4e4;
+}
+
+/* The switch, bottom left, in the nav's glass */
+.toggle {
+  position: fixed;
+  left: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 60;
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-pill);
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  font: inherit;
+  font-size: var(--size-small);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.toggle[aria-pressed="true"] {
+  color: var(--ink);
+}
