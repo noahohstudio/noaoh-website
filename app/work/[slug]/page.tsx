@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { editable } from "@/components/editLine";
 import { EditCopy } from "@/components/EditCopy";
 import type { Metadata } from "next";
@@ -7,15 +6,16 @@ import { notFound, redirect } from "next/navigation";
 import { getProject, nextProject, projects, published } from "@/content/projects";
 import { Nav } from "@/components/Nav";
 import { Media } from "@/components/Media";
-import { StorySection, type Words } from "@/components/StorySection";
+import { RunIn, StorySection, TONES, WORDS, type Notes, type Tone, type Words } from "@/components/StorySection";
 import { CategorySection } from "@/components/CategorySection";
+import { CLOSE_WAYS, Close, type CloseWay } from "@/components/Close";
 import { ReadMore } from "@/components/ReadMore";
 import { FlipText } from "@/components/Flip";
 import { Reveal } from "@/components/Reveal";
 import { Footer } from "@/components/Footer";
 import styles from "@/components/CaseStudy.module.css";
 
-type Props = { params: Promise<{ slug: string }>; searchParams?: Promise<{ words?: string }> };
+type Props = { params: Promise<{ slug: string }>; searchParams?: Promise<{ words?: string; tone?: string; notes?: string; close?: string }> };
 
 export function generateStaticParams() {
   return published.map((project) => ({ slug: project.slug })); // the ones coming soon have no page
@@ -30,12 +30,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // in headlines, then what was learned and who did what.
 export default async function CaseStudy({ params, searchParams }: Props) {
   const { slug } = await params;
-  // ?words=a, b or c, on the local server only: the page with its words blocked out another way, to judge over a whole
-  // case study (StorySection.tsx, Words; Noah, Nov 29). A production build never reads it, so the pages stay static.
+  // The words sit as J (StorySection.tsx), picked Nov 30. On the local server only, ?words=a to i shows one of the ways
+  // passed over, and ?tone=a or c or ?notes=body one of J's own (Noah, Nov 29 and 30). A production build never reads
+  // them, so the pages stay static.
   let words: Words | undefined;
+  let tone: Tone | undefined;
+  let notes: Notes | undefined;
+  let close: CloseWay | undefined;
   if (process.env.NODE_ENV !== "production") {
-    const asked = (await searchParams)?.words;
-    if (asked === "a" || asked === "b" || asked === "c") words = asked;
+    const asked = await searchParams;
+    words = WORDS.find((w) => w === asked?.words);
+    tone = TONES.find((t) => t === asked?.tone);
+    notes = asked?.notes === "body" ? "body" : undefined;
+    close = CLOSE_WAYS.find((c) => c === asked?.close);
   }
   const project = getProject(slug);
   // A locked case study has no page live, so its address goes home, for now, rather than to "page not found" (Noah,
@@ -43,7 +50,7 @@ export default async function CaseStudy({ params, searchParams }: Props) {
   if (!project && projects.some((p) => p.slug === slug && p.locked)) redirect("/");
   if (!project) notFound();
 
-  const { impact, story, lessons, credits } = project;
+  const { impact, story } = project;
   const next = nextProject(slug);
   const index = [
     { id: "impact", title: "Impact" },
@@ -81,111 +88,46 @@ export default async function CaseStudy({ params, searchParams }: Props) {
 
         <div className={styles.body}>
           <article className={styles.story}>
-            <section id="impact">
-              <p className={styles.label} data-text="small">
-                Impact
-              </p>
-              <h2 className={styles.headline} data-text="title">
-                {editable("Impact · Headline", impact.headline)}
-              </h2>
-              <p className={styles.text} data-text="body">
-                {editable("Impact · Context", impact.context)}
-              </p>
-              {impact.proof.length > 0 && (
-                <ul className={styles.proof}>
-                  {impact.proof.map((point, i) => (
-                    <li key={i}>{editable(`Impact · Proof ${i + 1}`, point)}</li>
-                  ))}
-                </ul>
-              )}
-              {impact.more && impact.more.length > 0 && (
-                <ReadMore>
-                  <dl>
-                    {impact.more.map((note) => (
-                      <div key={note.label}>
-                        <dt>{note.label}</dt>
-                        <dd>{editable(`Impact · Read more · ${note.label}`, note.text)}</dd>
-                      </div>
+            {/* Impact's words sit as every section's do (StorySection.tsx, J; Noah, Nov 30): its name run into the
+                headline, the context and proof on the right, Read more's categories set as the name is */}
+            <section id="impact" data-words="j" data-notes="title">
+              <div className={styles.words}>
+                <h2 className={styles.headline} data-text="title">
+                  <RunIn label="Impact" />
+                  {editable("Impact · Headline", impact.headline)}
+                </h2>
+                <p className={styles.text} data-text="body">
+                  {editable("Impact · Context", impact.context)}
+                </p>
+                {impact.proof.length > 0 && (
+                  <ul className={styles.proof}>
+                    {impact.proof.map((point, i) => (
+                      <li key={i}>{editable(`Impact · Proof ${i + 1}`, point)}</li>
                     ))}
-                  </dl>
-                </ReadMore>
-              )}
-            </section>
-
-            {project.categories
-              ? project.categories.map((category) => <CategorySection key={category.id} project={project} category={category} words={words} />)
-              : story.map((section, i) => <StorySection key={section.id} section={section} words={words} n={i + 1} />)}
-
-            {/* The close, in one panel (Noah, Oct 25): the lessons as short numbered rules, then what I
-                owned and contributed to, a line each. The reasoning and the brief-to-launch steps wait
-                behind Read more, after Roy's. Its name everywhere (Noah, Nov 29): "reword "what i learned" into
-                "Lessons learned" everywhere". */}
-            <section id="looking-back">
-              <h2 className={styles.label} data-text="small">
-                Lessons learned
-              </h2>
-              <ol className={styles.rules} data-text="title" style={{ "--count": lessons.length } as CSSProperties}>
-                {lessons.map((lesson, i) => (
-                  <li key={lesson.rule}>
-                    <span className={styles.count}>{i + 1}.</span>
-                    {editable(`Lessons learned · Rule ${i + 1}`, lesson.rule)}
-                  </li>
-                ))}
-              </ol>
-              {credits && (
-                <dl className={styles.roles}>
-                  <div>
-                    <dt>Owned</dt>
-                    <dd>{editable("Lessons learned · Owned", credits.owned.join(", "))}</dd>
-                  </div>
-                  {credits.contributed.length > 0 && (
-                    <div>
-                      <dt>Contributed</dt>
-                      <dd>{editable("Lessons learned · Contributed", credits.contributed.join(", "))}</dd>
-                    </div>
-                  )}
-                </dl>
-              )}
-              <ReadMore>
-                <dl>
-                  {lessons.map((lesson, i) => (
-                    <div key={lesson.rule}>
-                      <dt>{i + 1}.</dt>
-                      <dd>{editable(`Lessons learned · Read more · ${i + 1}.`, lesson.body)}</dd>
-                    </div>
-                  ))}
-                </dl>
-                {credits && credits.process.length > 0 && (
-                  <>
-                    <p className={styles.moreHead}>Brief to launch</p>
+                  </ul>
+                )}
+                {impact.more && impact.more.length > 0 && (
+                  <ReadMore>
                     <dl>
-                      {credits.process.map((item) => (
-                        <div key={item.step}>
-                          <dt>{item.step}</dt>
-                          <dd>{item.body}</dd>
+                      {impact.more.map((note) => (
+                        <div key={note.label}>
+                          <dt data-text="title">{note.label}</dt>
+                          <dd>{editable(`Impact · Read more · ${note.label}`, note.text)}</dd>
                         </div>
                       ))}
                     </dl>
-                  </>
+                  </ReadMore>
                 )}
-              </ReadMore>
+              </div>
             </section>
 
-            {project.footnote && (
-              <div>
-                <p className={styles.footnote} data-text="small">
-                  {project.footnote.map((part, i) =>
-                    typeof part === "string" ? (
-                      part
-                    ) : (
-                      <a key={i} href={part.href}>
-                        <FlipText text={part.text} />
-                      </a>
-                    ),
-                  )}
-                </p>
-              </div>
-            )}
+            {project.categories
+              ? project.categories.map((category) => <CategorySection key={category.id} project={project} category={category} words={words} tone={tone} notes={notes} />)
+              : story.map((section, i) => <StorySection key={section.id} section={section} words={words} n={i + 1} tone={tone} notes={notes} />)}
+
+            {/* The close (Close.tsx), A, a sheet on J's line (Noah, Nov 30: "liking A"); on the local server the panel it
+                replaced and the ways passed over, with ?close=today, b or c */}
+            <Close project={project} way={close} />
           </article>
         </div>
 

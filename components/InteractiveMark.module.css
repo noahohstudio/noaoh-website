@@ -18,7 +18,7 @@
   border: 0;
   border-radius: var(--radius-pill);
   background: none;
-  color: rgb(0 0 0 / 0.3);
+  color: var(--faint);
   transition: color var(--dur-fast) ease;
 }
 

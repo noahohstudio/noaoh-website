@@ -9,6 +9,10 @@
   --bg: #ffffff;
   --ink: #000000;
   --muted: #737373;        /* secondary text, 4.7:1 on white */
+  /* Quieter still: a case study's section names, run into their headlines, and Read more's categories, at 30% black, the
+     Interactive mark's gray at rest (Noah, Nov 30: "30% looks good"). 2.1:1 on white, so only for words the page also
+     says elsewhere (the rail names the same sections) */
+  --faint: rgb(0 0 0 / 0.3);
   --placeholder: #cfcfcf;  /* empty media, from the Figma */
   /* A way out to try a piece: the glass's blue, in the deeper shade highlighted text takes (globals.css, "Highlights"),
      6:1 on white. The lab's "Try it" alone (Noah, Nov 14: "maybe we can add a quick try it, which is colored so that

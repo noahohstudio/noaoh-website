@@ -294,6 +294,490 @@
   max-width: var(--column);
 }
 
+/* Round 2: D, E and F are Split, with Read more's notes in the same two columns (Noah, Nov 30: "Split maybe less
+   dislike ... Maybe the category for the read more stays on the left"): each note's category on the left, on the
+   headline's side, at body size, and its words on the right, where the paragraph is, so they keep its measure. */
+:is([data-words="d"], [data-words="e"], [data-words="f"]) > .words {
+  grid-column: full;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: var(--space-7);
+  align-items: first baseline;
+}
+
+:is([data-words="d"], [data-words="e"], [data-words="f"]) > .words > * {
+  grid-column: 2;
+}
+
+:is([data-words="d"], [data-words="e"], [data-words="f"]) > .words > .label {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+:is([data-words="d"], [data-words="e"], [data-words="f"]) > .words > :is(.headline, .headRow) {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+:is([data-words="d"], [data-words="e"], [data-words="f"]) > .words > .text {
+  grid-row: 2;
+  padding-top: 0;
+}
+
+:is([data-words="d"], [data-words="e"], [data-words="f"]) > .words > .more {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+
+:is([data-words="d"], [data-words="e"], [data-words="f"]) .more dl {
+  max-width: none;
+}
+
+:is([data-words="d"], [data-words="e"], [data-words="f"]) .more dl > div {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: var(--space-7);
+}
+
+:is([data-words="d"], [data-words="e"], [data-words="f"]) .more dt {
+  font-size: var(--size-body);
+}
+
+:is([data-words="d"], [data-words="e"], [data-words="f"]) .more dd {
+  max-width: 62ch; /* the paragraph's measure */
+}
+
+/* D and F: the toggle sits over the paragraph's column only (the left column's width and the gap, as a share of the
+   words' width) */
+:is([data-words="d"], [data-words="f"]) .more summary {
+  margin-left: calc((100% - var(--space-7)) * 5 / 12 + var(--space-7));
+}
+
+/* E · ruled across: the toggle's hairline runs the visual's whole width, and so does one between each note */
+[data-words="e"] .more dl {
+  gap: 0;
+}
+
+[data-words="e"] .more dl > div {
+  padding-block: var(--space-4);
+  border-top: 1px solid rgb(0 0 0 / 0.1); /* Read more's hairline */
+}
+
+[data-words="e"] .more dl > div:first-child {
+  border-top: 0;
+}
+
+/* F · quiet: no hairlines; the toggle is plain text under the paragraph */
+[data-words="f"] .more summary::before,
+[data-words="f"] .more summary::after {
+  display: none;
+}
+
+@media (max-width: 719px) {
+  :is([data-words="d"], [data-words="e"], [data-words="f"]) > .words {
+    grid-column: column;
+    display: block;
+  }
+
+  :is([data-words="d"], [data-words="e"], [data-words="f"]) > .words > .text {
+    padding-top: var(--space-3);
+  }
+
+  :is([data-words="d"], [data-words="e"], [data-words="f"]) .more dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-1);
+  }
+
+  :is([data-words="d"], [data-words="f"]) .more summary {
+    margin-left: 0;
+  }
+}
+
+/* Round 3: other formats entirely (Noah, Nov 30: "for now, liking E. But can we explore different formats entirely
+   too? A few more"). G, H and I keep what E's Read more does: each note's category on the left of its words, at body
+   size, with a hairline between notes. J drops the hairlines (below). */
+:is([data-words="g"], [data-words="h"], [data-words="i"]) .more dl {
+  max-width: none;
+  gap: 0;
+}
+
+:is([data-words="g"], [data-words="h"], [data-words="i"]) .more dl > div {
+  padding-block: var(--space-4);
+  border-top: 1px solid rgb(0 0 0 / 0.1); /* Read more's hairline */
+}
+
+:is([data-words="g"], [data-words="h"], [data-words="i"]) .more dl > div:first-child {
+  border-top: 0;
+}
+
+:is([data-words="g"], [data-words="h"], [data-words="i"]) .more dt {
+  font-size: var(--size-body);
+}
+
+:is([data-words="g"], [data-words="h"], [data-words="i"]) .more dd {
+  max-width: 62ch; /* the paragraph's measure */
+}
+
+/* G · Columns: the label, the headline and the paragraph side by side, in three columns across the visual's width, all
+   on the headline's first line; Read more takes the headline's and the paragraph's columns, the category under the
+   headline and its words under the paragraph */
+[data-words="g"] > .words {
+  grid-column: full;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) minmax(0, 5fr);
+  column-gap: var(--space-7);
+  align-items: first baseline;
+}
+
+[data-words="g"] > .words > .label {
+  grid-column: 1;
+  grid-row: 1;
+  padding-bottom: 0;
+}
+
+[data-words="g"] > .words > :is(.headline, .headRow) {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+[data-words="g"] > .words > .text {
+  grid-column: 3;
+  grid-row: 1;
+  padding-top: 0;
+}
+
+[data-words="g"] > .words > .more {
+  grid-column: 2 / -1;
+  grid-row: 2;
+}
+
+[data-words="g"] .more dl > div {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--space-7);
+}
+
+/* H · Axis: the words hung either side of the page's middle, the line the chapter headers center on (Noah, Oct 28: "the
+   very middle of the screen is where the headers should be centred"). The label and headline set right, against it;
+   the paragraph set left, away from it; a hairline between them runs down to Read more, which already centers there.
+   Read more's notes split on the same line */
+[data-words="h"] > .words {
+  grid-column: full;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--space-7);
+  align-items: first baseline;
+}
+
+[data-words="h"] > .words::before {
+  content: "";
+  grid-column: 1 / -1;
+  grid-row: 1 / 3;
+  justify-self: center;
+  align-self: stretch;
+  width: 1px;
+  background: rgb(0 0 0 / 0.1); /* Read more's hairline */
+}
+
+[data-words="h"] > .words > .label {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: right;
+}
+
+[data-words="h"] > .words > :is(.headline, .headRow) {
+  grid-column: 1;
+  grid-row: 2;
+  text-align: right;
+  text-wrap: balance;
+}
+
+[data-words="h"] > .words > .text {
+  grid-column: 2;
+  grid-row: 2;
+  padding-top: 0;
+}
+
+[data-words="h"] > .words > .more {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+
+[data-words="h"] .more dl > div {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--space-7);
+}
+
+[data-words="h"] .more dt {
+  text-align: right;
+}
+
+/* I · Beside: the visuals take two thirds of the width and the words the last third, beside them, staying in view
+   under the nav while the visuals go by, like a label beside a piece on a wall. The visual still comes first, on the
+   left. It needs the whole stage, so below 1100px it's today's stack. Read more's column is narrow, so each category
+   sits over its words. */
+.story > * > .besideVisuals {
+  grid-column: full;
+  display: grid;
+}
+
+@media (min-width: 1100px) {
+  .story > [data-words="i"]:has(> .besideVisuals) {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    column-gap: var(--space-7);
+    align-items: start;
+  }
+
+  [data-words="i"]:has(> .besideVisuals) > .chapter {
+    grid-column: 1 / -1;
+  }
+
+  [data-words="i"]:has(> .besideVisuals) > .besideVisuals {
+    grid-column: 1;
+  }
+
+  [data-words="i"]:has(> .besideVisuals) > .words {
+    grid-column: 2;
+    position: sticky;
+    top: calc(var(--nav-clear) + var(--space-5));
+    padding-top: 0;
+  }
+}
+
+[data-words="i"] .more dl > div {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-1);
+}
+
+/* J · Run-in: E's columns, with the label leading the headline in gray, on its line and at its size, so the words open
+   on one line rather than two (DESIGN.md: within a line, only color tells one part from another) */
+.runIn {
+  color: var(--muted);
+}
+
+/* The paragraph, Read more's toggle and its notes all start on one line (Noah, Nov 30: "I really want read more and read
+   less to align with the paragraph text, like, perfectly. So if that means moving the paragraph text a little bit to the
+   left, let's do it"): a space-6 short of the middle, where the toggle's label now starts, so it still reads as
+   centered, a few pixels off. Then the paragraph's column runs from that line to the right edge, and the headline's
+   column ends a gap before it. Set in percentages of the words' width, so it holds at every width. */
+[data-words="j"] > .words {
+  --j-line: calc(50% - var(--space-6));
+  grid-column: full;
+  display: grid;
+  grid-template-columns: minmax(0, calc(var(--j-line) - var(--space-7))) minmax(0, 1fr);
+  column-gap: var(--space-7);
+  align-items: first baseline;
+}
+
+[data-words="j"] > .words > * {
+  grid-column: 2;
+}
+
+[data-words="j"] > .words > :is(.headline, .headRow) {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+[data-words="j"] > .words > .text {
+  grid-row: 1;
+  padding-top: 0;
+}
+
+/* Impact's proof sits under its context, then Read more */
+[data-words="j"] > .words > .proof {
+  grid-row: 2;
+}
+
+[data-words="j"] > .words > .more {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+
+/* J's Read more: each note's category on the left at body size, its words on the right at the paragraph's measure, and
+   no line between notes: the toggle's hairline is the one cut (Noah, Nov 30: "every single category doesn't have to have
+   a line between it. because read less, read more already is kind of the defining line that cuts up the section"). A
+   line of body text (24px) between notes in its place. */
+[data-words="j"] .more dl {
+  max-width: none;
+  gap: var(--space-5);
+}
+
+[data-words="j"] .more dl > div {
+  grid-template-columns: minmax(0, calc(50% - var(--space-6) - var(--space-7))) minmax(0, 1fr);
+  column-gap: var(--space-7);
+}
+
+/* The toggle's left hairline stops its gap short of the line, so "Read more" starts on it */
+[data-words="j"] .more summary::before {
+  flex: 0 0 calc(50% - var(--space-6) - var(--space-4));
+}
+
+[data-words="j"]:not([data-notes="title"]) .more dt {
+  font-size: var(--size-body);
+}
+
+/* Or each category set as the run-in label: the title style (StorySection.tsx gives it data-text="title"), in its gray */
+[data-words="j"][data-notes="title"] .more dt {
+  color: var(--faint);
+}
+
+[data-words="j"] .more dd {
+  max-width: 62ch; /* the paragraph's measure */
+}
+
+/* J's run-in, lighter (Noah, Nov 30: "there has to be a little bit more distinction with the color though for the
+   section. Feels a little bit out of place right now. Maybe a little, you know, lighter"): three of the lighter grays the
+   site already sets text in, none new. A, the footer's key symbols; B, the Interactive mark at rest, which ends the
+   same line; C, the rail's dimmed sections, which name the same sections. Each is under --muted's 4.7:1 on white (A
+   2.7:1, B 2.1:1, C 1.8:1), as the rail is; the label repeats what the rail says. */
+[data-words="j"] .runIn {
+  color: var(--faint); /* B, picked (Noah, Nov 30: "30% looks good") */
+}
+
+[data-words="j"][data-tone="a"] .runIn {
+  color: rgb(0 0 0 / 0.38);
+}
+
+[data-words="j"][data-tone="c"] .runIn {
+  color: rgb(0 0 0 / 0.24);
+}
+
+/* The close set as the sections are (Close.tsx; Noah, Nov 30: "we need to problem solve the footer, as its different
+   still. How do we reimagine them"). On J's columns: each part's name on the left in --faint at title size, as Read
+   more's categories are, the part itself from J's line. The rows stand on the words' columns (subgrid), so every part
+   starts on the same line as Read more and the credit. */
+[data-words="j"][data-close] > .words > .more {
+  grid-row: auto;
+}
+
+[data-words="j"][data-close] > .words > :is(.closeRow, .closeSide) {
+  grid-column: 1 / -1;
+}
+
+.closeRow {
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: first baseline;
+}
+
+.closeRow + .closeRow {
+  margin-top: var(--space-5);
+}
+
+.closeSide + .closeRow {
+  margin-top: var(--space-7);
+}
+
+.closeName {
+  grid-column: 1;
+  color: var(--faint);
+}
+
+.closeRow > :last-child {
+  grid-column: 2;
+}
+
+/* A: the rules one under another, starting on J's line with every other line of text, and each number, in --faint
+   with no dot, hanging a --space-6 before its rule, set left so the numbers share one left edge (Noah, Nov 30: "lets
+   make the numbering cleaner, lose the dots, and make sure they are aligned left/centre for the numbers a little before
+   the captions"; then "align the numbers to the left, have the headers be aligned with all text"). Proportional
+   figures: figures of one width pad a 1 on both sides, which set it in from the 2 under it. */
+.closeRules {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.closeRules > li {
+  position: relative;
+}
+
+.closeNumber {
+  position: absolute;
+  left: calc(-1 * var(--space-6));
+  color: var(--faint);
+}
+
+/* B: Owned, Contributed and Brief to launch, a line each, as its paragraph */
+[data-close="b"] .text > p + p {
+  margin-top: var(--space-2);
+}
+
+/* C: today's rules side by side, across the visual's width */
+.closeSide {
+  display: grid;
+  grid-template-columns: repeat(var(--count, 2), minmax(0, 1fr));
+  gap: var(--space-5) var(--space-7);
+  padding: 0;
+  list-style: none;
+}
+
+/* The credit, the case study's last line, on J's line too */
+[data-words="j"][data-close] > .words > .closeCredit {
+  grid-column: 2;
+  margin-top: var(--space-7);
+}
+
+/* On a phone, G, H and J stack as today, in the column, set left; J keeps its run-in */
+@media (max-width: 719px) {
+  :is([data-words="g"], [data-words="h"], [data-words="j"]) > .words {
+    grid-column: column;
+    display: block;
+  }
+
+  :is([data-words="g"], [data-words="h"], [data-words="j"]) > .words > .text {
+    padding-top: var(--space-3);
+  }
+
+  [data-words="g"] > .words > .label {
+    padding-bottom: var(--space-2);
+  }
+
+  [data-words="h"] > .words::before {
+    display: none;
+  }
+
+  [data-words="j"] .more summary::before {
+    flex: 1;
+  }
+
+  .closeRow {
+    display: block;
+  }
+
+  .closeName {
+    padding-bottom: var(--space-1);
+  }
+
+  /* No room to hang in a phone's gutter: the number takes a slot of the same width before its rule */
+  .closeRules > li {
+    display: grid;
+    grid-template-columns: var(--space-6) minmax(0, 1fr);
+    align-items: first baseline;
+  }
+
+  .closeNumber {
+    position: static;
+  }
+
+  .closeSide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-words="j"][data-close] > .words > .closeCredit {
+    margin-top: var(--space-6);
+  }
+
+  [data-words="h"] > .words > :is(.label, .headline, .headRow),
+  [data-words="h"] .more dt {
+    text-align: left;
+  }
+
+  :is([data-words="g"], [data-words="h"], [data-words="j"]) .more dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-1);
+  }
+}
+
 /* B needs a margin wide enough for its label: the 680px column plus about 150px a side ("4  Who it isn't for" and its
    gap), so below a 980px section it stacks as today */
 .story > [data-words="b"] {
