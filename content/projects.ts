@@ -411,7 +411,7 @@ const everyProject: Project[] = [
       // Clay office in New York here, reword"): the crit, Nov 7, at Clay's office in New York, opened on Palit.app live. And
       // "keep the decision number logged, round to prettiest number": decisions.js holds 399 entries (Nov 24), so "Nearly
       // 400", never rounded up past the count; 25 have no reason yet, so not "each with its reason".
-      proof: ["Opened the finals with a live demo at Clay's New York office", "Nearly 400 decisions logged"],
+      proof: ["Opened the finals with a live demo and slide deck at Clay's New York office", "Nearly 400 decisions logged"],
     },
     story: [
       {
@@ -680,10 +680,15 @@ const everyProject: Project[] = [
         // explicitly told to"), and the paragraph already ends on where Palit stands
       },
     ],
-    // Noah's last lines, Nov 30 (desk/copy/palit), word for word: the process lesson and "Show it working." (the sheet's
-    // Lessons 2 and 3; the first, on the product, left unwritten, so two, as Kino has). Owned with "The user research"
-    // and "The user survey" on their own lines, as asked ("put everything after this in their own lines")
+    // Noah's last lines, Nov 30 (desk/copy/palit), word for word: the product lesson, the process lesson and "Show it
+    // working." (the sheet's Lessons 1 to 3; Lesson 1 came in last: "lesson 1 is important, and should be added"). Owned
+    // with "The user research" and "The user survey" on their own lines, as asked ("put everything after this in their
+    // own lines")
     lessons: [
+      {
+        rule: "Less is more.",
+        body: "v3 went from 29 controls down to 16, because the colors themselves tell the stories, not how we present them.",
+      },
       {
         rule: "Workshop before builds.",
         body: "Our biggest calls went through a workshop first, a term I like to use for iterating prototypes in my custom dashboard. It logged 400 decisions, with reasoning documented to ensure that the time spent correlated to results.",
