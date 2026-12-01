@@ -358,12 +358,11 @@ const everyProject: Project[] = [
   // Gouache, then Boomloomlooms."; before that Kino first and BoomLoom after it, Oct 28); the ones still to come last
   {
     slug: "palette",
-    soon: true, // Not live yet: Noah has not cleared Palit to ship (the push of Nov 19 cleared Gouache only)
-    // On locally to see the layout (Noah, Nov 16: "turn it on locally now just to see the layout - the copy i will refine
-    // later"). Not to ship like this: `soon: true` goes back before any push unless Noah says otherwise
+    // Live since Nov 30 (Noah: "Clear Palit, push"), once its last lines were in. Until then it was on only locally and
+    // shipped as `soon`
     title: "Palit", // its real name (Noah, Oct 29)
     // Written from case-studies/palette.md (Palit's own record, read-only at newer projects/palette); every fact as the
-    // record states it, [?] still open. The copy is a draft for Noah to rewrite. The pictures are in public/work/palette,
+    // record states it. The copy is Noah's, from the Copy page and Palit's last lines (Nov 24 to 30). The pictures are in public/work/palette,
     // made in case-studies/palette-workshop (each picked in Review, Nov 15 and 16).
     summary: "A Mac color picker that keeps where colors came from.",
     shape: "designathon",
