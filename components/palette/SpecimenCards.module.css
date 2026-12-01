@@ -32,9 +32,10 @@
   margin: 0;
   background: #fff;
   cursor: pointer;
-  box-shadow:
-    0 0 0 0.5px rgba(0, 0, 0, 0.16),
-    0 0.47cqw 1.4cqw rgba(0, 0, 0, 0.06);
+  /* The site's soft card shadow and no hairline, so the cards read as part of the page (Noah, Nov 30, of an opened card:
+     "shadow shouldnt be so strong as to break the illusion of it being part of the page - i dont want to see a line").
+     They had a half-pixel ring and their own, stronger shadow. */
+  box-shadow: var(--shadow-card);
   transition:
     left var(--out) var(--spring),
     top var(--out) var(--spring),
@@ -64,9 +65,6 @@
 @media (hover: hover) {
   .spec:not([data-open]):hover {
     transform: translateY(-0.16cqw);
-    box-shadow:
-      0 0 0 0.5px rgba(0, 0, 0, 0.18),
-      0 0.94cqw 2.2cqw rgba(0, 0, 0, 0.09);
   }
 }
 
@@ -83,9 +81,7 @@
   z-index: 20;
   cursor: default;
   transform: none;
-  box-shadow:
-    0 0 0 0.5px rgba(0, 0, 0, 0.18),
-    0 2.03cqw 5cqw rgba(0, 0, 0, 0.22);
+  box-shadow: var(--shadow-card);
   transition:
     left var(--in) var(--spring),
     top var(--in) var(--spring),

@@ -10,7 +10,7 @@ type Step = NonNullable<Section["steps"]>[number];
 
 // ms each step holds while the loop plays: 3s, as each of Kino's vote tiles takes its turn (Noah, Nov 30, of BoomLoom's
 // user journey: "this can sift through a quicker"; it was 4s)
-const TURN = 3000;
+export const TURN = 3000; // Palit's deck (DeckStage.tsx) holds two of these after a touch
 
 // A flow as one loop (Noah, Nov 29, of BoomLoom's user journey: "a looping video of each visual, with the titles (read,
 // unfold, etc) at the bottom, with a dot symbolizing which one is shown. Similar to what happens in kino"): one picture

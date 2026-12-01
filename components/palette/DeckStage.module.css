@@ -19,11 +19,30 @@
   box-shadow:
     0 0.7cqw 2.5cqw rgba(20, 20, 24, 0.1),
     0 0 0 1px rgba(20, 20, 24, 0.1);
-  cursor: pointer;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   outline: none;
+}
+
+/* Each side of the stage, over the slides, with the system's own arrow for its side: 35% back, 65% on (DeckStage.tsx) */
+.half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+}
+
+.half[data-side="back"] {
+  left: 0;
+  width: 35%;
+  cursor: w-resize;
+}
+
+.half[data-side="next"] {
+  right: 0;
+  width: 65%;
+  cursor: e-resize;
 }
 
 .stage:focus-visible {

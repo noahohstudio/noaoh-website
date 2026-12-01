@@ -534,7 +534,6 @@ const everyProject: Project[] = [
         body: "Specimen cards keep a sample with everything known about it, and so does Palit's. Your name for a color comes first; until you name it, it's named for where you found it. Similar shows the colors you've kept like it, with where and when you found them.",
         more: [
           { label: "Where it came from", text: "Pantone's chips and the mineral specimen cards on our Are.na board." },
-          { label: "Similar", text: "A distance in OKLab under 2 is nearly identical, under 5 close, and under 7 shows in Kept before." },
         ],
       },
       {
@@ -600,7 +599,7 @@ const everyProject: Project[] = [
             alt: "Palit's archive morphs from version 1's identical tiles to version 2's wall of color to version 3's days: each version leaves in a wave down the page, the window reshapes, and the next arrives row by row, each date, then its colors left to right, then their words",
           },
         ],
-        body: "On Oct 18 the first prototype felt \"stagnant and boring\", the second hid most of each color's story, and the third had grown to 29 controls. Each time we measured what was wrong, workshopped it and rebuilt; v3 came out at 16 controls and 23 words.",
+        body: "On Oct 18 the first prototype felt stagnant and boring, the second hid most of each color's story, and the third had grown to 29 controls. Each time we measured what was wrong, workshopped it and rebuilt; v3 came out at 16 controls and 23 words.",
         more: [
           { label: "Version 1", text: "Color filled 43% of the window, boxed into identical tiles." },
           { label: "Version 2", text: "A wall of color, but a day showed 2 of a color's 9 parts before a click." },
@@ -610,7 +609,8 @@ const everyProject: Project[] = [
       {
         id: "deck",
         label: "The deck",
-        headline: "[A claim about the deck, once its visual is picked]",
+        // Noah's last lines, Nov 30 (desk/copy/palit), word for word
+        headline: "We demo'd the app first at finals, then showed the research behind it.",
         // The film's place (Noah, Nov 15: "Instead of the film, we can just include the slide deck"). F, on stage, chosen
         // (Noah, Nov 18: "Honestly this is probably the way to go about it"), then made interactive (Noah, Nov 18: "Lets make
         // it interactive, its ready to ship"), clicked, swiped or keyed through on the loop's stage
@@ -648,14 +648,17 @@ const everyProject: Project[] = [
           ],
           how: "click or tap the right of the slide for the next one and the left for the one before, swipe, or use the arrow keys.",
         },
-        body: "[The piece in 1 to 3 sentences.]",
+        // Noah's words; the blank they left for the slides after the talk ("i forgot the term of the sections after the end
+        // for critique purposes only - fill this in") is the deck's appendix, as the record has it (entries 379, 393)
+        body: "At the finals in New York, we had ten minutes for the live demo and the deck together. We opened on Palit itself, then 66 of the deck's 128 slides, the rest being tucked into the appendix. These are the research ones: our survey of 17 creatives, the 11 color pickers we studied, and why Palit isn't generative.",
         // The live demo and Clay's office moved up to the impact's first proof (Noah, Nov 24); what's left here is the build
-        more: [{ label: "The finals", text: "For the crit we built Palit.app, a native Mac shell around the prototype that picks real colors. [? the critique]" }],
+        more: [{ label: "The finals", text: "The film's prototype only pretended to pick. For the crit we built Palit.app, a native Mac shell around v3 that picks real colors and keeps real context." }],
       },
       {
         id: "horizon",
         label: "On the horizon",
-        headline: "[A claim about where Palit goes next, with Noah]",
+        // Noah's last lines, Nov 30 (desk/copy/palit), word for word
+        headline: "Colors aren't only found on desktops, so Palit won't stay on one.",
         // Round 4 (Nov 16): the deck's phone mockup, still, in Apple's iPhone 17 (Apple Design Resources; the notice is
         // beside the files). The photos are v3's desk photos standing in for a camera, and the places' names are drafts
         media: [
@@ -672,17 +675,35 @@ const everyProject: Project[] = [
             alt: "Two iPhones: one points its camera at a sunlit stone corner building under a deep blue sky, a large loupe at the center of the screen magnifying the stone with its color below, Palit's card as the shutter; the other shows Palit's Days keeping that stone first, with the sky's blue and a tree's dark green beside it, and a red brick corner in Chinatown below",
           },
         ],
-        body: "[The piece in 1 to 3 sentences.]",
-        more: [{ label: "Where it stands", text: "Noah: \"Currently trying to build Palette into an actual scalable tool or product that people are looking for.\"" }],
+        body: "Our deck showed where Palit could live next, rough on purpose: a phone, plugins for design tools such as Figma, the Mac's own Colors window, Windows OS and as an MCP. We took the phone furthest. Now I'm building Palit into an actual, scalable product, one that takes color from life.",
+        // No Read more: its quote of Noah went (Noah, Nov 30: "i dont like the quoting - please dont do this again unless
+        // explicitly told to"), and the paragraph already ends on where Palit stands
       },
     ],
+    // Noah's last lines, Nov 30 (desk/copy/palit), word for word: the process lesson and "Show it working." (the sheet's
+    // Lessons 2 and 3; the first, on the product, left unwritten, so two, as Kino has). Owned with "The user research"
+    // and "The user survey" on their own lines, as asked ("put everything after this in their own lines")
     lessons: [
-      { rule: "[? Noah's first rule]", body: "[? one sentence on where it came from]" },
-      { rule: "[? Noah's second rule]", body: "[? one sentence on where it came from]" },
+      {
+        rule: "Workshop before builds.",
+        body: "Our biggest calls went through a workshop first, a term I like to use for iterating prototypes in my custom dashboard. It logged 400 decisions, with reasoning documented to ensure that the time spent correlated to results.",
+      },
+      {
+        rule: "Show it working.",
+        body: "At the finals we opened on Palit itself, live, before a single slide, engaging our audience from the start.",
+      },
     ],
     credits: {
-      owned: ["[? product design and creative direction]", "[? the system and prototypes]", "[? the film's script and motion]"],
-      contributed: ["[? the logo and brand, with Daeun]", "[? the research and the survey]"],
+      owned: [
+        "Product design and creative direction",
+        "The design system and the prototypes, v1 to v3",
+        "The film's script, motion and edit",
+        "Palit.app's direction",
+        "The finals deck and the live demo",
+        "The user research",
+        "The user survey",
+      ],
+      contributed: ["The logo and the brand, with Daeun"],
       process: [
         { step: "The brief", body: "Oct 16: a product one group would love, centered on storytelling." },
         { step: "The system", body: "Oct 17: a native shell with a raw, archival heart." },
@@ -1290,7 +1311,8 @@ const everyProject: Project[] = [
               more: [
                 {
                   label: "The turn",
-                  text: "“We're making basically Rivet for AI agents. It's browser native. It runs on any agent you might have it plugged into as a command.” (Kaya and me, Nov 9)",
+                  // Told, not quoted (Noah, Nov 30: no quoting unless asked)
+                  text: "On Nov 9, Kaya and I described it as basically Rivet for AI agents: browser native, and running on any agent you might have it plugged into, as a command.",
                 },
                 {
                   label: "What stayed",
