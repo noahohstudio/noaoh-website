@@ -94,21 +94,25 @@ export const site = {
       // Built in the lab-pieces session (Nov 14), public at noahohstudio.github.io/flipbook-scroll: an endless strip of
       // frames from moments of Noah's life that plays like a flipbook when scrolled fast enough. Its preview is the piece's
       // own card mode, one screen refresh per video frame, so it must stay 60fps: any frame-rate change undoes the effect.
-      // It starts and ends on white; the still is for reduced motion. No interactivity yet (Noah, Nov 14). Newest first.
+      // The still is for reduced motion. No interactivity yet (Noah, Nov 14). Newest first.
       title: "Flipbook Scroll",
       context: "Interactive piece, 2026", // [? Noah to confirm]
       ratio: "16 / 9",
       // Noah's own words, from the piece's About
       note: "Lately, I've been interested in taking the moments of my life I value, and finding new ways to play with them, reliving them as I do.",
-      // Since Nov 14 its card is the whole experience, filmed start to finish, in a desktop window the site draws (Noah:
-      // "I think the overview inside our lab could be much prettier. Maybe it's shown on a surface, maybe as a desktop
-      // window"; "film the entire experience from start to finish ... send that off to the website session so that it can
-      // make it look prettier with maybe a frame"): the live page at 1280 × 720, drawn at 1.5×, 60fps, 12s, from white
-      // to white. The card-mode loop before it (flipbook-scroll.*) stays in public/lab.
-      video: "/lab/flipbook-scroll-experience.mp4",
-      webm: "/lab/flipbook-scroll-experience.webm",
-      poster: "/lab/flipbook-scroll-experience-poster.jpg",
-      still: "/lab/flipbook-scroll-experience-still.jpg",
+      // In a desktop window the site draws (Noah, Nov 14: "Maybe it's shown on a surface, maybe as a desktop window").
+      // Since Nov 30 it's always moving, with no loader and no white (Noah: "lets make sure the flipbook scroll is always
+      // spinning. No loading, just slowing down, still, and playing the animation. looped seamlessly"): the page after
+      // its loader, 1280 × 720 drawn at 1.5×, 60fps, 13.2 s, on the strip's own physics (flipbook.js). At rest on Rooftop
+      // with Roy's first frame, flicked, playing for 6 s, let go, slowing, and at rest again one whole pass of the moment
+      // on, so the last frame is the first and the loop joins at rest. The moment's own cut back to its start goes by in
+      // the slowing, as photos sliding. Rendered by scripts/flipbook-loop (not pushed). Its
+      // whole-experience film from Nov 14 (flipbook-scroll-experience.*) and the card-mode loop (flipbook-scroll.*) stay
+      // in public/lab.
+      video: "/lab/flipbook-scroll-loop.mp4",
+      webm: "/lab/flipbook-scroll-loop.webm",
+      poster: "/lab/flipbook-scroll-loop-poster.jpg",
+      still: "/lab/flipbook-scroll-loop-still.jpg",
       window: true,
       // "Try it" in its open frame, to the live piece in a new tab (Noah, Nov 14: "I'm curious on how we can allow users
       // to try it if they want to. Maybe that's in the caption somewhere")
