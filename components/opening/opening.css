@@ -1,0 +1,295 @@
+/*
+  The opening (NameIntro.tsx), on the site since Dec 11 (components/world/World.tsx). On with
+  html[data-intro="name"], set before the page is drawn, so the white is there from the first frame and the site never
+  flashes in before it. The pieces of work it cuts through (pieces.tsx) are styled here too, for the sound workshop.
+*/
+
+[data-intro-cover] {
+  display: none;
+}
+
+html[data-intro="name"] [data-intro-cover]:not([data-done]) {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 2147482000; /* the loader's place: over everything but the grain */
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* The loader steps aside for it (Loader.tsx, its data-veil; by attribute, since a production build renames classes) */
+html[data-intro="name"] [data-veil]:not([data-intro-cover]) {
+  display: none;
+}
+
+/* The pieces of work, each in the middle of the white, one at a time, small (Noah, Dec 8: "at a very small scale"):
+   a phone 160px tall, a laptop 256px wide (space-10 + space-6, and two space-10s), Wispr's pills at the body size */
+[data-intro-piece] {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Proposal, not a token: the slight shadow (Noah, Dec 8: "on white, like no background, but with a very slight
+   shadow"), the cards' resting shadow (HomeB2.module.css) at a piece's small size, following each mockup's own outline */
+[data-intro-piece],
+[data-piece-shown] {
+  /* a little more since (Noah, Dec 8: "The icons could have slighty more shadow"): was 0.05 and 6px 14px at 0.07 */
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 8px 18px rgb(0 0 0 / 0.1));
+}
+
+[data-intro-piece] img,
+[data-piece-shown] img {
+  display: block;
+  width: calc(2 * var(--space-10));
+  height: auto;
+  user-select: none;
+}
+
+/* Phones and bare phone screens, all at the Kino phone's height (the screens of Dec 10, pieces.tsx) */
+[data-intro-piece="kino-phone"] img,
+[data-piece-shown="kino-phone"] img,
+[data-piece-shown="kino-taste"] img,
+[data-piece-shown="kino-rank"] img,
+[data-piece-shown="kino-match"] img,
+[data-piece-shown="kino-profile"] img,
+[data-piece-shown="kino-vote"] img,
+[data-piece-shown="kino-whats-next"] img,
+[data-piece-shown="kino-groups"] img,
+[data-piece-shown="kino-film"] img,
+[data-piece-shown="kino-my-films"] img,
+[data-piece-shown="kino-people"] img {
+  width: auto;
+  height: calc(var(--space-10) + var(--space-6));
+}
+
+/* Windows and cards a step under the laptops' width; the terminal and the RFC mark smaller again. The MacBooks and
+   the laptop with its phone keep the laptops' width (the rule above) */
+[data-piece-shown^="palit-card"] img,
+[data-piece-shown="palit-days"] img,
+[data-piece-shown="palit-table"] img,
+[data-piece-shown="palit-figma"] img {
+  width: calc(var(--space-10) + var(--space-8));
+}
+
+/* The MacBooks at like sizes (Noah, Dec 11: "make sure in the icons workshop that all the MacBook icons are similar
+   sizes? They don't have to be the exact same, especially with the middle one. The middle one can be a little smaller,
+   but other ones maybe they could shrink just a little bit"). At the laptops' width each picture's laptop came out
+   200 to 249px, since each picture has its own margin round it; the bigger ones are brought to 224px of laptop
+   (space-10 + space-9), each width divided by the share of its picture its laptop fills, as measured: Kino's laptop
+   0.912, Palit's every color 0.965, Wispr's three 0.964. Palit's Spectrum (the middle, 218, smaller again after B's
+   snap), Kino's Explore (218) and Kino's laptop with its phone (200) stay as they were */
+[data-piece-shown="kino-laptop"] img {
+  width: calc((var(--space-10) + var(--space-9)) / 0.912);
+}
+
+[data-piece-shown="palit-found-mac"] img {
+  width: calc((var(--space-10) + var(--space-9)) / 0.965);
+}
+
+[data-piece-shown^="wispr-"] img {
+  width: calc((var(--space-10) + var(--space-9)) / 0.964);
+}
+
+[data-piece-shown="gouache-terminal"] img,
+[data-piece-shown="rfc-mark"] img {
+  width: calc(var(--space-10) + var(--space-6));
+}
+
+[data-piece-shown="boomloom-mark"] img {
+  width: auto;
+  height: var(--space-9);
+}
+
+/* The candidates gathered Dec 9 (pieces.tsx), sized to sit with the rest: square ones a step under the phone, the
+   flat ones (pages, screens, the wordmark) by width */
+[data-piece-shown^="sonic-eden-button"] img,
+[data-piece-shown^="sonic-eden-coin"] img,
+[data-intro-piece^="sonic-eden-button"] img,
+[data-intro-piece^="sonic-eden-coin"] img {
+  width: auto;
+  height: var(--space-10);
+}
+
+/* The effects on their tiles, with room round them (Dec 10: "bring the background back to the VSTs, just like the
+   button, but give ample spacing"), a step taller than the button so the panels keep their size */
+[data-piece-shown^="sonic-eden-vst"] img,
+[data-intro-piece^="sonic-eden-vst"] img {
+  width: auto;
+  height: calc(var(--space-10) + var(--space-6));
+}
+
+/* A step bigger (Dec 10: "Sonic Eden could be slightly bigger"): 128 to 160 */
+[data-piece-shown="sonic-eden-wordmark"] img,
+[data-intro-piece="sonic-eden-wordmark"] img {
+  width: calc(var(--space-10) + var(--space-6));
+}
+
+[data-piece-shown^="gouache"] img,
+[data-intro-piece^="gouache"] img {
+  width: auto;
+  height: var(--space-10);
+}
+
+/* No shadow of ours where the picture has its own or is only lines or a mark: the zine's spread, its book's shadow;
+   the outlines are hairlines a shadow would smudge; the marks are flat. The effects are on tiles again (Dec 10), so
+   they take the shadow like the button */
+[data-piece-shown^="boomloom"],
+[data-intro-piece^="boomloom"],
+[data-piece-shown="rfc-mark"] {
+  filter: none;
+}
+
+/* The outlines are drawn in the page's pixels (public/workshop/icons/boomloom-abc.svg), so they show at their own size
+   and the lines keep their weight */
+[data-piece-shown="boomloom-abc"] img,
+[data-intro-piece="boomloom-abc"] img {
+  width: auto;
+}
+
+/* Wispr × STEM as the case study draws it: the formula card over Flow's bar (Noah, Dec 8: "make it consistent with how
+   the equation bar is actually shaped. And, make the equation bar bigger than the dictation bar, make the dictation bar
+   the purple color and slightly smaller"). Wispr's pieces (newer projects/wispr x stem/design/pieces/flowbar-v2.css,
+   rendition A, ".card2" over ".b2") at three fifths, so the formula comes to the body size: the card a rounded
+   rectangle with a dark edge, its formula in Wispr's cream; under it the bar, a pill with Wispr's light edge, its wave
+   in Wispr's lavender, "dawn", as it turns while it hears math (pieces/bar-signal-v1.html, B). Colors from Wispr's
+   design system (design-system/wispr/tokens.css) */
+[data-flow-pills] {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--size-body);
+  line-height: 1;
+}
+
+/* The card: 18px corners and 18 by 30 padding at three fifths, to the nearest steps */
+[data-equation] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid #4d4a42;
+  border-radius: var(--space-3);
+  background: #1a1a1a;
+  color: #ffffeb;
+}
+
+/* The bar: 40px tall at three fifths (space-5), its ends round */
+[data-wave] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--space-5);
+  padding: 0 var(--space-3);
+  border: 1px solid #edece5;
+  border-radius: 999px;
+  background: #1a1a1a;
+  color: #f0d7ff;
+}
+
+/* The formula as the case study sets it, a math face: italic letters, upright figures */
+[data-formula] {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  font-family: "Times New Roman", Georgia, serif;
+  white-space: nowrap;
+}
+
+[data-formula] i {
+  font-style: italic;
+}
+
+[data-formula] sub {
+  font-size: 0.7em;
+  line-height: 0;
+  vertical-align: -0.3em;
+}
+
+[data-frac] {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.78em;
+  line-height: 1.15;
+}
+
+[data-frac] > :first-child {
+  padding: 0 0.15em 0.1em;
+  border-bottom: 1px solid currentColor;
+}
+
+/* The bar's wave, still: Wispr's bars (3px wide, 4px apart, flowbar.css) at three fifths, in a few heights */
+[data-wave] {
+  gap: 3px;
+}
+
+[data-wave] i {
+  width: 2px;
+  height: 3px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+[data-wave] i:nth-child(3n + 2) {
+  height: 6px;
+}
+
+[data-wave] i:nth-child(4n + 3) {
+  height: var(--space-2);
+}
+
+[data-wave] i:nth-child(5n + 1) {
+  height: var(--space-1);
+}
+
+/* The name at the end, small, as the top left has it: Geist at the small size, its tracking, in ink (RailShell.module.css,
+   .crumb; Noah, Dec 8: "they could be smaller. Honestly, the size of our rail text or the top left"), each word moved
+   from the middle of the screen */
+/* The grid the work grows on (grid.ts): each piece centered on its place, at the grid's scale, hidden until its beat */
+[data-intro-field] {
+  position: absolute;
+  inset: 0;
+}
+
+[data-intro-cell] {
+  position: absolute;
+  width: max-content; /* its own size, so the ones at the screen's edge aren't squeezed */
+  display: grid;
+  place-items: center;
+  translate: -50% -50%;
+  scale: var(--icon-scale, 1);
+  opacity: 0;
+}
+
+[data-intro-word] {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  font-family: var(--font);
+  font-weight: var(--weight-regular);
+  /* Up the scale twice: 13px to the body's 16 (Noah, Dec 9: "I think my name could be a little bigger"), then to the
+     title's 20 (Dec 10: "I think it could be just a little bit bigger too"); back down to the body's 16 once it stopped
+     moving (Dec 10, evening: "the name no longer moves, it's just a click. For this reason, I think it could also just
+     be smaller") */
+  font-size: var(--size-body);
+  letter-spacing: var(--tracking-body);
+  line-height: 1;
+  white-space: pre;
+  color: var(--ink);
+  opacity: 0;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-intro="name"] [data-intro-cover] {
+    display: none;
+  }
+}

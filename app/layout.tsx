@@ -12,6 +12,7 @@ import { railStudies } from "@/components/v2/nav/stage";
 import { TypeScope } from "@/components/v2/type/TypeScope";
 import stage from "@/components/v2/nav/Stage.module.css";
 import { Scroll } from "@/components/Scroll";
+import { World } from "@/components/world/World";
 import "./globals.css";
 
 const geist = Geist({
@@ -61,6 +62,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Script id="js-flag" strategy="beforeInteractive">
           {`document.documentElement.classList.add('js');if(new URLSearchParams(location.search).has('caps'))document.documentElement.classList.add('caps')`}
         </Script>
+        {/* The opening, the sound and the view toggle (World.tsx), live since Dec 11 */}
+        <World />
         <Loader />
         <a className="skip-link" href="#main">
           Skip to content

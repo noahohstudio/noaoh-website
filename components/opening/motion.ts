@@ -1,8 +1,7 @@
 /*
-  The opening's timing, shared: the opening (the workshop's intro folder, local only) and the lab, which ships, play the
-  same beats, the same snap and the same ring (Noah, Dec 11: "fix the lab so that it reflects our intro animation").
-  Moved here from intro/grid.ts and intro/NameIntro.tsx on Dec 11; those re-export them, and the sound workshop's
-  sliders still move these same objects.
+  The opening's timing, shared: the opening (NameIntro.tsx, beside it) and the lab play the same beats, the same snap
+  and the same ring (Noah, Dec 11: "fix the lab so that it reflects our intro animation"); the sound workshop's sliders
+  still move these same objects. Both live since Dec 11.
 */
 
 // The timing, for the workshop's sliders too: a click every 400ms, the hard cuts' pace (Dec 8); the full screen held
