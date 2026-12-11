@@ -19,6 +19,13 @@
   opacity: 0.8;
 }
 
+/* Over About's photos the photo is the pointer (AboutB2.tsx sets data-picture-cursor on <html> for as long as one is
+   up, and hands back as it fades), so the dot steps aside with the arrow (Noah, Dec 11: "in About, when you're over a
+   photograph, the custom cursor should disappear") */
+:global(html[data-picture-cursor]) .dot {
+  opacity: 0;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .dot {
     transition: opacity var(--dur-fast) linear;

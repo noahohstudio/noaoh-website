@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { createPortal } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 import { FlipText } from "@/components/Flip";
 import { Media } from "@/components/Media";
 import { LAB_PIECES, useReducedMotion, type Piece } from "@/components/v2/lab/shared";
@@ -559,11 +559,14 @@ export function LabD({ replay: replayable = false }: { replay?: boolean }) {
     if (shown === null || phase.current === "closing") return;
     phase.current = "closing";
     const tile = boxes.current.get(shown);
+    // The open piece goes first, then its animations let go: the other way round, the piece stood back in the middle,
+    // whole, for a frame before it went (Noah, Dec 11: "as soon as I click off of it, I see a very quick glitch of the
+    // lab piece again on my screen before it disappears")
     const finish = () => {
+      flushSync(() => setShown(null));
       restore();
       phase.current = null;
       held.current = false;
-      setShown(null);
       buttons.current.get(shown)?.focus({ preventScroll: true });
     };
     const fadeOut = (el: Element | null, duration: number) =>

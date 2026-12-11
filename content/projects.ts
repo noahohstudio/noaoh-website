@@ -2364,7 +2364,9 @@ const everyProject: Project[] = [
     title: "Sonic Eden",
     summary: "[One line on what it is, up to 10 words.]",
     shape: "product",
-    discipline: "Web designer + web developer",
+    // "web" once (Noah, Dec 11: "We don't have to say web twice with the Sonic Eden card. Just web designer plus developer
+    // should be fine, and I think it'll fit in one line if we do that")
+    discipline: "Web designer + developer",
     year: "2026",
     card: "16 / 9",
     cover: {
@@ -2380,7 +2382,7 @@ const everyProject: Project[] = [
       alt: "Sonic Eden's loader: the name, thin and gray on light gray, blurs in, shimmers pink, orange and yellow, and blurs away",
     },
     slate: [
-      { label: "Role", value: "Web designer + web developer" },
+      { label: "Role", value: "Web designer + developer" },
       { label: "Team", value: "[Who you worked with]" },
       { label: "Timeline", value: "[Quarter, year: Q4 2026]" },
       { label: "Stage", value: "[?]" },
