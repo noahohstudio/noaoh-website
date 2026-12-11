@@ -177,10 +177,12 @@ html.caps body {
 /* Grain: a fine, still noise over everything, pictures included, after Rachel's (Noah, Oct 28: "a very slight noise
    overlay, on everything"; of the two tried, "Over everything", the one exception to effects never touching pictures).
    One tile of fractal noise, black at a few percent: white drops about 1.5% on average (251 of 255), read as texture,
-   not tint. Not on the desk's own pages, so a screen of the site framed in Review isn't grained twice. */
+   not tint. Not on the desk's own pages, so a screen of the site framed in Review isn't grained twice.
+   Its strength went up one step of the type's 1.25 ratio, 0.06 to 0.075 (Noah, Dec 8: "bump up the noise on my page just
+   a little bit more... a little bit more noticeable, but again, not distracting or too much"). */
 :root {
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.8 -0.68'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --grain-strength: 0.06;
+  --grain-strength: 0.075;
 }
 
 body::after {
@@ -264,6 +266,15 @@ html[data-hl="yellow"] {
   body:not(:has(main[data-desk])) {
     --gutter: max(calc(100vw - var(--rail-room) - (1100px - 2 * var(--rail-room))), var(--gutter-edge));
     padding-left: calc(var(--rail-room) - var(--gutter));
+  }
+}
+
+/* The pointer: a small gray dot in place of the arrow (Cursor.tsx, Noah, Dec 8), only once that's running and only for
+   a mouse. Frames keep their own pointer */
+@media (hover: hover) and (pointer: fine) {
+  :root[data-dot-cursor],
+  :root[data-dot-cursor] *:not(iframe) {
+    cursor: none !important;
   }
 }
 

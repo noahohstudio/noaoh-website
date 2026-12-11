@@ -7,6 +7,7 @@ import { SelectionColor } from "@/components/SelectionColor";
 import { Loader } from "@/components/Loader";
 import { SiteRail } from "@/components/v2/nav/SiteRail";
 import { SoonCursor } from "@/components/SoonCursor";
+import { Cursor } from "@/components/Cursor";
 import { railStudies } from "@/components/v2/nav/stage";
 import { TypeScope } from "@/components/v2/type/TypeScope";
 import stage from "@/components/v2/nav/Stage.module.css";
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SelectionColor />
         <SiteRail studies={railStudies} />
         <SoonCursor />
+        <Cursor />
       </body>
     </html>
   );

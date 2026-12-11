@@ -1,0 +1,279 @@
+/*
+  The lab on the opening's grid (LabD.tsx, since Dec 11): one screen of white beside the rail and nothing under it, a
+  tile for each piece in the middle of it, and an open piece over everything, as on the lab before
+  (components/v2/lab/LabC.module.css, whose rules for the open piece and the window are copied here).
+*/
+
+/* The room: the screen's height, a --space-8 in from the top and bottom; across, from the rail's edge to a --space-8
+   short of the right (LabD.tsx, measured). The tiles fit inside it */
+.lab {
+  position: relative;
+  height: 100svh;
+  min-height: calc(6 * var(--space-9));
+  overflow: clip;
+  padding: var(--space-8) 0;
+}
+
+/* The group's middle, from which every tile is placed */
+.field {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* A tile is one button, placed by LabD.tsx. Out of sight until the entrance brings it in, on the opening's beats
+   (LabD.tsx sets its opacity as it arrives); the camera moves it with `translate`, the entrance with `transform` */
+.tile {
+  position: absolute;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  opacity: 0;
+  cursor: zoom-in;
+}
+
+.tile:focus-visible {
+  outline: none;
+}
+
+.lift {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Hovered or reached with the keyboard, it rises 2px, nothing more, as on today's lab (LabC.module.css, .tile) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lift {
+    transition: translate var(--dur-mid) var(--ease);
+  }
+
+  .tile:hover .lift,
+  .tile:focus-visible .lift {
+    translate: 0 -2px;
+  }
+}
+
+/* Reached with the keyboard, it also shows a ring in the glass's blue, so it's plain which one Enter opens */
+.tile:focus-visible .box {
+  outline: 2px solid var(--link);
+  outline-offset: var(--space-1);
+}
+
+/* Every lab piece's corners, rounded just slightly (tokens.css, --radius-lab), with the opening pieces' slight shadow
+   round the shape (intro.css, [data-piece-shown]; Noah, Dec 8: "on white, like no background, but with a very slight
+   shadow", then "The icons could have slighty more shadow"), so the near-white pieces keep an edge on the white page.
+   Proposal, not a token: the same two shadows, as a box-shadow on the rounded box. A piece in a window has the
+   window's own shadow instead */
+.box {
+  --corner: var(--radius-lab);
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--corner);
+  background: color-mix(in srgb, var(--ink) 6%, var(--bg));
+}
+
+.tile .box:not([data-window]) {
+  box-shadow:
+    0 1px 3px rgb(0 0 0 / 0.07),
+    0 8px 18px rgb(0 0 0 / 0.1);
+}
+
+/* The picture inside is clipped to the corners, which takes a playing video's corners in every browser (LabC) */
+.box:not([data-window]) > :first-child {
+  clip-path: inset(0 round var(--corner));
+}
+
+.box:has(video[data-playing]),
+.box[data-window] {
+  background: none;
+}
+
+/* While its piece is open, its place stands empty */
+.tile[data-away] .box {
+  opacity: 0;
+}
+
+/* Replay, in the workshop only: small and quiet at the bottom of the room, under the group's middle (LabD.tsx sets
+   left) */
+.controls {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-5);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  translate: -50% 0;
+  white-space: nowrap;
+  font-size: var(--size-small);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.option {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  transition: color var(--dur-fast) ease;
+}
+
+.option:hover,
+.option:focus-visible,
+.option[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+/* ——— A desktop window round a piece that asks for one (LabC.module.css, "A desktop window") ——— */
+
+.window {
+  container-type: inline-size;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pane {
+  --px: calc(100cqw / 1280);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: max(calc(10 * var(--px)), var(--corner, 0px));
+  background: var(--bg);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink) 6%, transparent),
+    var(--shadow-card);
+}
+
+.bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(8 * var(--px));
+  height: calc(28 * var(--px));
+  padding-inline: calc(8 * var(--px));
+  background: color-mix(in srgb, var(--ink) 6%, var(--bg));
+}
+
+.bar > i {
+  width: calc(12 * var(--px));
+  height: calc(12 * var(--px));
+  border-radius: 50%;
+  background: var(--placeholder);
+}
+
+/* ——— The open piece, over everything (LabC.module.css) ——— */
+
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+
+/* Everything behind goes soft under a wash of the page's own paper: the one blur, and never on the piece */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.dialog {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  outline: none;
+}
+
+.figure {
+  --room: 248px;
+  width: min(880px, calc(100vw - 2 * var(--gutter)), calc((100svh - var(--room)) * var(--ar, 1)));
+  margin: 0;
+}
+
+@media (max-width: 719px) {
+  .figure {
+    --room: 196px;
+  }
+}
+
+.figure .frame {
+  --corner: var(--radius-lab-open);
+  height: auto;
+  transform-origin: 0 0;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-5);
+  padding-top: var(--space-4);
+  clip-path: inset(0 -32px -32px -32px);
+}
+
+.title {
+  font-size: var(--size-title);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-title);
+}
+
+.kind {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  column-gap: var(--space-4);
+  color: var(--muted);
+  font-size: var(--size-small);
+  letter-spacing: 0;
+}
+
+.try {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.note {
+  grid-column: 1 / -1;
+  max-width: 52ch;
+  font-size: var(--size-small);
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.close {
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-6);
+  margin: calc(-1 * var(--space-2));
+  padding: var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--size-small);
+  letter-spacing: 0;
+  transition: color var(--dur-fast) ease;
+}
+
+.close:hover,
+.close:focus-visible {
+  color: var(--ink);
+}
+
+@media (max-width: 719px) {
+  .close {
+    top: var(--space-3);
+    right: var(--space-4);
+  }
+}

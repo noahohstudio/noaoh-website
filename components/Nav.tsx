@@ -105,7 +105,8 @@ export function Nav({
             aria-current={section === "intro" ? "true" : undefined}
             onClick={poke}
           >
-            <FlipText text={site.name.toLowerCase()} />
+            {/* In capitals (Noah, Dec 8: "capitalize the first letter of my name and last name just everywhere it shows") */}
+            <FlipText text={site.name} />
           </Link>
         )}
         {sections && <SectionMenu items={sections} tree={tree} branch={branch} />}

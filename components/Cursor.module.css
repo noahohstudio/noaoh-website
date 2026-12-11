@@ -1,0 +1,33 @@
+/* The pointer (Cursor.tsx): a small gray dot centered on the pointer's tip, over everything but the "soon" word (100,
+   SoonCursor.module.css). Sonic Eden's is 9px of light gray at 80%; here the 8px step (--space-2) in the site's gray,
+   at the same 80%. Its size is set on a spring as it goes (scale) */
+.dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99;
+  width: var(--space-2);
+  height: var(--space-2);
+  margin: calc(var(--space-2) / -2) 0 0 calc(var(--space-2) / -2);
+  border-radius: 50%;
+  background: var(--muted);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.dot[data-on] {
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dot {
+    transition: opacity var(--dur-fast) linear;
+  }
+}
+
+/* A touch screen, or a pen: no pointer to draw */
+@media not ((hover: hover) and (pointer: fine)) {
+  .dot {
+    display: none;
+  }
+}

@@ -56,15 +56,17 @@ const items: Item[] = studies.flatMap((study, i): Item[] => [
     : []),
 ]);
 
-// A case study: the lifted card, then its name and one line, with the year (or "Coming soon") at the far edge
+// A case study: the lifted card, then its name, and its line, the role, at the far edge. No year: it was the same on
+// every card (Noah, Dec 8: "let's take the year off of all of them because they're all the same year, and then we put
+// that information to the right instead"). One still to come says "Coming soon" beside its name
 function StudyCard({ study }: { study: Study }) {
   const caption = (
     <div className={styles.caption} data-text="small">
       <p className={styles.name}>
         <span className={styles.title}>{study.href ? <FlipText text={study.title} /> : study.title}</span>
-        <span className={styles.line}>{study.href ? <FlipText text={study.line} /> : study.line}</span>
+        {!study.href && <span className={styles.meta}>{study.meta}</span>}
       </p>
-      <p className={styles.meta}>{study.meta}</p>
+      <p className={styles.line}>{study.href ? <FlipText text={study.line} /> : study.line}</p>
     </div>
   );
   return study.href ? (

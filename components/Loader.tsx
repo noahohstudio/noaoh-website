@@ -21,9 +21,12 @@ export function Loader() {
     return () => window.clearTimeout(timer);
   }, []);
 
-  if (gone || pathname.startsWith("/desk")) return null;
+  // Not on the desk, nor on the lander renditions, which open with their own animation of the name (Noah, Dec 7: "a much
+  // more astounding opening animation of my name"; /workshop/lander)
+  if (gone || pathname.startsWith("/desk") || pathname.startsWith("/workshop/lander") || pathname.startsWith("/workshop/opener") || pathname.startsWith("/workshop/home")) return null;
   return (
-    <div className={styles.loader} aria-hidden="true">
+    // data-veil: it covers the page as the site opens; the lab waits for it to go before its pieces click in (LabD.tsx)
+    <div className={styles.loader} aria-hidden="true" data-veil>
       <span className={styles.mark}>
         <i />
         <i />

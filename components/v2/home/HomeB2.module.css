@@ -9,12 +9,14 @@
   padding: 0 var(--gutter);
 }
 
-/* The opening: a line or two, a third of the way down, with lots of air */
+/* The opening: a line or two, a quarter of the way down, with lots of air. A third, with a space-10 under it, until
+   Noah's "a little bit higher up to reveal the card a little bit more in the viewport, just a little bit more, not
+   fully" (Dec 8): at 1440 × 900 the first card shows 42% where it showed 30% */
 .opening {
   display: grid;
   gap: var(--space-7);
-  padding-top: max(calc(var(--nav-clear) + var(--space-9)), 30svh);
-  padding-bottom: var(--space-10);
+  padding-top: max(calc(var(--nav-clear) + var(--space-9)), 25svh);
+  padding-bottom: var(--space-9);
 }
 
 /* The one line (Noah, Nov 9: "one liner is too small", then "make the header slightly bigger. Don't guess a value
@@ -101,7 +103,7 @@
   margin-top: var(--drop, 0);
 }
 
-/* A case study: lifted off the page, its name and one line beside it, the year at the far edge */
+/* A case study: lifted off the page, its name, and its line at the far edge (no year since Dec 8) */
 .card {
   display: grid;
   gap: var(--space-3);
@@ -136,11 +138,13 @@
 }
 
 .line {
+  min-width: 0;
   color: var(--muted);
   font-size: var(--size-body);
   font-weight: var(--weight-medium);
   letter-spacing: var(--tracking-body);
   line-height: var(--leading-title);
+  text-align: right;
 }
 
 .meta {

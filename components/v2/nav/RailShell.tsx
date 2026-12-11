@@ -1,5 +1,6 @@
 "use client";
 
+import { site } from "@/content/site";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -537,7 +538,7 @@ export function RailShell({
           ) : (
             <span key="name" className={cx("here")}>
               <Link href={href("home")} onClick={poke}>
-                <FlipText text="noah oh" />
+                <FlipText text={site.name} />
               </Link>
             </span>
           )
@@ -553,7 +554,7 @@ export function RailShell({
           </>
         ) : (
           <Link href={href("home")} onClick={poke}>
-            <FlipText text="noah oh" />
+            <FlipText text={site.name} />
           </Link>
         )}
       </p>

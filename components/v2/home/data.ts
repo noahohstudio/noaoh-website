@@ -22,7 +22,7 @@ export type Study = {
   slug: string;
   title: string;
   line: string; // the card's line: the discipline
-  meta: string; // the year, or "Coming soon"
+  meta: string; // "Coming soon", or the year (which the home cards no longer show, Dec 8)
   href?: string; // none while it's coming soon or locked
   cover: Media;
   card: string; // its card shape on the home page

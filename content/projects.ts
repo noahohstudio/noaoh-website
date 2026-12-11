@@ -123,7 +123,7 @@ export type Project = {
   parked?: true; // off the site for now: its entry and files stay here for when it comes back
   cover: Media;
   slate: { label: string; value: string }[]; // Role, Team, Timeline, and one that fits
-  impact: { headline: string; context: string; proof: string[]; more?: Note[] }; // `more`: what the hero can't say
+  impact: { headline: string; context: string; proof: string[]; more?: Note[]; why?: Why }; // `more`: what the hero can't say
   story: Section[];
   categories?: Category[]; // the core categories it's told in, when it has them (CATEGORIES, below)
   lessons: { rule: string; body: string }[];
@@ -134,6 +134,10 @@ export type Project = {
   };
   footnote?: (string | { text: string; href: string })[]; // the last line of the case study: credit to others
 };
+
+// Why a concept is set in the product it is: the products' icons side by side, and a few lines on why (Wispr × STEM's,
+// Dec 11). It sits in the overview, between the proof and Read more
+export type Why = { label: string; text: string; icons: { src: string; alt: string }[] };
 
 type Story = Pick<Project, "impact" | "story" | "lessons" | "credits">;
 
@@ -355,7 +359,8 @@ const still = (name: string, widths: number[], media: Omit<Media, "src" | "width
 
 const everyProject: Project[] = [
   // In the order the home page shows them (Noah, Nov 18: "Let's reorder so that Palit is at the top, then Kino, then
-  // Gouache, then Boomloomlooms."; before that Kino first and BoomLoom after it, Oct 28); the ones still to come last
+  // Gouache, then Boomloomlooms."; before that Kino first and BoomLoom after it, Oct 28); Wispr × STEM right after Palit
+  // (Dec 9); the ones still to come last
   {
     slug: "palette",
     // Live since Nov 30 (Noah: "Clear Palit, push"), once its last lines were in. Until then it was on only locally and
@@ -409,7 +414,8 @@ const everyProject: Project[] = [
       // Noah, Nov 24: the live demo at the finals moved here ("Maybe we move the presenting the live demo at the finals in the
       // Clay office in New York here, reword"): the crit, Nov 7, at Clay's office in New York, opened on Palit.app live. And
       // "keep the decision number logged, round to prettiest number": decisions.js holds 399 entries (Nov 24), so "Nearly
-      // 400", never rounded up past the count; 25 have no reason yet, so not "each with its reason".
+      // 400", never rounded up past the count; 25 have no reason yet, so not "each with its reason". Kept over Noah's
+      // "Just over 400" put-back (Noah, Dec 1: "keep "Nearly 400"").
       proof: ["Opened the finals with a live demo and slide deck at Clay's New York office", "Nearly 400 decisions logged"],
     },
     story: [
@@ -689,8 +695,9 @@ const everyProject: Project[] = [
         body: "v3 went from 29 controls down to 16, because the colors themselves tell the stories, not how we present them.",
       },
       {
+        // "nearly 400", as the second proof says, since the log holds 399 (Noah, Dec 1: "Make it nearly 400")
         rule: "Workshop before builds.",
-        body: "Our biggest calls went through a workshop first, a term I like to use for iterating prototypes in my custom dashboard. It logged 400 decisions, with reasoning documented to ensure that the time spent correlated to results.",
+        body: "Our biggest calls went through a workshop first, a term I like to use for iterating prototypes in my custom dashboard. It logged nearly 400 decisions, with reasoning documented to ensure that the time spent correlated to results.",
       },
       {
         rule: "Show it working.",
@@ -722,13 +729,328 @@ const everyProject: Project[] = [
     ],
   },
   {
+    // Right after Palit (Noah, Dec 9, on the copy sheet: "Right after Palit."; last until then, with the ones to come).
+    // Wispr × STEM, Noah's own concept math mode for Wispr Flow (Noah, Dec 7: "by the end of the week, publishing the case
+    // study itself on my website", then "Yeah, let's port it"), to go live Friday, Dec 11. Ported Dec 7 from the page the
+    // Wispr × STEM session drafted in this site's layout on Dec 6 (newer projects/wispr x stem/design/case-study/page.html,
+    // read-only from here; that session owns the source, the loops and the films, so ask it about anything in them). Every
+    // line on it was drafted by a session; Noah's own, from /desk/copy/wispr-stem, are marked where they sit (Dec 9 and 10),
+    // and the Read mores and Brief to launch that were empty hold the sheet's assumptions for now (Dec 10).
+    // The nine loops are the site's baseline loop style (SYSTEM.md section 5), filmed in WebKit at 2560 × 1440, 30 fps,
+    // each seamless (the last six on Dec 7); they're in public/work/wispr-stem/video. Wispr-branded, and public on the site by Noah's decision (Dec 7).
+    slug: "wispr-stem",
+    // Its copy as Noah finished it on /desk/copy/wispr-stem (Noah, Dec 11: "I'm done with the wispr x stem copy"), word
+    // for word but for five small fixes: "it's" for "its", "affected the engine's" for "effected the engines", "it" for
+    // "It" mid-sentence, the × in Wispr × STEM, and "Product strategy" in sentence case. "Why Wispr Flow" stays the
+    // session's draft (Noah saved none of their own)
+    // Open on the live site since Dec 11 (Noah, asked which case studies open with that day's push: "Wispr and
+    // Gouache"). Until then a production build gave it `soon: true`, so it showed as Coming soon with no page there
+    title: "Wispr × STEM",
+    summary: "Say a formula; Wispr Flow sets it in any app.",
+    shape: "designathon", // a concept
+    discipline: "Product designer + strategy", // as the Role row words it (Labels, Nov 25)
+    year: "2026",
+    card: "16 / 9",
+    cover: {
+      ratio: "16 / 9",
+      // The overview: the whole idea in one moment. 11.2 s
+      // Refilmed Dec 11 with the formula loops' fix (case-studies/wispr-stem-film): its formula's glyphs ease in from a
+      // fifth of the blur (Noah, Dec 11: "make sure the cutoff has been fixed, and the blur is reduced much")
+      video: "/work/wispr-stem/video/hero.mp4",
+      webm: "/work/wispr-stem/video/hero.webm",
+      poster: "/work/wispr-stem/video/hero-poster.jpg",
+      alt: "A MacBook Pro with a lab report open in Docs. The camera moves in as a formula forms above Flow's bar, the formula is set inline, the sentence goes on, and the camera moves back out",
+    },
+    slate: [
+      { label: "Role", value: "Product designer + strategy" }, // Noah, Dec 9, on the copy sheet
+      { label: "Team", value: "Me" },
+      { label: "Timeline", value: "Q4 2026" },
+      { label: "Stage", value: "Concept" }, // Noah, Dec 9, on the copy sheet
+    ],
+    impact: {
+      headline: "Wispr Flow that understands math: say a formula, and it's set in any app, in the format you'd like.", // Noah, Dec 10, on the copy sheet
+      context:
+        "Wispr Flow turns speech into clean text in any app, but math comes back as a single line, not how it would be written on a report. This concept teaches it math: say a formula the way you'd read it aloud, and Flow sets it where you're typing, as an equation in Docs, LaTeX in Overleaf or plain text in Slack, learning the user's context as it's implemented.",
+      // The engine's numbers as of v0.4.0, from the Wispr × STEM session (Dec 7): 383 phrasings in the fresh test and 402 on
+      // the ladder, all written by AI helpers that never saw the code
+      proof: ["Prototype visuals for the Wispr dashboard", "An open engine, tested on 785 phrasings that weren't contextual"],
+      // Why it's set in Wispr Flow, beside Granola (Noah, Dec 11: asked for "WhisperFlow's icon and Granola's icon" and
+      // why this is within Wispr Flow, "not a huge section, just part of like the overview"). Granola's Voice Typing:
+      // launched Oct 29, 2026, free on every plan, in any app on a Mac (techcrunch.com/2026/10/29/granola-crunches-up-a-
+      // dictation-feature-to-compete-with-wispr; granola.ai/voice-typing). The icons are the apps' own, from Wispr Flow
+      // 1.6.1689 and Granola 7.934.1 on Noah's Mac. A draft of the words, for Noah to edit on the copy sheet
+      why: {
+        label: "Why Wispr Flow",
+        text: "On Oct 29, Granola, the meeting notes app, made voice typing free in any app on a Mac. Once dictation is something anyone can give away, Flow has to stand out by who it serves. People who write math are a niche the free tools leave out: their dictation writes formulas back as words. Serving them would give Flow an audience its free competitors don't reach.",
+        icons: [
+          { src: "/work/wispr-stem/icons/wispr-flow-256.webp", alt: "Wispr Flow's app icon" },
+          { src: "/work/wispr-stem/icons/granola-256.webp", alt: "Granola's app icon" },
+        ],
+      },
+      more: [
+        {
+          label: "Unaffiliated",
+          text: "This is my own concept. Wispr didn't ask for it, and it isn't affiliated with or endorsed by Wispr. Wispr Flow, its name and its look are Wispr's.",
+        },
+      ],
+    },
+    story: [
+      {
+        id: "problem",
+        chapter: "Why can't I just say it?", // Noah, Dec 9, on the copy sheet
+        label: "The problem",
+        headline: "Dictation now is single-line.",
+        media: [
+          {
+            ratio: "16 / 9",
+            // 11.8 s
+            video: "/work/wispr-stem/video/problem.mp4",
+            webm: "/work/wispr-stem/video/problem.webm",
+            poster: "/work/wispr-stem/video/problem-poster.jpg",
+            alt: "A close-up of algebra notes: today's dictation writes the quadratic formula back as words; they're selected and deleted, and the formula is typed by hand, hunting for the plus-minus, root and squared signs",
+          },
+        ],
+        body: "Apple's dictation knows six math symbols and no fractions. Google Docs' voice typing has no equation commands, and none of Wispr's 196 help articles mentions math. So a student who talks through an essay still types every formula by hand, using chunky web tools and calculators.",
+        more: [
+          {
+            label: "Why now",
+            text: "Free dictation is the floor now: Fireflies on Sep 29, Granola on Oct 29, and Apple's iOS 27 give it away. Flow has to win on what free tools can't do, and cater to a niche that could use the help.",
+          },
+          {
+            label: "Sources",
+            text: "Wispr's help center index, Google's voice typing commands and Apple's dictation guide, from my competitor research in Nov and Dec 2026.",
+          },
+        ],
+      },
+      {
+        id: "forming",
+        chapter: "Teaching Flow math.", // Noah, Dec 9, on the copy sheet
+        label: "Forming",
+        headline: "Equations are built as you say them, with placeholders.",
+        media: [
+          {
+            ratio: "16 / 9",
+            // 9.2 s
+            // Refilmed Dec 11 (case-studies/wispr-stem-film): the card no longer cuts its formula as it grows, and the
+            // glyphs ease in from a fifth of the blur (Noah, Dec 11: "sometimes the letters or characters are a little bit cut
+            // off and the blur is a little too strong"; then "make sure the cutoff has been fixed, and the blur is reduced much")
+            video: "/work/wispr-stem/video/forming.mp4",
+            webm: "/work/wispr-stem/video/forming.webm",
+            poster: "/work/wispr-stem/video/forming-poster.jpg",
+            alt: "In close on Flow's bar, its waveform lavender while it hears math: as the Gaussian integral is said, a card above the bar sets each phrase, a box breathing wherever the rest will go. Let go, and the integral is set in the line",
+          },
+        ],
+        body: "Flow's bar keeps its shape, but its bars turn lavender while it hears math. A card above it sets each phrase as it's heard, and a box waits wherever the rest will go. Let go, and the formula is set in the line you were writing.",
+        // The six Read mores below and the Brief to launch were generated for now (Dec 10; Noah: "where there isn't just
+        // generate for now"), from the copy sheet's assumptions of Dec 8 and what each rests on there. Noah's own words, saved
+        // on /desk/copy/wispr-stem, replace any of them
+        more: [
+          {
+            label: "Why it shows early",
+            text: "On the desktop, Flow shows no words until you let go. Math can't wait that long, as a formula is a picture you need to check, so it forms as you say it, and you can fix it before it lands, with your voice.",
+          },
+        ],
+      },
+      {
+        id: "apps",
+        label: "Every app",
+        headline: "It asks once per app, then remembers.",
+        // 20.2 s
+        media: [
+          {
+            ratio: "16 / 9",
+            // Refilmed Dec 11 (case-studies/wispr-stem-film): the card no longer cuts its formula as it grows, and the
+            // glyphs ease in from a fifth of the blur (Noah, Dec 11: "sometimes the letters or characters are a little bit cut
+            // off and the blur is a little too strong"; then "make sure the cutoff has been fixed, and the blur is reduced much")
+            video: "/work/wispr-stem/video/apps.mp4",
+            webm: "/work/wispr-stem/video/apps.webm",
+            poster: "/work/wispr-stem/video/apps-poster.jpg",
+            alt: "Three windows on the laptop: Google Docs, an Overleaf LaTeX file and a Slack channel, with Bayes' theorem said in each. Docs asks once how math should land, showing the formula as an equation, LaTeX and plain text; Overleaf remembers LaTeX; in Slack, as plain text is said, and it lands as plain text",
+          },
+        ],
+        body: "The first formula in a new app asks once, with your own formula shown as an equation, LaTeX and plain text. After that, it remembers, so Overleaf gets LaTeX with no question. Say the format, “as plain text”, and it lands that way, like any dictation.",
+        more: [
+          {
+            label: "Built on Style",
+            text: "Flow's Style already sets a tone for each kind of app, but never the format. Math mode adds Math to Style, where it lists the format Flow remembers for each app, which is set to be editable.",
+          },
+        ],
+      },
+      {
+        id: "ask",
+        label: "When it isn't sure",
+        headline: "When Flow isn't sure, you tell it.",
+        media: [
+          {
+            ratio: "16 / 9",
+            // 14.2 s
+            // Refilmed Dec 11 with the formula loops' fix (case-studies/wispr-stem-film): its formula's glyphs ease in from a
+            // fifth of the blur (Noah, Dec 11: "make sure the cutoff has been fixed, and the blur is reduced much")
+            video: "/work/wispr-stem/video/ask.mp4",
+            webm: "/work/wispr-stem/video/ask.webm",
+            poster: "/work/wispr-stem/video/ask-poster.jpg",
+            alt: "f of x equals x squared minus one is set with no question. g of x equals x plus one over x minus one reads two ways, so the card asks which was meant, and the answer the second one sets the fraction",
+          },
+        ],
+        body: "Most formulas read one way, so they're set with no question. “x plus one over x minus one” could be a fraction or a sum, nearly a tie, so the card shows both, Flow's guess outlined. Say “the second one” and it's set.",
+        more: [
+          {
+            label: "No safe default",
+            text: "In 1,101 clips of MIT lectures, “A minus B over C” meant (A − B)/C about 20 times in 52. The usual rule, that “over” comes first, would misread about 2 in 5, so when two readings are that close, it asks.",
+          },
+        ],
+      },
+      {
+        id: "fix",
+        label: "Fixing it",
+        headline: "Said it wrong? Say the fix before you let go.", // two sentences, as the check flags (and as some live headlines are)
+        media: [
+          {
+            ratio: "16 / 9",
+            // 10.0 s
+            // Refilmed Dec 11 with the formula loops' fix (case-studies/wispr-stem-film): its formula's glyphs ease in from a
+            // fifth of the blur (Noah, Dec 11: "make sure the cutoff has been fixed, and the blur is reduced much")
+            video: "/work/wispr-stem/video/fix.mp4",
+            webm: "/work/wispr-stem/video/fix.webm",
+            poster: "/work/wispr-stem/video/fix-poster.jpg",
+            alt: "3x plus 8y equals 24 forms in the card; still holding, wait, sorry, 5y instead of 8y is said: 8y fades, 5y comes in lit, and the equation is set",
+          },
+        ],
+        body: "Still holding, say “wait, sorry, 5y instead of 8y”. Only that term changes, and it stays lit until you let go, so you can see the fix. Regrouping works the same way: “no, all over T sub H”.",
+        more: [
+          {
+            label: "What counts as a fix",
+            text: "The engine takes a fix when you change a word (“two a c … no, four a c”), start over, or take something back (“scratch that”). A reason said aloud, like “no, the minus doesn't belong”, isn't taken as one. The engineering of tone-aware phrasing is something I am still working on.",
+          },
+        ],
+      },
+      {
+        id: "home",
+        label: "Home",
+        headline: "Every formula said is kept, copyable.",
+        media: [
+          {
+            ratio: "16 / 9",
+            // 10.4 s
+            video: "/work/wispr-stem/video/home.mp4",
+            webm: "/work/wispr-stem/video/home.webm",
+            poster: "/work/wispr-stem/video/home-poster.jpg",
+            alt: "Flow's home: a pointer opens a formula from the history, switches it to LaTeX, copies it and closes it",
+          },
+        ],
+        body: "Flow's home keeps what you said beside what it wrote. Open one and it's there as an equation, LaTeX, plain text or code, with words you said underneath.",
+        more: [
+          {
+            label: "Why keep your words",
+            text: "Flow's history keeps text and 14 days of audio, but no formulas. Kept with your words, a formula also carries its linearized form.",
+          },
+        ],
+      },
+      {
+        id: "engine",
+        chapter: "Making it real.", // Noah, Dec 9, on the copy sheet
+        label: "The engine",
+        headline: "Building the engine.",
+        media: [
+          {
+            ratio: "16 / 9",
+            // 12.0 s
+            video: "/work/wispr-stem/video/engine.mp4",
+            webm: "/work/wispr-stem/video/engine.webm",
+            poster: "/work/wispr-stem/video/engine-poster.jpg",
+            alt: "The engine's public try-it page in Safari. Three phrasings are typed into it, an integral, a square root and an expected value, and each is set as a formula with its words paired underneath",
+          },
+        ],
+        // The numbers as of v0.4.0, word for word from the Wispr × STEM session (Dec 7): 27% is the first measurement (Dec 1)
+        // of the first 180; today 164 of 383 are right with no check, and 193 right or one tap away
+        body: "I built the engine as its own open project, so engineers and scholars could try it. I'll be the first to admit, it's a difficult project. On the first 180 phrasings written blind to it, 27% came out right on rules alone. In a recent update with 383 phrasings, it's 43%, with half being right or one tap away, working towards higher functionality.",
+        more: [
+          {
+            label: "How blind",
+            // v0.3.0 against v0.4.0 on the same items: 120 to 311 of 402, and 153 to 164 of 383 (the Wispr × STEM session, Dec 7).
+            // Dec 11: the first sentence as Noah wrote it on the copy sheet, word for word; the last without figures (Noah: "can
+            // we get simpler, figure-free language in the final sentence of this read more section?"), then without "flatters"
+            // (Noah: "what does flatter mean in this context? Make the language simpler"): 30% to 77% is the jump, 40% to 43%
+            // barely moving
+            text: "I assigned agents that never saw the engine's code for initial stress-testing, which they typed instead of spoken by participants. When mistakes were made, they were noted, and affected the engine's growth.",
+          },
+          {
+            label: "A model reads, the engine checks",
+            text: "I found that a language model could read first, then have the engine check it so that what was written was always valid. Although it was satisfying testing with that method, I ultimately strayed away to get authentic results.",
+          },
+          {
+            label: "Open",
+            text: "Let me know if you'd like to try the engine - I would appreciate feedback!",
+          },
+        ],
+      },
+      {
+        id: "horizon",
+        label: "On the horizon",
+        headline: "A lecture with no chalk, just voice?",
+        // 13.8 s
+        media: [
+          {
+            ratio: "16 / 9",
+            // Refilmed Dec 11 with the formula loops' fix (case-studies/wispr-stem-film): its formula's glyphs ease in from a
+            // fifth of the blur (Noah, Dec 11: "make sure the cutoff has been fixed, and the blur is reduced much")
+            video: "/work/wispr-stem/video/horizon.mp4",
+            webm: "/work/wispr-stem/video/horizon.webm",
+            poster: "/work/wispr-stem/video/horizon-poster.jpg",
+            alt: "A lecture hall seen from the seats, out of focus. In front of an empty chalkboard floats a board of glass; the double integral of e to the minus x squared plus y squared over the plane is said and set on it, equal to pi, with Flow's lavender bar floating below. Then now show it as a surface is said, and the bell-shaped surface rises beside the formula, turning slowly",
+          },
+        ],
+        body: "A concept on the horizon: software for voice-first wearables, and spatial software following closely behind. A professor wearing Flow could stop writing on the board, and instead just say the integral, setting it for the whole room to see. Saying “show it as a surface” would visualize the equation in space. With no keyboard in reach, knowing when to ask matters more.",
+        more: [
+          {
+            label: "Wispr's own plan",
+            text: "The master plan Wispr published on Mar 3 has three phases: dictation that needs no edits, then voice actions, then software for voice-first wearables. This project imagines the third, although it's not closed off to innovating with the first two. To me, it's a loop, not a prototype.",
+          },
+        ],
+      },
+    ],
+    // Noah's own, from the copy sheet (Dec 9), two of them ("lets just have 2 takeaways for now"; the draft's Leave the
+    // bar alone is out)
+    lessons: [
+      {
+        rule: "Test without context.",
+        body: "My own stress test said 87%. Phrasings written blind to the engine said 27%. Only the blind number was worth designing around.",
+      },
+      {
+        rule: "Ask rarely, then remember.",
+        body: "It asks once per app, and only when two readings are close, so a question stays worth answering and doesn't feel like friction.",
+      },
+    ],
+    credits: {
+      owned: ["Product design", "Product strategy", "The spoken-math engine", "The research"],
+      contributed: [],
+      // Generated for now (Dec 10), from the copy sheet's assumptions and the dates in the Wispr × STEM record
+      process: [
+        { step: "The brief", body: "Nov 21: say a formula, and Flow sets it in any app." },
+        { step: "The research", body: "Nov 21 to 26: Wispr's gaps, the science of saying things aloud, and how lecturers say math." },
+        { step: "The engine", body: "Nov 25 to Dec 7: a math lab, then an open engine, tested on phrasings written blind to it." },
+        { step: "The product", body: "Nov 27 to Dec 1: the card above the bar, a question asked only when needed, and Home." },
+        { step: "The loops", body: "Dec 6 and 7: looping visuals on a laptop, showing a moment with Wispr × STEM each." },
+      ],
+    },
+    footnote: [
+      "A concept of my own: Wispr didn't ask for it, and it isn't affiliated with or endorsed by Wispr. Wispr Flow and its look are Wispr's. The engine, spoken-math, is open: ",
+      { text: "its code", href: "https://github.com/noahohstudio/spoken-math" },
+      " (MIT) and ",
+      { text: "a page to try it", href: "https://noahohstudio.github.io/spoken-math/" },
+      ". Laptop mockup: ",
+      { text: "Good Mockups", href: "https://goodmockups.com" },
+      ".",
+    ],
+  },
+  {
     // Written from the Kino handoff (case-studies/kino/) and Noah's page calls on Oct 25; every fact as written
     // there, with the sheet in case-studies/kino.md. [?] is still open. The pictures are in public/work/kino.
     slug: "kino",
     title: "Kino",
     summary: "A design language and system for a social film app.",
     shape: "product",
-    discipline: "Product designer + front-end developer", // was "Product designer, front-end dev" (Noah, Oct 29), then "and" under the Labels rules (Nov 25); "+" since Noah, Nov 30: "use mine with the +, and wherever applicable. I think its fun"
+    discipline: "Product designer + front-end", // the card's line, short enough for one line (Noah, Dec 8: "For Kino, we could just remove developer from front-end developer so that product designer plus front-end would exist within the card"); was "Product designer + front-end developer", "+" since Noah, Nov 30: "use mine with the +, and wherever applicable. I think its fun"; before that "Product designer, front-end dev" (Oct 29), then "and" (Nov 25)
     year: "2026",
     card: "5 / 3",
     cover: {
@@ -1218,11 +1540,10 @@ const everyProject: Project[] = [
   ...([
         {
           slug: "gouache",
-          // Locked (Noah, Nov 25: "could we also lock the gouache case study?"; "whenever your cursor is on a locked case
-          // study, it turns into the word "soon""): on the live site its card leads nowhere until it opens again
-          locked: true,
+          // Open again since Dec 11 (Noah: "Wispr and Gouache", which case studies open with that day's push). Locked from
+          // Nov 25 (Noah: "could we also lock the gouache case study?"): put `locked: true` back here to close it again
           title: "Gouache",
-          summary: "A rail that paints AI agents' work onto your page.",
+          summary: "A rail that paints multi-agentic workflows directly on your page.", // Noah, Dec 9, on the copy sheet (the period added)
           shape: "designathon",
           discipline: "Product designer",
           year: "2026",
@@ -1238,7 +1559,10 @@ const everyProject: Project[] = [
             // zoomed out"): about an eighth smaller, with the base and its feet in view; round 3 is kept in superseded/hero-mac-r3.*.
             // Round 5 (Noah, Nov 19: "It doesn't fit the entire screen, and I'd like it to"): the screen fills the whole display,
             // edge to edge, with the camera in its notch (laptop/scenes/hero-mac3.html); round 4 is kept in superseded/hero-mac-r4.*.
-            // The rail-and-dashboard version is kept in case-studies/gouache-workshop/superseded/hero-r8.*. 21.5 s
+            // The rail-and-dashboard version is kept in case-studies/gouache-workshop/superseded/hero-r8.*.
+            // Dec 10 (Noah: "the main issue being the mac mockup showing an island that isn't part of the 14 inch m5 macbook pro.
+            // Match the wispr flow style"): the notchless M5 of the Wispr × STEM loops, the Mac's menu bar across the top, size A,
+            // filmed in WebKit (v2/hero-size-a4, laptop/scenes/hero-mac5.html); the notched one stays as v2/hero-size-a2.*. 21.5 s
             video: "/work/gouache/video/v2-hero.mp4",
             webm: "/work/gouache/video/v2-hero.webm",
             poster: "/work/gouache/video/v2-hero-poster.jpg",
@@ -1246,25 +1570,29 @@ const everyProject: Project[] = [
           },
           slate: [
             { label: "Role", value: "Product designer" }, // Noah, Nov 16
-            { label: "Team", value: "Me, with Kaya Sasaki on the concept and framing" }, // Noah, Nov 16: Kaya as co-designer of the concept; as "Me, with [who] on [what]" (Labels, Nov 25)
+            { label: "Team", value: "Me, with Kaya Sasaki, also Product" }, // Noah, Dec 9, on the copy sheet (Kaya has said yes to being named: "yes!"); before, "Me, with Kaya Sasaki on the concept and framing" (Nov 16, Labels Nov 25)
             { label: "Timeline", value: "Q4 2026" },
             { label: "Context", value: "Fig Make-a-thon, Track 1" },
           ],
           impact: {
-            headline: "Kaya and I designed Gouache in five days: it paints each AI agent's work onto your page.",
+            // Noah, Dec 9, on the copy sheet; five days confirmed, the host Fig ("We can confirm that, and the host was Fig").
+            // The film is named, not linked ("no, just a mention is fine"), and no result is claimed
+            headline: "Kaya and I designed Gouache in five days: it visualizes each agent's work onto your page, in real time.",
             context:
-              "The Fig Make-a-thon's Track 1 asked how people can understand, monitor and trust AI that works on its own. Our answer is a browser rail and plugin for designers, juniors most of all, that makes agents visible, legible and collaborative, in paint and pencil on the page you're designing.",
-            proof: ["An 8:59 film of the working prototypes, voiced by me", "198 decisions, each dated, in our own words"],
+              "The Fig Make-a-thon's Track 1 asked how people can understand, monitor and trust AI that works on its own. Our answer is Gouache, a browser rail and plugin for designers, juniors most of all, that makes agents visible, legible, and collaborative. Gouache draws in paint and pencil on the page you're designing, living on the web. For now.",
+            proof: ["A 9 minute demo vid of the working prototypes, voiced by me", "Nearly 200 decisions, each dated, in our own words"], // the second capitalized to open the line
           },
           story: [
             {
               id: "problem",
               label: "The problem",
-              headline: "Designers now build with agents, but the agents work out of sight.",
+              headline: "Agents are invisible, and so are their processes.", // Noah, Dec 9, on the copy sheet (the period added)
               // Round 3 (Noah's note, Nov 17): the laptop still, on white, no camera moves. An unbranded agent app takes an ask and works
               // silently; three fingers up to the spread of windows; in the browser Juniper changes with no signal; back to the agent. Round 5
               // (Noah, Nov 17): no swipe; the browser overlapped, barely peeking out; the agent a black box you can't match to the
-              // page. 19.1 s
+              // page. Round 8 (Dec 10, Noah: "the mac mockup showing an island that isn't part of the 14 inch m5 macbook pro. Match
+              // the wispr flow style"): the same loop on the notchless M5 of the Wispr × STEM loops, the menu bar whole across
+              // the top, filmed in WebKit (v2/s1-problem-r8, scenes/problem-r8.html). Round 5 stays as v2/s1-problem.*. 19.1 s
               media: [
                 {
                   ratio: "16 / 9",
@@ -1274,7 +1602,8 @@ const everyProject: Project[] = [
                   alt: "A laptop on white: an agent app sits in front of a browser that barely peeks out behind it. The ask make the signup page friendlier is typed and sent; three helpers work under nothing but file names, then fold to 3 helpers, edited 7 files and Done, while in the sliver of page behind it the button, corners and cards change with nothing to match them to",
                 },
               ],
-              body: "An agent hands the job to helpers you never see and changes your page with no name on it. What it did is in a log written for developers, and people stop reading it.",
+              // Noah, Dec 9, on the copy sheet; "LLM's" as "LLMs" and "Thats" as "That's"
+              body: "LLMs use unnamed agents you never see, changing your page without being able to identify who did what. That's stored in a log written for developers, and juniors can't understand the language.",
               more: [
                 {
                   label: "Designers build",
@@ -1282,19 +1611,20 @@ const everyProject: Project[] = [
                 },
                 {
                   label: "The log",
-                  text: "A 2026 study took its title from a participant: “I'm Not Reading All of That.” In Anthropic's tests, a model's written reasoning mentioned the hint it actually used only 25% of the time.",
+                  // Noah, Dec 9, on the copy sheet, in curly quotes with the comma inside, as the site sets them
+                  text: "In a 2026 study titled “I'm Not Reading All of That,” it was clear engineers using an AI coding tool paid less and less attention as the task went on.",
                 },
                 {
                   label: "People still watch",
-                  text: "63% of technologists rarely or never let agents run on autopilot (Stack Overflow, 2026). But on the page, there's nothing to see.",
+                  text: "63% of technologists rarely or never let agents run on autopilot (Stack Overflow, 2026). Builders like to watch the process, but on the page, there's nothing to see.", // Noah, Dec 9
                 },
               ],
             },
             {
               id: "first-takes",
-              chapter: "[Your header: where we started]",
+              chapter: "Where we started.", // Noah, Dec 9, on the copy sheet, as the headline, paragraph and The turn below
               label: "First takes",
-              headline: "We first imagined a visualizer that only watched, before moving beside the page itself.",
+              headline: "We first imagined a visualizer that only reacted, before moving beside the page itself.",
               // Round 3 (Noah, Nov 17: "can we just animate a short reel with annotations of different things we tried? Can be lofi and
               // hyperbolated, and simple representations"; "with of course, the captions very concisely explaining why they didnt work"). Round 4
               // (Noah, Nov 17: "I don't want this to look generated ... No crossouts"): redrawn with care, each take fading to gray as its
@@ -1311,24 +1641,24 @@ const everyProject: Project[] = [
                   alt: "Juniper in a browser window, with a visualizer in a window of its own beside it, the agents' droplets going round their colored rings: A visualizer, apart from your page. It could only watch. The visualizer fades, the browser moves to the middle, and a rail opens inside it, its agents reporting while Claude draws a pencil line round the signup form: A rail beside your page. Chosen, Nov 9.",
                 },
               ],
-              body: "Our first answer was a visualizer that only watched and answered. On Nov 9 it moved beside the page itself, called from the agent you already use, and the rewrite of your ask moved from behind your typing to when you're ready to send.",
+              body: "A visualizer that only watched and answered was our immediate first idea. But there still wasn't collaboration, nor connection. On Nov 9 we rebuilt it as a rail on the page itself, called from the agents you already use. The rewrite of your prompting moved from behind your typing to when you're ready to send, via a built-in meta prompter, to make the tool much more junior-friendly.",
               more: [
                 {
                   label: "The turn",
                   // Told, not quoted (Noah, Nov 30: no quoting unless asked)
-                  text: "On Nov 9, Kaya and I described it as basically Rivet for AI agents: browser native, and running on any agent you might have it plugged into, as a command.",
+                  text: "On Nov 9, Kaya and I described it as Rivet for AI agents: browser native, and running on any agent you might have it plugged into, as a command. We also introduced the idea that Gouache could have an expansive dashboard view, within the page you worked on, with a windowed view of live updates.",
                 },
                 {
                   label: "What stayed",
-                  text: "Gouache can still approve what an agent is waiting on, while risky technical requests go back to the agent's own tool.",
+                  text: "Gouache can still approve what an agent is waiting on, while risky technical requests go back to the agent's own tool, where it's broken down into smaller steps.",
                 },
               ],
             },
             {
               id: "ones-who-look",
-              chapter: "[Your header: the ones who look]",
+              chapter: "Preserving vision in the midst of technical language.", // Noah, Dec 9 and 10, on the copy sheet, as the headline and paragraph
               label: "The ones who look",
-              headline: "Juniors look rather than read, so Gouache rewrites their ask in design words, in plain sight.",
+              headline: "Juniors look just as much as they read, so Gouache has the power to rewrite their prompts in design words, in plain sight.",
               // Round 3 (Noah, Nov 17: buttery smooth; underlines fade in with the words; Claude's orange the whole way; the other
               // words only lightly blurred): a close-up of the real rail on white, 16 / 9. Round 4 (Noah, Nov 17: "Why does the chatbox
               // shift in a weird way when the line breaks? Make that much smoother"): the field grows a line in one eased move before
@@ -1340,31 +1670,34 @@ const everyProject: Project[] = [
                   video: "/work/gouache/video/v2-s3-ask.mp4",
                   webm: "/work/gouache/video/v2-s3-ask.webm",
                   poster: "/work/gouache/video/v2-s3-ask-poster.jpg",
-                  alt: "Close on Gouache's rail in Claude's orange: an ask typed after @Claude is rewritten in place into design words, each new one underlined as it fades in; pointing at corner radius opens its meaning while the other words soften, and the ask is sent",
+                  // Round 9 (Noah, Dec 11: "I don't like the little icons that show trying to explain what each word means ... let's
+                  // just have it so that it's the words explaining, not an actual visual"): each meaning in words only, corner
+                  // radius's square and accent color's swatch gone (demos/s3-ask-r9.html, filmed in WebKit)
+                  alt: "Close on Gouache's rail in Claude's orange: an ask typed after @Claude is rewritten in place into design words, each new one underlined as it fades in; pointing at corner radius, then accent color, opens each one's meaning in a few words while the other words soften, and the ask is sent",
                 },
               ],
-              body: "One of us reads every reply; the other only watches the page. Beginners are the second kind, and they don't have the design words yet. So Enter rewrites your ask with the new words underlined, each one's meaning a hover away, and you send it yourself.",
+              body: "Junior product designers benefit from visually seeing the changes agents make, whilst understanding the language they use. So when you send in your prompt, it's rewritten with the technical words underlined, each one's meaning a hover away.",
               more: [
                 {
                   label: "Why juniors",
-                  text: "Jobs for 22 to 25 year olds in AI-exposed work sit 19% below trend (Stanford, 2026), and 73% of hiring managers want AI tool skills (Figma, 2026).",
+                  text: "Juniors need to learn to work with AI. Jobs for 22 to 25 year olds in AI-exposed work sit 19% below trend (Stanford, 2026), and 73% of hiring managers want AI tool skills (Figma, 2026).",
                 },
                 {
                   label: "The words",
-                  text: "Fewer than one in five people write well enough to prompt, by Jakob Nielsen's estimate, and silent rewrites can undo the gains (Jahani et al., 2026). So ours happens in plain sight, and it can be switched off.",
+                  text: "Jakob Nielsen estimates that fewer than one in five people write well enough to prompt. On top of that, silent, immediate rewrites can undo the gains (Jahani et al., 2026). So ours happens in plain sight, prioritizes education, and can be switched off.",
                 },
                 {
                   label: "Asking why",
-                  text: "Mostly junior engineers coding with AI scored 50% against 67% by hand; those who asked conceptual questions kept 65% or more (Anthropic, 2026). So every new design word opens its meaning.",
+                  text: "Explaining terminology within context is important. Engineers, mostly juniors, coding with AI scored 50% against 67% by those who were writing by hand during a quiz. Those who asked conceptual questions kept 65% or more (Anthropic, 2026).",
                 },
-                { label: "Tried first", text: "A fuller prompt that grew behind your words as you typed. It moved to after you're ready to send." },
+                { label: "Tried first", text: "Before, a fuller prompt grew behind your words as you typed. It's a cool concept, but it's distracting, sudden, and hard to undo. So, it moved to after you're ready to send." },
               ],
             },
             {
               id: "tried",
-              chapter: "[Your header: how do you draw an agent]",
+              chapter: "What do agents look like?", // Noah, Dec 10, on the copy sheet, as every line below to the footnote
               label: "What we tried",
-              headline: "We drew agents as heat, pebbles and ink before we found paint.",
+              headline: "We drew agents as heatmaps, pebbles, and ink before we found paint and pencil.",
               // Round 3 (Noah, Nov 17: "short reel that shows the evolution of our dot, simply, with very concise annotations"). Round 4 (Noah,
               // Nov 17): no crossouts; each try fades to gray, then its reason comes in on its own line; the dots varied and spaced out;
               // the pebbles flat, with no shadows or light. Round 5 (Noah, Nov 17: "Maybe we just take a snapshot of stills of each thing we
@@ -1387,7 +1720,7 @@ const everyProject: Project[] = [
               ],
               // Why the final choice, pastel and graphite (Noah, Nov 28, on "ending on the pair": "In the copy, we also need to cover
               // why we made our final choice being the pastel + graphite"), from the page's own reasons (The paint, Analog), drafted for Noah
-              body: "Heat maps of who worked where came first, then dots, pebbles and ink. The heat maps painted over the designer's work, so the first rule became: nothing covers your page. Realistic watercolor came last and read as blood, so we landed on pastel and graphite: soft enough to keep the eye on the work, and analog, like the rest of the brand.",
+              body: "Heat maps of who worked where came first, then dots, pebbles, and ink. The heat maps painted over the designer's work, so the first rule was established: nothing covers your page. Realistic watercolor came last and was hard to maintain (and, it read as blood), so we landed on pastel and graphite: soft enough to keep the eye on the work, and analog, like the rest of the brand. The droplets signify the agent, and the pencil lines show the area being worked on.",
               more: [
                 {
                   label: "Rule one",
@@ -1399,7 +1732,7 @@ const everyProject: Project[] = [
             {
               id: "representational",
               label: "The paint",
-              headline: "Watercolor got so real it looked like blood, so I pulled it back to pastel and pencil.",
+              headline: "Our watercolor engine was demanding, and got so real, it looked like blood. So, I pulled it back to pastel and pencil.",
               media: [
                 {
                   ratio: "16 / 9",
@@ -1409,19 +1742,19 @@ const everyProject: Project[] = [
                   alt: "Two watercolor marks side by side and still: on the left a realistic orange splotch with a rough edge and flung drops, on the right a soft blue droplet; a pencil ring draws around each, with a pencil arrow from the old to the new",
                 },
               ],
-              body: "The paint is simulated, not drawn: pigment drifts in wet paper, gathers at the edge and dries to a tide line. At full strength it read as blood. Thinner paint, kinder hues and a smooth outline keep the eye on the work, not the paint.",
+              body: "The paint is simulated with code. Pigment drifts in wet paper, gathers at the edge and dries to a tide line. Thinner paint, kinder hues, and a smooth outline keep the eye on the work, not the paint.",
               more: [
                 {
                   label: "The simulator",
-                  text: "The paper is a grid. Pigment afloat follows slow currents and never enters dry paper, so it piles up at a wash's edge as it dries, and two agents' colors mix the way real washes do.",
+                  text: "The paper is a canvas. Pigment afloat follows slow currents and never enters dry paper, so it piles up at a wash's edge as it dries, and two agents' colors mix the way real washes do, showing collaboration between agents.",
                 },
-                { label: "Why pull back", text: "Too real distracted from what juniors came to see: which agent is changing which part of their page." },
+                { label: "Why pull back", text: "Initial visualization attempts distracted from what juniors came to see: which agent is changing which part of their page." },
               ],
             },
             {
               id: "states",
               label: "Wet and dry",
-              headline: "A droplet's life is the whole state system: working, waiting on you, then dry.",
+              headline: "A droplet's life is the whole state system: working, waiting on you, then dried up.",
               media: [
                 {
                   ratio: "16 / 9",
@@ -1431,17 +1764,17 @@ const everyProject: Project[] = [
                   alt: "One watercolor droplet arrives; color drifts inside it as a pencil ring draws around it, the ring turns amber and waits, then closes in red as the paint dries and fades, with a line under it for each state",
                 },
               ],
-              body: "Color drifts inside while an agent works, and a pencil ring fills as the work goes. When it needs you, the ring turns amber. When it's done, the paint dries to its tide line and the ring closes in the agent's own color.",
+              body: "Color drifts inside while an agent works, and a pencil ring circles as the work goes. When it needs you, the ring turns amber, signifying input. When it's done, the paint dries to its tide line and the ring closes in the agent's own color.",
               more: [
-                { label: "A ring each", text: "Each helper gets its own ring, not a line joining them, because the work doesn't happen in a line." },
-                { label: "Amber", text: "Amber is only ever for waiting on you." },
-                { label: "Agents don't travel", text: "They drop onto what they're working on and dry where they are." },
+                { label: "A ring each", text: "Each helper gets its own ring, allowing users to quickly scan on progress, inputs, and finished states." },
+                { label: "Amber", text: "Amber is only ever for waiting on you. Your choice is what happens." },
+                { label: "Agents don't travel", text: "They drop onto what they're working on and dry where they are, disappearing when unneeded." },
               ],
             },
             {
               id: "colors",
               label: "Colors",
-              headline: "Every agent arrives in Gouache's purple, then takes its own colors, and they mix where they meet.",
+              headline: "When two agents meet, their paint blends together.",
               media: [
                 {
                   ratio: "16 / 9",
@@ -1451,49 +1784,54 @@ const everyProject: Project[] = [
                   alt: "One orange watercolor droplet, close up and working; a blue droplet arrives beside it, and their wet paint runs together where they meet, then both fade",
                 },
               ],
-              body: "Claude paints in reds and oranges, Codex in blues, Gemini in greens and Cursor in teals, so you always know whose paint it is. A new model joins with one command and arrives in our lilac before it takes its own.",
+              body: "Claude paints in reds and oranges, Codex in blues, Gemini in greens and Cursor in teals, so you always know whose paint it is. A new model joins with one command and arrives in our lilac before it takes its own, encouraging multiple LLMs to work on a project.",
               more: [
                 {
                   label: "Open to any agent",
-                  text: "/gouache in Claude Code, @gouache in Codex or other tools. Onboarding happens with that command, for the agent as much as for you.",
+                  text: "We want integration to feel seamless. /gouache in Claude Code, @gouache in Codex or other tools. Onboarding happens with that command, for the agent as much as for you.",
                 },
-                { label: "Within a family", text: "Each agent's three hues differ in lightness, so its helpers can be told apart too." },
+                { label: "Within a family", text: "Each agent's three hues differ in lightness, so its helpers can be told apart too on quick scans. Text color in technical view is reflected too." },
               ],
             },
             {
               id: "dashboard",
               label: "The dashboard",
-              headline: "The dashboard took 60 versions to stop reading like a log and become a picture.",
+              headline: "The dashboard took about 60 versions to stop reading like a log and become a picture.",
               media: [
                 {
                   ratio: "16 / 9",
                   // Round 3 (Noah, Nov 17: "one screen at a time, in desktop view, blank background, version numbers at top"): the real v1,
                   // v3, v4 and v23, each in a browser window on white with its number above, dipping from one to the next; on v23,
                   // pointing at Codex's bundle fades the rest back. Round 4 (Noah, Nov 17): v23 is titled "final". Round 5: v1 drawn as a
-                  // lo-fi mockup ("more so like a prototype or something that's a very lo-fi mockup"). 15.8 s
+                  // lo-fi mockup ("more so like a prototype or something that's a very lo-fi mockup"). Round 6 (Dec 10, Noah: "we should
+                  // have this loop just go from v3 onwards, no v1 showing"): v3, v4 and final, filmed in WebKit (v2/s8-versions-r6,
+                  // laptop/scenes/versions-r6.html); round 5 stays as v2/s8-versions.*. 12.4 s
                   video: "/work/gouache/video/v2-s8-versions.mp4",
                   webm: "/work/gouache/video/v2-s8-versions.webm",
                   poster: "/work/gouache/video/v2-s8-versions-poster.jpg",
-                  alt: "Gouache's dashboard in a browser window, one version at a time, v1, v3, v4 and the final one, from columns of text to a canvas of watercolor paint, where pointing at Codex's bundle fades every other agent back",
+                  alt: "Gouache's dashboard in a browser window, one version at a time, v3, v4 and the final one, from columns of text to a canvas of watercolor paint, where pointing at Codex's bundle fades every other agent back",
                 },
               ],
-              body: "Three columns of text read like another LLM tool, and your page drawn large in the middle was redundant. On the open canvas every job is paint, grouped by agent: look at one and the rest blur but keep running.",
+              body: "Three columns of text read like another LLM tool, and your page drawn large in the middle was redundant. On the open canvas every job is paint, grouped by agent: look at one and the rest blur but keep running, allowing you to understand the agents' task in depth.",
               more: [
                 {
                   label: "Focus plus context",
-                  text: "The way you hold one thought with others at the back of your mind, after George Furnas's fisheye views (1986).",
+                  text: "We aimed to build Gouache in the same way you hold one thought with others at the back of your mind, inspired by George Furnas's fisheye views (1986).",
                 },
-                { label: "The technical view", text: "One switch shows every agent's thinking in its own words, for when you want to read." },
+                { label: "The technical view", text: "A toggle allows you to see every agent's thinking in its own words, for when you want to read. Toggle back, and you have the visualization, both for the dashboard, and for the rail version." },
               ],
             },
             {
               id: "product",
-              chapter: "[Your header: what it does]",
+              chapter: "Gouache in action.",
               label: "On your page",
               headline: "Gouache lives in the browser beside your page, and the work shows up as paint.",
               media: [
                 // v2 (Nov 17): the working prototypes at 2x: the whole laptop (Good Mockups render) with all three agents at work, then the
-                // dashboard and its technical view front-on, all 16 / 9 (case-studies/gouache-workshop/v2/laptop)
+                // dashboard and its technical view front-on, all 16 / 9 (case-studies/gouache-workshop/v2/laptop). The still, Dec 10 (Noah:
+                // "the mac mockup showing an island that isn't part of the 14 inch m5 macbook pro. Match the wispr flow style"): the
+                // notchless M5 of the Wispr × STEM loops, the Mac's menu bar across the top and the browser under it, at the same
+                // moment (v2/s9-page-m5n.png, scenes/page-m5n.html at 3.0 s, filmed in WebKit). Nov 17's is v2/s9-page.png
                 {
                   ratio: "16 / 9",
                   src: "/work/gouache/v2-product-page",
@@ -1520,23 +1858,23 @@ const everyProject: Project[] = [
                   alt: "Gouache's technical view in a browser window: four columns, one per agent, with Claude's and Gemini's thinking coming in a line at a time",
                 },
               ],
-              body: "It's a tool and a plugin, with no new app. A droplet waits in the corner of your page; open it and the rail slides in. Each agent's paint appears on the part it's changing, and the dashboard shows every job at once.",
+              body: "It's a tool and a plugin, with no new app. A droplet waits in the corner of your page. When you open it, the rail slides in, with each agent's paint appearing on the part it's changing. The dashboard shows every job at once.",
               more: [
                 {
                   label: "Nothing covers your page",
                   text: "Paint sits at the corners. Notes are pencil, one line, and blur everything else only when you open one.",
                 },
-                { label: "Quiet type", text: "Figtree throughout, in three sizes (11, 13 and 15) and three tones." },
+                { label: "Quiet type", text: "Our typeface of choice is Figtree throughout, in three sizes (11, 13 and 15) and three tones. We wanted to maximize coherence and establish a simple system." },
                 {
                   label: "Juniper",
-                  text: "The page the agents work on is a made-up habit tracker, kept quiet so the paint is the most colorful thing on screen.",
+                  text: "The page the agents work on in the mockups is a fictional habit tracker, kept quiet so the paint is the most colorful thing on screen. Gouache works best with web-based projects it can analyze.",
                 },
               ],
             },
             {
               id: "journey",
               label: "User journey",
-              headline: "Call it, watch it work, answer it, and see what changed.",
+              headline: "Give Gouache a call.",
               // Round 6 (Noah, Nov 18: "I think this visualization could just be a long video with a caption at the top or the bottom,
               // subtly just flipping through call it, watch, answer, and then seeing what changed"; this replaces the four tiles
               // taking turns): one take of the real rail and page on white, the camera moving calmly from step to step, with a small
@@ -1550,13 +1888,13 @@ const everyProject: Project[] = [
                   alt: "One take of Gouache at work, captioned step by step: Call it, /gouache is typed and the rail opens; Watch, Claude's droplet lands at the headline's corner inside a pencil box as the headline changes; Answer, soften the form is asked, the helper asks to round the form's corners to 14px, and the check is pressed; What changed, a dried droplet opens what it set, Undo is pressed, and its paint fades away",
                 },
               ],
-              body: "Type /gouache where your agent lives, and a rail slides in beside your page. You ask with an @, watch each helper's paint land on its part, answer with a check or an X, and undo any change in one click.",
-              more: [{ label: "Like a notification", text: "Your ask goes up like a notification: heard, then working, then done." }],
+              body: "When you integrate Gouache for a project, the rail slides open with whatever you are working on. Within the rail, you ask a specific LLM with an @, watch each helper's paint land on its part, answer with a check or an X, and undo any change you don't like in one click.",
+              more: [{ label: "Like a notification", text: "A notification system is in place for your asks: heard, then working, then done, pinging you when it is." }],
             },
             {
               id: "gap",
               label: "The gap",
-              headline: "Nothing showed which agent changed what, on your own page.",
+              headline: "Only Gouache shows which agent changed what, directly on your page.",
               media: [
                 {
                   ratio: "16 / 9",
@@ -1568,21 +1906,27 @@ const everyProject: Project[] = [
                   alt: "A pencil map of agent tools by audience and place; every tool sits on the developers' side or in another window, while Gouache's small lilac droplet arrives alone at the far top right, on your page, for designers, inside a pencil ring",
                 },
               ],
-              body: "Agent dashboards are lists and logs for developers, in another window. Codex Pets shows one agent, Cursor's Design Mode tells the agent where to go, and a cursor is gone when it's done. Gouache sits in the empty corner.",
+              body: "Agent dashboards are lists and logs for developers, in another window. Codex Pets shows one agent, Cursor's Design Mode tells the agent where to go, and a cursor is gone when it's done. Gouache sits in the empty corner and can always be called.",
               more: [
                 { label: "Dashboards", text: "GitHub names the problem itself: “more context-switching, more babysitting.”" },
-                { label: "Our judgment", text: "Where each tool sits on the map is our own reading of it." },
+                { label: "Our judgment", text: "Where each tool sits on the map is our own reading of it. No shade!" },
                 {
                   label: "Next",
-                  text: "More places to see agents, like the Figma canvas. One rule stays: nothing covers your page, and you can always see who did what.",
+                  text: "More places to see agents, like the Figma canvas, or on your phone, as a dashboard of its own. One rule stays: nothing covers your page, and you can always see who did what.",
                 },
               ],
             },
           ],
-          // Noah's rules, in their words [?]
+          // Noah's rules, in their words (Dec 10, on the copy sheet)
           lessons: [
-            { rule: "[Your first rule]", body: "[Where it came from, in a sentence.]" },
-            { rule: "[Your second rule]", body: "[Where it came from, in a sentence.]" },
+            {
+              rule: "Frame first, then find the figures.",
+              body: "Kaya and I had the problem, the audience and the answer framed by Nov 10, then worked backwards to the research that backs it. We only started visualization when we had a clear scope of the problem before we aimed to fix it.",
+            },
+            {
+              rule: "Representational is sustainable, realistic is not.",
+              body: "Realistic watercolor demanded more compute, and pulled the eye off the page it was there to explain. Pastel and pencil say just enough.",
+            },
           ],
           credits: {
             // Noah, Nov 16: "I did all of the visual work, Kaya was moreso a voice of reason"
@@ -1596,7 +1940,7 @@ const everyProject: Project[] = [
             ],
           },
           footnote: [
-            "Made with Kaya Sasaki, who shaped the concept and framing with me. Gouache is a concept: its paint and screens are working prototypes, filmed and captured for this page. Focus plus context after George W. Furnas, ",
+            "Made with Kaya Sasaki, who helped with product, shaped the concept and framing with me. Gouache is a concept: its paint and screens are working prototypes, filmed and captured for this page. Focus plus context after George W. Furnas, ",
             { text: "Generalized Fisheye Views", href: "https://cspages.ucalgary.ca/~saul/581/exer.eps/4furnas86.pdf" },
             " (1986). Laptop mockup: Good Mockups.",
           ],
@@ -2010,6 +2354,40 @@ const everyProject: Project[] = [
     ],
   },
   {
+    slug: "sonic-eden",
+    // Coming soon (Noah, Dec 11: "Also note Sonic Eden, the website project and the workshop, as an upcoming case study.
+    // I wanted to be a web designer for that one and kind of a web engineer almost, like a front-end developer. I don't
+    // know how that's gonna work on the card. Just write web designer and web developer for now"). The roles joined with
+    // "+", as every card's are (Noah, Nov 30: "use mine with the +, and wherever applicable"). Sonic Eden is the artist's
+    // brand: ask him before this goes live. The site's own notes are in newer projects/sonic-eden/unmute/notes.md
+    soon: true,
+    title: "Sonic Eden",
+    summary: "[One line on what it is, up to 10 words.]",
+    shape: "product",
+    discipline: "Web designer + web developer",
+    year: "2026",
+    card: "16 / 9",
+    cover: {
+      ratio: "16 / 9",
+      // The site's loader, looping (Noah, Dec 11: "the overview card for that case study project could just be Sonic
+      // Eden, the intro animation or the loading screen playing in and out without fading out. It just keeps flickering
+      // and shimmering and then staying that light gray"): the name blurs in on the light gray sheet, sifts through the
+      // lights' colors and blurs away, and the sheet stays. Its type, colors and timing copied from the site, filmed in
+      // WebKit (case-studies/sonic-eden-card/), 3.3 s round
+      video: "/work/sonic-eden/video/card.mp4",
+      webm: "/work/sonic-eden/video/card.webm",
+      poster: "/work/sonic-eden/video/card-poster.jpg",
+      alt: "Sonic Eden's loader: the name, thin and gray on light gray, blurs in, shimmers pink, orange and yellow, and blurs away",
+    },
+    slate: [
+      { label: "Role", value: "Web designer + web developer" },
+      { label: "Team", value: "[Who you worked with]" },
+      { label: "Timeline", value: "[Quarter, year: Q4 2026]" },
+      { label: "Stage", value: "[?]" },
+    ],
+    ...product("Sonic Eden", ["[The site]", "[The visual language]", "[The loader]"]),
+  },
+  {
     slug: "rfc",
     // Parked: off the site and the desk's lists for now (Noah, Nov 25: "remove RFC entirely for now - we'll come back
     // to it soon"). Take this line out to bring it back as it was
@@ -2072,6 +2450,12 @@ const CATEGORIES: Record<string, Category[]> = {
     { id: "problem", name: "Problem", lead: "problem", pieces: ["problem"] },
     { id: "system", name: "The system", lead: "guidelines", pieces: ["marks", "typeface", "guidelines"] },
     { id: "pieces", name: "The pieces", lead: "unboxing", pieces: ["unboxing", "manual", "zine"] },
+  ],
+  // Drafted at the port (Dec 7) along its three chapters, for Noah to rename or regroup
+  "wispr-stem": [
+    { id: "the-problem", name: "Problem", lead: "problem", pieces: ["problem"] }, // (its "problem" piece keeps that id)
+    { id: "product", name: "The product", lead: "forming", pieces: ["forming", "apps", "ask", "fix", "home"] },
+    { id: "the-engine", name: "The engine", lead: "engine", pieces: ["engine", "horizon"] }, // (its "engine" piece keeps that id)
   ],
 };
 

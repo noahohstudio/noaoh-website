@@ -354,6 +354,7 @@ export function LabC() {
                     className={styles.tile}
                     aria-label={`${p.title}, ${p.context}`}
                     aria-haspopup="dialog"
+                    data-lab-tile
                     data-away={shown === p.id || undefined}
                     onClick={() => open(p.id)}
                   >

@@ -106,6 +106,21 @@ export default async function CaseStudy({ params, searchParams }: Props) {
                     ))}
                   </ul>
                 )}
+                {/* Why it's set where it is, when a case study says (Wispr × STEM's, Dec 11): the products' icons where Read
+                    more's categories sit, the why on the paragraph's line */}
+                {impact.why && (
+                  <div className={styles.why}>
+                    <p className={styles.whyIcons}>
+                      {impact.why.icons.map((icon) => (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img key={icon.src} src={icon.src} alt={icon.alt} width={48} height={48} />
+                      ))}
+                    </p>
+                    <p className={styles.whyText} data-text="body">
+                      <span className={styles.whyLabel}>{impact.why.label}.</span> {editable("Impact · Why", impact.why.text)}
+                    </p>
+                  </div>
+                )}
                 {impact.more && impact.more.length > 0 && (
                   <ReadMore>
                     <dl>

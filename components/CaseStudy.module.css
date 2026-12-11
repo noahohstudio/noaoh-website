@@ -553,6 +553,12 @@
   color: var(--muted);
 }
 
+/* The break after the label, on only when one word of the headline would sit on the label's line (RunIn.tsx; Noah,
+   Dec 10: "whenever there are orphans after the section text, lets just move it to the next line donw") */
+.runInBreak:not([data-on]) {
+  display: none;
+}
+
 /* The paragraph, Read more's toggle and its notes all start on one line (Noah, Nov 30: "I really want read more and read
    less to align with the paragraph text, like, perfectly. So if that means moving the paragraph text a little bit to the
    left, let's do it"): a space-6 short of the middle, where the toggle's label now starts, so it still reads as
@@ -1353,4 +1359,58 @@
   gap: var(--space-2);
   padding-top: var(--space-3);
   color: var(--muted);
+}
+
+/* Why it's set where it is (Wispr × STEM's, Dec 11; Noah: "literally just WhisperFlow's icon and Granola's icon", "not a
+   huge section, just part of like the overview"): the products' icons, then a few lines in the paragraph's gray with the
+   label in ink. On a phone, one under the other; from 720px in J, the icons where Read more's categories sit and the
+   words on the paragraph's line, between the proof and Read more */
+.why {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.whyIcons {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.whyIcons img {
+  display: block;
+  width: var(--space-7);
+  height: var(--space-7);
+}
+
+.whyText {
+  max-width: 62ch; /* the paragraph's measure */
+  margin: 0;
+  color: var(--muted);
+}
+
+.whyLabel {
+  color: var(--ink);
+}
+
+@media (min-width: 720px) {
+  [data-words="j"] > .words > .why {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    grid-template-columns: subgrid;
+    column-gap: normal; /* the words' own gap, so the why starts on the paragraph's line */
+    align-items: start;
+  }
+
+  [data-words="j"] > .words > .why > .whyIcons {
+    grid-column: 1;
+  }
+
+  [data-words="j"] > .words > .why > .whyText {
+    grid-column: 2;
+  }
+
+  [data-words="j"] > .words > .why ~ .more {
+    grid-row: 4;
+  }
 }

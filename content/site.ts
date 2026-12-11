@@ -30,7 +30,9 @@ export const site = {
     // startups scale, focused on systems and interactions."
     // Noah, Nov 24: "redo my lander description to match my North Star"; of the drafts, chosen the same day: "Draft 2".
     // It was "…who tinkers and builds tools, focused on systems and interactions." (Nov 11 to Nov 24).
-    sentence: "noah oh is a product designer who tinkers and builds tools for moments anyone can have, heading into spatial tech.",
+    // The name in capitals since Dec 8 (Noah: "Why don't we just capitalize the first letter of my name and last name
+    // just everywhere it shows? ... Maybe that's something that might be helpful to my branding"); lowercase since Oct 23.
+    sentence: "Noah Oh is a product designer who tinkers and builds tools for moments anyone can have, heading into spatial tech.",
     // Top to bottom: the first piece sits near the top, the last near the bottom.
     glass: [
       { id: "blue", color: "#5b77e8" },
@@ -180,6 +182,7 @@ export const site = {
   links: {
     resume: null as string | null, // on hold while Noah updates it (Nov 1); e.g. "/noah-oh-resume.pdf" once it's in /public
     linkedin: "https://www.linkedin.com/in/noah-oh-8534a338b/",
+    x: "https://x.com/uxnoah" as string | null, // Noah's X, for the footer (Dec 8: "say hi, my email, my LinkedIn, my X"; "https://x.com/uxnoah This is my ex")
     readcv: null as string | null,
     github: null as string | null,
   },

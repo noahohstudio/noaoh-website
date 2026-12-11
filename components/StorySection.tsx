@@ -190,16 +190,9 @@ export type Notes = "title" | "body";
 // The other letters stay for the record, on the local server only (?words=a to i).
 export const DEFAULT_WORDS: Words = "j";
 
-// The section's name run into its headline, in the lighter gray, with a pause between them read aloud and only the color
-// between them seen (DESIGN.md: within a line, only color tells one part from another). Impact's too (page.tsx)
-export function RunIn({ label }: { label: string }) {
-  return (
-    <>
-      <span className={styles.runIn}>{label}</span>
-      <span className="visually-hidden">: </span>{" "}
-    </>
-  );
-}
+// The section's name run into its headline (RunIn.tsx, which also keeps an orphan off the label's line). Impact's too (page.tsx)
+export { RunIn } from "./RunIn";
+import { RunIn } from "./RunIn";
 
 export function StorySection({
   section,
