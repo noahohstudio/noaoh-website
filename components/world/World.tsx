@@ -2,12 +2,13 @@ import { NameIntro } from "@/components/opening/NameIntro";
 import { readComposition } from "@/components/opening/composition";
 import { Sound } from "@/components/sound/Sound";
 import { ViewToggle } from "@/components/views/ViewToggle";
+import { Preload } from "./Preload";
 
 /*
   The site's world (Noah, Dec 8, after zirui.ca and roydenso.com), live since Dec 11 (Noah: "Yes, bring them to the
   live site"): the opening, the work flickering past and then the name, as each page loads (NameIntro.tsx, in place of
   the loader, Loader.tsx); the sound, with its mute top right (Sound.tsx, after franceszhao.ca); and the home page's
-  view toggle, casual or library (ViewToggle.tsx).
+  view toggle, casual or library (ViewToggle.tsx); and each page's pictures, loaded ahead (Preload.tsx).
 
   Not in a frame, so a page shown inside another (a link preview) stays quiet and still.
 */
@@ -23,6 +24,7 @@ export function World() {
       <ViewToggle />
       <Sound />
       <NameIntro {...readComposition()} />
+      <Preload />
     </>
   );
 }

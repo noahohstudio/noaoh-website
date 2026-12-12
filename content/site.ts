@@ -133,6 +133,9 @@ export const site = {
       // of their own. Reach out to me if you'd like to try it."
       note: "Inspired by the circular, organic logos associated with Japanese trance DJs Minna No Kimochi, I built a web tool that fluidly mimics the style, letting anyone create exportable versions of their own. Reach out if you'd like to try it.",
       video: "/lab/outcome-logos.mp4",
+      // Its first frame, in place until the video arrives (Noah, Dec 11: "at least a png card in place until they load");
+      // made with the video on Nov 2, and the same picture (checked Dec 11)
+      poster: "/lab/outcome-logos-poster.jpg",
     },
     {
       // Noah, Nov 2: "monogram designs I did - maybe for the lab?"; "Monograms should only be the script monograms I designed,
@@ -144,6 +147,9 @@ export const site = {
       ratio: "17 / 22",
       note: "Script monograms from a typographic exploration I did after a deep-dive research project on Steve Jobs, asking how typography could reflect his essence.",
       video: "/lab/monograms.mp4",
+      // Its first frame, in place until the video arrives (Noah, Dec 11: "at least a png card in place until they load");
+      // made with the video on Nov 2, and the same picture (checked Dec 11)
+      poster: "/lab/monograms-poster.jpg",
     },
     {
       // Noah, Nov 2: "a fully local web experience I designed that deep dives into a story about fatherhood, loss, and

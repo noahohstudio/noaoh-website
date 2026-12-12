@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { TUNE, bundle, playRecording, readSound, record, type Click } from "@/components/sound/cues";
+import { TUNE, asleep, bundle, playRecording, readSound, record, wake, whenTicking, type Click } from "@/components/sound/cues";
 import "./opening.css";
 import {
   ARRIVE_FROM,
@@ -66,6 +66,10 @@ export { BEATS };
 // that it blurs"): the site's own word blur (3px on the statement-size opening, HomeB2) scaled to small words, rounded up
 const BLUR_OUT = 1;
 const WAIT_MS = 600; // the longest the pictures and the face are waited for before it starts
+// After the click that starts it, the longest the first click waits for the speakers to start (a proposal)
+const WAKE_MS = 300;
+// The words that ask for it, in the name's place (a session's wording, Dec 11, until Noah's)
+const HINT = { click: "Click to begin", tap: "Tap to begin" };
 
 const ms = (value: string, fallback: number) => {
   const n = parseFloat(value);
@@ -78,6 +82,7 @@ type Grid = { cells: Cell[]; scale: number; run: number };
 export function NameIntro({ calls = {}, order = null }: { calls?: Record<string, Call | undefined>; order?: Order }) {
   const cover = useRef<HTMLDivElement>(null);
   const name = useRef<HTMLSpanElement>(null);
+  const hint = useRef<HTMLSpanElement>(null);
   const field = useRef<HTMLDivElement>(null);
   const running = useRef(false);
   const [grid, setGrid] = useState<Grid | null>(null);
@@ -104,13 +109,16 @@ export function NameIntro({ calls = {}, order = null }: { calls?: Record<string,
     const root = document.documentElement;
     const coverEl = cover.current;
     const nameEl = name.current;
+    const hintEl = hint.current;
     const fieldEl = field.current;
-    if (!grid || !coverEl || !nameEl || !fieldEl) return;
+    if (!grid || !coverEl || !nameEl || !hintEl || !fieldEl) return;
     const placed = Array.from(fieldEl.children) as HTMLElement[]; // in the order they arrive
     const words = [nameEl];
+    const asking = [hintEl]; // the words that ask for the click
     let skipped = false;
     let timer = 0;
     let quiet = () => {}; // stops the opening's recording
+    let unwait = () => {}; // stops waiting for the click that starts it
 
     const hide = (...els: HTMLElement[]) =>
       els.forEach((el) => {
@@ -121,8 +129,9 @@ export function NameIntro({ calls = {}, order = null }: { calls?: Record<string,
     const finish = () => {
       coverEl.dataset.done = "";
       coverEl.getAnimations().forEach((a) => a.cancel());
-      hide(...words, ...placed);
+      hide(...words, ...placed, ...asking);
       running.current = false;
+      unwait();
       removeEventListener("keydown", skip);
       removeEventListener("wheel", skip);
       coverEl.removeEventListener("pointerdown", skip);
@@ -156,7 +165,8 @@ export function NameIntro({ calls = {}, order = null }: { calls?: Record<string,
       if (skipped) return;
       skipped = true;
       quiet();
-      hide(...words, ...placed);
+      unwait();
+      hide(...words, ...placed, ...asking);
       open(false);
     }
 
@@ -172,10 +182,44 @@ export function NameIntro({ calls = {}, order = null }: { calls?: Record<string,
       skipped = false;
       coverEl.getAnimations().forEach((a) => a.cancel());
       delete coverEl.dataset.done;
-      hide(...words, ...placed);
-      addEventListener("keydown", skip);
-      addEventListener("wheel", skip, { passive: false });
-      coverEl.addEventListener("pointerdown", skip);
+      hide(...words, ...placed, ...asking);
+      const listen = () => {
+        addEventListener("keydown", skip);
+        addEventListener("wheel", skip, { passive: false });
+        coverEl.addEventListener("pointerdown", skip);
+      };
+
+      // Where the browser keeps the sound off until a first click, tap or key (a first visit, and Safari each time), the
+      // opening waits for one, so it's heard (Noah, Dec 11: "Have the opening wait for a click"): it wakes the sound and
+      // starts the opening, the first picture on it. A scroll or Escape skips to the site instead. Where the sound is
+      // already allowed, or off, it starts by itself, as it did
+      const begun = readSound() && asleep()
+        ? new Promise<boolean>((resolve) => {
+            const start = (event: Event) => {
+              if (event instanceof KeyboardEvent && event.key === "Escape") return away(event);
+              wake(); // in the click or key itself, so the browser lets the sound start
+              unwait();
+              resolve(true);
+            };
+            const away = (event: Event) => {
+              unwait();
+              skip(event);
+              resolve(false);
+            };
+            coverEl.addEventListener("pointerdown", start);
+            addEventListener("keydown", start);
+            addEventListener("wheel", away, { passive: false });
+            coverEl.dataset.waiting = ""; // the lab waits on with it (LabD.tsx)
+            unwait = () => {
+              delete coverEl.dataset.waiting;
+              coverEl.removeEventListener("pointerdown", start);
+              removeEventListener("keydown", start);
+              removeEventListener("wheel", away);
+              unwait = () => {};
+            };
+          })
+        : null;
+      if (!begun) listen();
 
       // The plan: each click's moment, from the start, a beat apart; the full screen held longer; then the name
       const plan = steps(grid.cells.length, wayOf(root.dataset.opening));
@@ -194,14 +238,31 @@ export function NameIntro({ calls = {}, order = null }: { calls?: Record<string,
 
       // The pictures, decoded, and the face, so nothing arrives half-drawn; the recording made meanwhile
       const images = Array.from(fieldEl.querySelectorAll("img"));
+      const pictures = Promise.all([document.fonts.ready, ...images.map((img) => img.decode().catch(() => undefined))]);
       const [, tape] = await Promise.all([
-        Promise.race([
-          Promise.all([document.fonts.ready, ...images.map((img) => img.decode().catch(() => undefined))]),
-          new Promise((resolve) => window.setTimeout(resolve, WAIT_MS)),
-        ]),
+        Promise.race([pictures, new Promise((resolve) => window.setTimeout(resolve, WAIT_MS))]),
         readSound() ? record(clicks) : null,
       ]);
       if (!going()) return;
+
+      // Waiting for the click: the words that ask for it, in the name's place, in the site's small gray, coming in the
+      // site's way. The pictures go on arriving meanwhile, and once it's clicked, the speakers get a moment to start
+      if (begun) {
+        const style = getComputedStyle(root);
+        hintEl.textContent = matchMedia("(hover: none)").matches ? HINT.tap : HINT.click;
+        hintEl.style.opacity = "1";
+        hintEl.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: ms(style.getPropertyValue("--dur-mid"), 300),
+          easing: style.getPropertyValue("--ease").trim() || "ease-out",
+          fill: "backwards",
+        });
+        const go = await begun;
+        if (!go || !going()) return;
+        listen();
+        hide(hintEl);
+        await Promise.all([Promise.race([pictures, wait(WAIT_MS)]), whenTicking(WAKE_MS)]);
+        if (!going()) return;
+      }
 
       // 1. The work, in four clicks, A or B (grid.ts, steps): a click each, BEATS.beat apart; the full screen held longer.
       // Each on its moment from one start, as the recording is, so a late timer doesn't pull the pictures off the sound
@@ -262,6 +323,7 @@ export function NameIntro({ calls = {}, order = null }: { calls?: Record<string,
     return () => {
       window.clearTimeout(timer);
       quiet();
+      unwait();
       running.current = false;
       removeEventListener("keydown", skip);
       removeEventListener("wheel", skip);
@@ -290,6 +352,7 @@ export function NameIntro({ calls = {}, order = null }: { calls?: Record<string,
       <span ref={name} data-intro-word>
         Noah Oh
       </span>
+      <span ref={hint} data-intro-word data-intro-hint />
     </div>
   );
 }

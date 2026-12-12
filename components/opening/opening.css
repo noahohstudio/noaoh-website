@@ -288,6 +288,14 @@ html[data-intro="name"] [data-veil]:not([data-intro-cover]) {
   will-change: transform;
 }
 
+/* The words that ask for the click that starts it, where the browser keeps sound off until one (Noah, Dec 11: "Have the
+   opening wait for a click"): in the name's place, at the size of everything around the work, in the site's gray */
+[data-intro-hint] {
+  font-size: var(--size-small);
+  color: var(--muted);
+  will-change: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html[data-intro="name"] [data-intro-cover] {
     display: none;
