@@ -17,8 +17,8 @@ import "./sound.css";
   (Noah, Dec 11: "Update so that the sound design is set into my actual site here in the local, and that the loading animation is there"); sound.css shows it wherever data-sound is on the page.
 
   And the clicks the shipped pages ask for: the lab (components/v2/lab/LabD.tsx) plays the opening's entrance and asks
-  for its clicks with a "noaoh:cue" event, `{ name: "piece" }` or `{ name: "cluster", times, count }`, since it can't reach
-  this local-only module. Live, nothing answers, so the lab is quiet there, as the site is.
+  for its clicks with a "noaoh:cue" event, `{ name: "piece" }` or `{ name: "cluster", times, count }`; a cluster is
+  recorded and played as one sound, once the sound's clock is moving (cues.ts, record; Dec 11).
 */
 
 // What can be pressed

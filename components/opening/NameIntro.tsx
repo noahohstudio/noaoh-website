@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { cluster, piece } from "@/components/sound/cues";
+import { TUNE, bundle, playRecording, readSound, record, type Click } from "@/components/sound/cues";
 import "./opening.css";
 import {
   ARRIVE_FROM,
@@ -44,7 +44,11 @@ import { PIECES, PieceArt } from "./pieces";
   Its sound (sound/cues.ts), where sound is on and awake: a click each click; the fourth, a bundle of four, set where the
   pieces come in (Dec 10, evening: "4th trigger should have more clicks nested together, as the rest appear"; then "now
   it sounds super cluttered ... Could we try a bundle of 3-4?"). Browsers keep sound off until a first
-  click, so it's heard on Replay, not as the site first loads.
+  click, so it's heard on Replay, not as the site first loads. Since Dec 11 its clicks are one recording, made while the
+  pictures are readied and played once the sound's clock is moving, and the clicks of the pictures are timed from the
+  same start, so the two stay together (Noah, Dec 11: "other times it just kind of jumbles together into like an
+  ear-splitting snap ... Can we just re-record these quick fragmentations into like its own audio file"; cues.ts,
+  record).
 
   About 4 seconds; any click, key or scroll skips to the fade. Once per load of the site, like the loader; not on the
   desk, not in a frame, not with reduced motion. On every page of the site as it loads (components/world/World.tsx):
@@ -106,6 +110,7 @@ export function NameIntro({ calls = {}, order = null }: { calls?: Record<string,
     const words = [nameEl];
     let skipped = false;
     let timer = 0;
+    let quiet = () => {}; // stops the opening's recording
 
     const hide = (...els: HTMLElement[]) =>
       els.forEach((el) => {
@@ -150,6 +155,7 @@ export function NameIntro({ calls = {}, order = null }: { calls?: Record<string,
       if (event.type === "wheel") event.preventDefault();
       if (skipped) return;
       skipped = true;
+      quiet();
       hide(...words, ...placed);
       open(false);
     }
@@ -171,24 +177,45 @@ export function NameIntro({ calls = {}, order = null }: { calls?: Record<string,
       addEventListener("wheel", skip, { passive: false });
       coverEl.addEventListener("pointerdown", skip);
 
-      // The pictures, decoded, and the face, so nothing arrives half-drawn
+      // The plan: each click's moment, from the start, a beat apart; the full screen held longer; then the name
+      const plan = steps(grid.cells.length, wayOf(root.dataset.opening));
+      const at: number[] = []; // ms from the start, each click
+      plan.forEach((_, s) => at.push(s === 0 ? 0 : at[s - 1] + BEATS.beat));
+      const nameAt = at[at.length - 1] + BEATS.full;
+      const fresh = plan.map(({ upTo }, s) => grid.cells.slice(s === 0 ? 0 : plan[s - 1].upTo, upTo));
+      // Its sound, the clicks as one recording: a click each click; the last, a bundle of a few, set where the pieces
+      // come in; and the name's
+      const clicks: Click[] = plan.flatMap(({ how }, s) =>
+        how === "together"
+          ? bundle(fresh[s].map((c) => stackDelay(c.n))).map((c) => ({ ...c, at: c.at + at[s] / 1000 }))
+          : [{ at: at[s] / 1000, level: TUNE.piece.click }],
+      );
+      clicks.push({ at: nameAt / 1000, level: TUNE.piece.click });
+
+      // The pictures, decoded, and the face, so nothing arrives half-drawn; the recording made meanwhile
       const images = Array.from(fieldEl.querySelectorAll("img"));
-      await Promise.race([
-        Promise.all([document.fonts.ready, ...images.map((img) => img.decode().catch(() => undefined))]),
-        new Promise((resolve) => window.setTimeout(resolve, WAIT_MS)),
+      const [, tape] = await Promise.all([
+        Promise.race([
+          Promise.all([document.fonts.ready, ...images.map((img) => img.decode().catch(() => undefined))]),
+          new Promise((resolve) => window.setTimeout(resolve, WAIT_MS)),
+        ]),
+        readSound() ? record(clicks) : null,
       ]);
       if (!going()) return;
 
-      // 1. The work, in four clicks, A or B (grid.ts, steps): a click each, BEATS.beat apart; the full screen held longer
+      // 1. The work, in four clicks, A or B (grid.ts, steps): a click each, BEATS.beat apart; the full screen held longer.
+      // Each on its moment from one start, as the recording is, so a late timer doesn't pull the pictures off the sound
+      const start = performance.now();
+      if (tape) quiet = playRecording(tape, start);
+      const until = (ms: number) => wait(Math.max(0, start + ms - performance.now()));
       const style = getComputedStyle(root);
       const dur = ms(style.getPropertyValue("--dur-mid"), 300);
       const quick = ms(style.getPropertyValue("--dur-fast"), 150);
       const soon = style.getPropertyValue("--ease").trim() || "ease-out";
-      const plan = steps(grid.cells.length, wayOf(root.dataset.opening));
-      let shown = 0;
       for (let s = 0; s < plan.length; s++) {
-        const { upTo, how, big } = plan[s];
-        const fresh = grid.cells.slice(shown, upTo);
+        await until(at[s]);
+        if (!going()) return;
+        const { how, big } = plan[s];
         // in from a touch smaller (the first hexagon a little more), after `delay`, over `length`, to `size` (kept)
         const arrive = (c: Cell, delay: number, length: number, size = 1) => {
           const el = placed[c.n];
@@ -211,35 +238,30 @@ export function NameIntro({ calls = {}, order = null }: { calls?: Record<string,
           });
         } else if (how === "round") {
           // B: the ring, together, each at its own moment, in no set order, quickly
-          const order = ringOrder(fresh.map((c) => c.n));
-          fresh.forEach((c) => arrive(c, ringDelay(order.indexOf(c.n), order.length), quick));
+          const order = ringOrder(fresh[s].map((c) => c.n));
+          fresh[s].forEach((c) => arrive(c, ringDelay(order.indexOf(c.n), order.length), quick));
         } else if (how === "together") {
           // everything else, stacked: each at its own moment, mostly together
-          fresh.forEach((c) => arrive(c, stackDelay(c.n), quick));
+          fresh[s].forEach((c) => arrive(c, stackDelay(c.n), quick));
         } else {
           // round each ring from the top
-          const firstRing = Math.min(...fresh.map((c) => c.ring));
-          fresh.forEach((c) => arrive(c, arrivalDelay(c, firstRing), dur, big && c.n === 0 ? SNAP.from : 1));
+          const firstRing = Math.min(...fresh[s].map((c) => c.ring));
+          fresh[s].forEach((c) => arrive(c, arrivalDelay(c, firstRing), dur, big && c.n === 0 ? SNAP.from : 1));
         }
-        // a click; the last, a bundle of a few, set where the pieces come in
-        if (how === "together") cluster(fresh.map((c) => stackDelay(c.n)));
-        else piece();
-        shown = upTo;
-        // a beat to the next click, the same each time; the full screen held longer
-        await wait(s === plan.length - 1 ? BEATS.full : BEATS.beat);
-        if (!going()) return;
       }
 
       // 2. A hard cut to the name, still, in the middle, with a click of its own; held a moment, then the fade
+      await until(nameAt);
+      if (!going()) return;
       hide(...placed);
       nameEl.style.opacity = "1";
-      piece();
       timer = window.setTimeout(open, BEATS.name);
     };
 
     play();
     return () => {
       window.clearTimeout(timer);
+      quiet();
       running.current = false;
       removeEventListener("keydown", skip);
       removeEventListener("wheel", skip);

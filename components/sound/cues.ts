@@ -106,7 +106,36 @@ const inWorld = () => "sound" in document.documentElement.dataset;
 let ctx: AudioContext | null = null;
 let out: GainNode | null = null;
 let hiss: AudioBuffer | null = null;
-let air: AudioBuffer | null = null; // two seconds of noise, for the whoosh
+let air: AudioBuffer | null = null; // two seconds of noise, for the clicks and the whoosh
+
+// Where a sound is made: the speakers, or a recording made ahead of time (record, below)
+type Into = { ctx: BaseAudioContext; out: AudioNode };
+const live = (): Into | null => (ctx && out ? { ctx, out } : null);
+
+// Noise, `seconds` long; made without the sound awake, so a recording can be made before the first press
+function noise(seconds: number, rate: number) {
+  const buffer = new AudioBuffer({ length: Math.ceil(rate * seconds), sampleRate: rate });
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  return buffer;
+}
+const airOf = (rate: number) => (air ??= noise(2, rate));
+
+// A ceiling on everything the site plays: a sound passes untouched up to `knee`, and anything that stacks past it is
+// rounded off before `top` (Noah, Dec 11, of the opening and the lab: "other times it just kind of jumbles together
+// into like an ear-splitting snap"). One sound, the loudest a press or a click, peaks well under the knee (proposals)
+const CEILING = { knee: 0.3, top: 0.4 };
+function ceiling() {
+  const { knee, top } = CEILING;
+  const room = top - knee;
+  const curve = new Float32Array(1025);
+  for (let i = 0; i < curve.length; i++) {
+    const x = (i / (curve.length - 1)) * 2 - 1;
+    const a = Math.abs(x);
+    curve[i] = Math.sign(x) * (a <= knee ? a : knee + room * Math.tanh((a - knee) / room));
+  }
+  return curve;
+}
 
 // Wakes the sound. Browsers let it start from a click or a key; as a page loads it's tried too, which a browser allows
 // once the visitor has pressed something on the site in that tab (Chrome and Dia carry it across a reload), so the
@@ -118,16 +147,26 @@ export function wake() {
     if (!Context) return;
     ctx = new Context();
     out = ctx.createGain();
-    out.connect(ctx.destination);
+    const cap = ctx.createWaveShaper();
+    cap.curve = ceiling();
+    out.connect(cap).connect(ctx.destination);
     // A short stretch of noise, for the edge of a press
-    hiss = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * 0.02), ctx.sampleRate);
-    const data = hiss.getChannelData(0);
-    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-    air = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
-    const wind = air.getChannelData(0);
-    for (let i = 0; i < wind.length; i++) wind[i] = Math.random() * 2 - 1;
+    hiss = noise(0.02, ctx.sampleRate);
+    airOf(ctx.sampleRate);
   }
   if (ctx.state === "suspended") ctx.resume().catch(() => undefined);
+}
+
+// Whether the sound's clock is moving. A browser can call its sound running before its clock has started: Chromium
+// (Dia, Chrome) says "running" at once, and the clock waits on the speakers, longer when they're asleep or on
+// Bluetooth. Whatever is asked for meanwhile is set for that one stopped moment, and it all plays at once when the
+// clock starts: the opening's clicks, a beat apart, as one snap (Dec 11). So the clicks wait for the clock to move:
+// the speakers have played something within the last moment (the browser says when; before they start, never)
+function ticking() {
+  if (!ctx || ctx.state !== "running" || ctx.currentTime <= 0) return false;
+  if (typeof ctx.getOutputTimestamp !== "function") return true;
+  const { performanceTime = 0 } = ctx.getOutputTimestamp();
+  return performanceTime > 0 && Math.abs(performance.now() - performanceTime) < 200;
 }
 
 // One tone: a quick rise, then a fall to nothing; the pitch can bend on the way
@@ -142,6 +181,7 @@ function tone(freq: number, gain: number, attack: number, decay: number, { at = 
     const env = ctx!.createGain();
     osc.frequency.setValueAtTime(f, t);
     if (bend) osc.frequency.exponentialRampToValueAtTime(f * bend, t + Math.min(decay, 0.05));
+    env.gain.value = 0; // silent until it starts (breath, below, says why)
     env.gain.setValueAtTime(0.0001, t);
     env.gain.exponentialRampToValueAtTime(g, t + attack);
     env.gain.exponentialRampToValueAtTime(0.0001, i ? t + attack + decay / 3 : end); // the overtone fades first
@@ -165,7 +205,7 @@ function shuffle(options: Partial<typeof TUNE.press> = {}) {
 
 export function cue(name: Cue) {
   if (!ctx || !inWorld() || !readSound()) return;
-  if (name === "hover" && ctx.state !== "running") return; // hovers don't wake it, or queue up behind it
+  if (name === "hover" && !ticking()) return; // hovers don't wake it, or queue up behind it
   switch (name) {
     case "hover":
       return sheen();
@@ -178,15 +218,17 @@ export function cue(name: Cue) {
   }
 }
 
-// The opening's and the workshop's sounds play wherever they're asked for, once the sound is awake and on
-const ready = () => !!ctx && !!out && ctx.state === "running" && readSound();
+// The opening's and the workshop's sounds play wherever they're asked for, once the sound is awake, its clock moving,
+// and on
+const ready = () => !!ctx && !!out && ticking() && readSound();
 
-// Noise through a filter, shaped by an envelope; the filter can sweep
+// Noise through a filter, shaped by an envelope; the filter can sweep. Into the speakers, or into a recording
 type Breath = { at?: number; type?: BiquadFilterType; from?: number; to?: number; q?: number; peak?: number; buffer?: AudioBuffer | null };
-function breath(gain: number, length: number, options: Breath = {}) {
+function breath(gain: number, length: number, options: Breath = {}, into: Into | null = live()) {
   const { at = 0, type = "bandpass", from = 1000, q = 1, peak = 0.5, buffer = hiss } = options;
   const to = options.to ?? from;
-  if (!ctx || !out || !buffer) return;
+  if (!into || !buffer) return;
+  const { ctx, out } = into;
   const t = ctx.currentTime + at;
   const src = ctx.createBufferSource();
   const filter = ctx.createBiquadFilter();
@@ -196,6 +238,11 @@ function breath(gain: number, length: number, options: Breath = {}) {
   filter.Q.value = q;
   filter.frequency.setValueAtTime(from, t);
   if (to !== from) filter.frequency.exponentialRampToValueAtTime(to, t + length * peak);
+  // Silent until it starts. A gain is full (1) until told otherwise, and the noise could start a sample or two before
+  // the envelope took hold: about one click in thirteen came through at nearly full volume, a sharp snap, in Chromium
+  // and WebKit alike (measured Dec 11; Noah, Dec 11: "other times it just kind of jumbles together into like an
+  // ear-splitting snap"). Starting at 0, the loudest of 400 was a sixth of that
+  env.gain.value = 0;
   env.gain.setValueAtTime(0.0001, t);
   env.gain.exponentialRampToValueAtTime(gain, t + Math.max(0.001, length * peak));
   env.gain.exponentialRampToValueAtTime(0.0001, t + length);
@@ -223,8 +270,8 @@ export function sheen(options: Partial<typeof TUNE.sheen> = {}) {
 }
 
 // A click: a few milliseconds of noise, high-passed, a hair different each time; `at` seconds from now
-function click(level: number, at = 0) {
-  breath(level, 0.004, { type: "highpass", from: near(4000), buffer: air, at });
+function click(level: number, at = 0, into: Into | null = live()) {
+  breath(level, 0.004, { type: "highpass", from: near(4000), buffer: airOf(into?.ctx.sampleRate ?? 48000), at }, into);
 }
 
 // A piece of work cutting in, in the opening: a click
@@ -233,17 +280,80 @@ export function piece(options: Partial<typeof TUNE.piece> = {}) {
   click({ ...TUNE.piece, ...options }.click);
 }
 
+// A click in a recording: when, in seconds from its start, and how loud
+export type Click = { at: number; level: number };
+
 // The opening's last click: a bundle of `count` clicks, on the beat and then spread through the moments in `times` (ms
-// from now) the pieces come in, evenly by how many have come (so they sit where most land); on the sound's own clock so
-// they land with the pictures; the first at full level, the rest quieter, each a hair different. Until Dec 10 evening's
-// second look it was a click for every piece, a dozen in 150ms
-export function cluster(times: number[], options: Partial<typeof TUNE.piece> = {}) {
-  if (!ready()) return;
+// from the beat) the pieces come in, evenly by how many have come (so they sit where most land); the first at full
+// level, the rest quieter, each a hair different. Until Dec 10 evening's second look it was a click for every piece, a
+// dozen in 150ms
+export function bundle(times: number[], options: Partial<typeof TUNE.piece> = {}): Click[] {
   const { click: level, nested, count } = { ...TUNE.piece, ...options };
   const all = [0, ...times].sort((a, b) => a - b);
   const n = Math.max(1, Math.round(count));
   const at = Array.from({ length: n }, (_, i) => all[Math.round((i / Math.max(n - 1, 1)) * (all.length - 1))]);
-  [...new Set(at)].forEach((t, i) => click(i === 0 ? level : level * nested * (0.85 + Math.random() * 0.3), t / 1000));
+  return [...new Set(at)].map((t, i) => ({
+    at: t / 1000,
+    level: i === 0 ? level : level * nested * (0.85 + Math.random() * 0.3),
+  }));
+}
+
+// Clicks, recorded ahead of time into one sound, which then plays as one (Noah, Dec 11: "Can we just re-record these
+// quick fragmentations into like its own audio file and just play that instead"). Made in the browser as the page
+// loads rather than kept as a file: nothing to download, the clicks land where the pieces do on this screen, and the
+// sound workshop's sliders still tune it. It needs no press to make, only to hear
+export async function record(clicks: Click[]): Promise<AudioBuffer | null> {
+  const Offline =
+    window.OfflineAudioContext ??
+    (window as unknown as { webkitOfflineAudioContext?: typeof OfflineAudioContext }).webkitOfflineAudioContext;
+  if (!Offline || !clicks.length) return null;
+  const rate = ctx?.sampleRate ?? 48000;
+  const length = Math.max(...clicks.map((c) => c.at)) + 0.05; // the last click, and a breath after it
+  try {
+    const tape = new Offline(1, Math.ceil(rate * length), rate);
+    clicks.forEach((c) => click(c.level, c.at, { ctx: tape, out: tape.destination }));
+    return await tape.startRendering();
+  } catch {
+    return null;
+  }
+}
+
+// Plays a recording with what it goes with: `startedAt` is the moment (performance.now()) its start belongs to. It
+// starts once the sound is awake, on, and its clock moving (ticking, above). A few hundredths late, it plays from the
+// top; later than that, it starts that far in, so what's heard stays with the pictures and what's gone by is left out.
+// Returns a stop
+export function playRecording(tape: AudioBuffer, startedAt: number) {
+  let src: AudioBufferSourceNode | null = null;
+  let frame = 0;
+  let done = false;
+  const go = () => {
+    if (done) return;
+    const late = (performance.now() - startedAt) / 1000;
+    if (late >= tape.duration) return; // over before the sound could start
+    if (!ready() || !ctx || !out) {
+      frame = requestAnimationFrame(go);
+      return;
+    }
+    src = ctx.createBufferSource();
+    src.buffer = tape;
+    src.connect(out);
+    src.start(ctx.currentTime, late < 0.05 ? 0 : late);
+  };
+  go();
+  return () => {
+    done = true;
+    cancelAnimationFrame(frame);
+    try {
+      src?.stop();
+    } catch {}
+  };
+}
+
+// A bundle on its own, as the lab's pieces and the icons workshop ask for it: recorded, then played as one
+export function cluster(times: number[], options: Partial<typeof TUNE.piece> = {}) {
+  if (!ctx || !readSound()) return;
+  const startedAt = performance.now();
+  record(bundle(times, options)).then((tape) => tape && playRecording(tape, startedAt));
 }
 
 // A card pressed: a very gentle swoosh, air rising past and gone
