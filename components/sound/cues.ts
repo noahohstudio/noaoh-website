@@ -157,20 +157,6 @@ export function wake() {
   if (ctx.state === "suspended") ctx.resume().catch(() => undefined);
 }
 
-// The sound is made but the browser hasn't let it start: it waits for a first click, tap or key on the page (the
-// opening waits for one then, NameIntro.tsx)
-export const asleep = () => !!ctx && ctx.state !== "running";
-
-// Resolves once the sound's clock is moving, or after `most` ms, whichever comes first: the opening's first click,
-// the visitor's own, waits for the speakers to start so it's heard with the first picture
-export function whenTicking(most: number) {
-  return new Promise<void>((resolve) => {
-    const until = performance.now() + most;
-    const look = () => (ticking() || performance.now() >= until ? resolve() : requestAnimationFrame(look));
-    look();
-  });
-}
-
 // Whether the sound's clock is moving. A browser can call its sound running before its clock has started: Chromium
 // (Dia, Chrome) says "running" at once, and the clock waits on the speakers, longer when they're asleep or on
 // Bluetooth. Whatever is asked for meanwhile is set for that one stopped moment, and it all plays at once when the

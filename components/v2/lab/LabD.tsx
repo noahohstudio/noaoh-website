@@ -329,12 +329,10 @@ export function LabD({ replay: replayable = false }: { replay?: boolean }) {
         for (let el = sheet.parentElement; el; el = el.parentElement) if (Number(getComputedStyle(el).opacity) < 1) return true;
         return false;
       };
-      // While the opening waits for the visitor's click (data-waiting, as long as it takes), the wait starts over
-      let until = performance.now() + VEIL_MS;
+      const until = performance.now() + VEIL_MS;
       while ((covered() || faded()) && performance.now() < until) {
         await new Promise((resolve) => requestAnimationFrame(resolve));
         if (!alive) return;
-        if (document.querySelector("[data-waiting]")) until = performance.now() + VEIL_MS;
       }
       const style = getComputedStyle(document.documentElement);
       const quick = ms(style.getPropertyValue("--dur-fast"), 150);
