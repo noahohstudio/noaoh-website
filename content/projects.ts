@@ -381,10 +381,13 @@ const everyProject: Project[] = [
       // (design/v3) as the cards rise opaque from below, one softly eased full turn through all 105 colors, then back.
       // It lands on a color with a name, Tenmoku rust, which the mark takes ("we should land on a color that has a name").
       // Its still is the wordmark, the loop's first frame.
-      video: "/work/palette/video/palit-card-r3.mp4",
-      webm: "/work/palette/video/palit-card-r3.webm",
-      poster: "/work/palette/video/palit-card-r3-poster.jpg",
-      alt: "Palit's wordmark, a rust-colored card beside the name, slides into a fan of colors; the fan spins once through every hue and comes back to Tenmoku rust, and the card slides back beside the name",
+      // Round 8 (Dec 15): the same loop, then the card beside the name snaps through three colors and back to rust, with no
+      // bump ("have the animation play, then have the palit card change colors without the bump afterwards, for a perfect
+      // loop? Just a few"; then "Yes, swap it in"). Made by case-studies/palette-workshop/scripts/hero/plan8.cjs.
+      video: "/work/palette/video/palit-card-r8.mp4",
+      webm: "/work/palette/video/palit-card-r8.webm",
+      poster: "/work/palette/video/palit-card-r8-poster.jpg",
+      alt: "Palit's wordmark, a rust-colored card beside the name, slides into a fan of colors; the fan spins once through every hue and comes back to Tenmoku rust, and the card slides back beside the name, where it turns yellow, blue and pink before it is rust again",
     },
     slate: [
       // Noah, Nov 24: "Roles, I want to do founder and product designer, but I also want it to be concise and I want it to be
