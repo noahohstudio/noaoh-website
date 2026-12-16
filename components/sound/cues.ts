@@ -154,7 +154,41 @@ export function wake() {
     hiss = noise(0.02, ctx.sampleRate);
     airOf(ctx.sampleRate);
   }
-  if (ctx.state === "suspended") ctx.resume().catch(() => undefined);
+  if (ctx.state !== "running") ctx.resume().catch(() => undefined); // held back, or (Safari on a phone) interrupted
+}
+
+// The browser is holding the sound back, as it does until a visitor's first press
+export const asleep = () => ctx?.state !== "running";
+
+// Resolves once a recording would be heard from its very first moment: the speakers going (ticking, below). They can take
+// a while to wake, longest on Bluetooth, and the opening started without them, its first clicks lost
+// (Noah, Dec 15: "let's make sure it works the entire time through"). Where the browser holds the sound back there's
+// nothing to wait for, which shows within HELD_MS; and never longer than `most`
+const HELD_MS = 150; // a proposal: --dur-fast; where sound is allowed it's running well within it
+export function whenAwake(most: number) {
+  return new Promise<void>((resolve) => {
+    const from = performance.now();
+    const look = () => {
+      const t = performance.now() - from;
+      if (ticking() || t >= most || (t >= HELD_MS && asleep())) resolve();
+      else requestAnimationFrame(look);
+    };
+    look();
+  });
+}
+
+// Resolves once the page is being looked at. A tab opened in the background, or a page the browser readies before it's
+// asked for, would otherwise play its opening to no one
+export function whenSeen() {
+  return new Promise<void>((resolve) => {
+    const look = () => {
+      if (document.visibilityState !== "visible") return;
+      document.removeEventListener("visibilitychange", look);
+      resolve();
+    };
+    document.addEventListener("visibilitychange", look);
+    look();
+  });
 }
 
 // Whether the sound's clock is moving. A browser can call its sound running before its clock has started: Chromium

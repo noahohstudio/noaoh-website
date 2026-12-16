@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { TUNE, bundle, playRecording, readSound, record, type Click } from "@/components/sound/cues";
+import { TUNE, asleep, bundle, playRecording, readSound, record, whenAwake, whenSeen, type Click } from "@/components/sound/cues";
 import "./opening.css";
 import {
   ARRIVE_FROM,
@@ -50,6 +50,12 @@ import { PIECES, PieceArt } from "./pieces";
   ear-splitting snap ... Can we just re-record these quick fragmentations into like its own audio file"; cues.ts,
   record).
 
+  Since Dec 15 it's as sure to be heard as a browser lets it be (Noah: "let's make sure it works the entire time
+  through if that's something you can fix"). It waits until the page is looked at and, where sound is allowed, until the
+  speakers are going, so no click is lost. Where the browser is holding the sound back (a first visit; Safari each
+  time), the first press turns the sound on and the opening plays on, heard from there, where it used to skip it; the
+  next one skips.
+
   About 4 seconds; any click, key or scroll skips to the fade. Once per load of the site, like the loader; not on the
   desk, not in a frame, not with reduced motion. On every page of the site as it loads (components/world/World.tsx):
   locally since Dec 11 (Noah: "Update so that the sound design is set into my actual site here in the local, and that the loading animation is there"),
@@ -66,6 +72,7 @@ export { BEATS };
 // that it blurs"): the site's own word blur (3px on the statement-size opening, HomeB2) scaled to small words, rounded up
 const BLUR_OUT = 1;
 const WAIT_MS = 600; // the longest the pictures and the face are waited for before it starts
+const SPEAKERS_MS = 1000; // and the speakers, only where sound is allowed and they're slow to wake (a proposal)
 
 const ms = (value: string, fallback: number) => {
   const n = parseFloat(value);
@@ -111,6 +118,7 @@ export function NameIntro({ calls = {}, order = null }: { calls?: Record<string,
     let skipped = false;
     let timer = 0;
     let quiet = () => {}; // stops the opening's recording
+    let roused = false; // a press has already gone to turning the sound on
 
     const hide = (...els: HTMLElement[]) =>
       els.forEach((el) => {
@@ -154,6 +162,12 @@ export function NameIntro({ calls = {}, order = null }: { calls?: Record<string,
     function skip(event: Event) {
       if (event.type === "wheel") event.preventDefault();
       if (skipped) return;
+      // While the browser holds the sound back, the first press is the one that lets it start (Sound.tsx wakes it on the
+      // same press), so it does that, and the rest of the opening is heard; from then on a press skips
+      if (event.type === "pointerdown" && !roused && readSound() && asleep()) {
+        roused = true;
+        return;
+      }
       skipped = true;
       quiet();
       hide(...words, ...placed);
@@ -170,6 +184,7 @@ export function NameIntro({ calls = {}, order = null }: { calls?: Record<string,
       }
       running.current = true;
       skipped = false;
+      roused = false;
       coverEl.getAnimations().forEach((a) => a.cancel());
       delete coverEl.dataset.done;
       hide(...words, ...placed);
@@ -194,12 +209,15 @@ export function NameIntro({ calls = {}, order = null }: { calls?: Record<string,
 
       // The pictures, decoded, and the face, so nothing arrives half-drawn; the recording made meanwhile
       const images = Array.from(fieldEl.querySelectorAll("img"));
+      await whenSeen();
+      if (!going()) return;
       const [, tape] = await Promise.all([
         Promise.race([
           Promise.all([document.fonts.ready, ...images.map((img) => img.decode().catch(() => undefined))]),
           new Promise((resolve) => window.setTimeout(resolve, WAIT_MS)),
         ]),
         readSound() ? record(clicks) : null,
+        readSound() ? whenAwake(SPEAKERS_MS) : null, // the speakers, so its first click is heard (cues.ts)
       ]);
       if (!going()) return;
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { cluster, cue, piece, readSound, setSound, subscribeSound, tap, wake } from "./cues";
+import { cluster, cue, piece, readSound, setSound, subscribeSound, tap, wake, whenSeen } from "./cues";
 import "./sound.css";
 
 /*
@@ -42,8 +42,15 @@ export function Sound() {
   const on = useSyncExternalStore(subscribeSound, readSound, () => true);
 
   useEffect(() => {
-    // Tried as the page loads, so the opening's clicks are heard where the browser allows it (cues.ts, wake)
-    if (readSound() && "sound" in document.documentElement.dataset) wake();
+    // Tried as the page loads, so the opening's clicks are heard where the browser allows it (cues.ts, wake), once it's
+    // being looked at
+    let here = true;
+    whenSeen().then(() => {
+      if (here && readSound() && "sound" in document.documentElement.dataset) wake();
+    });
+    return () => {
+      here = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -66,11 +73,11 @@ export function Sound() {
 
     // A finger, or a key, sounds as the press lands; a finger taps with it
     const click = (event: MouseEvent) => {
+      wake(); // anywhere on the page: a finger going down isn't a press to a phone's browser, only the tap it becomes is
       const el = within(event, PRESSABLE);
       if (!el) return;
       const key = event.detail === 0;
       if (pointer !== "touch" && !key) return;
-      wake();
       sound(el);
       if (pointer === "touch" && !key) tap();
     };
