@@ -898,6 +898,12 @@
   }
 }
 
+/* Each name sits centered under its tile, on the phone's middle and the dot's, as the stage's names do (Noah, Dec 15:
+   "I think these could just be centered, to be honest") */
+.steps .figure figcaption {
+  text-align: center;
+}
+
 /* A signature dot under tiles that take turns (TurnDot.tsx), in the gap between the tiles and their lines: it slides to
    the one playing, with the small settle Kino may have, and stretches with its speed on the way. Off on phones, where
    the tiles go two to a row. */
